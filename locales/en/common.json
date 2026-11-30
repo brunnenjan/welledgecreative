@@ -357,7 +357,8 @@
     "legal": {
       "imprint": "Imprint",
       "privacy": "Privacy",
-      "retreats": "For Retreat Centers"
+      "retreats": "For Retreat Centers",
+      "logoBranding": "Logo & Branding"
     },
     "legalLine": "Helping founders build meaningful brands since 2017."
   },
@@ -1016,6 +1017,126 @@
         "Built from real operational work with an existing retreat business"
       ],
       "note": "It's not for sale yet. If it sounds useful for your retreat, mention it on our call and I'll factor it into the roadmap."
+    }
+  },
+  "logoBrandingPage": {
+    "meta": {
+      "title": "Logo Design & Branding | Well Edge Creative",
+      "description": "Logo design, logo refreshes and brand basics for founders and small businesses. See the logos, how I work and what you receive at the end."
+    },
+    "hero": {
+      "eyebrow": "Logo Design & Branding",
+      "headline": {
+        "prefix": "A logo that fits",
+        "highlight": "who you are."
+      },
+      "subheadline": "I design new logos and rework existing ones for founders and small businesses. You get a mark that fits your business, in clean files you can use everywhere.",
+      "primaryCta": "Book a Discovery Call",
+      "secondaryCta": "See the logos",
+      "proof": "Logos for a retreat center in Colombia, a strawberry farm in Canada, a business consultancy and more."
+    },
+    "nav": {
+      "label": "Section navigation",
+      "logos": "Logos",
+      "process": "How I work",
+      "deliverables": "What you receive"
+    },
+    "logos": {
+      "eyebrow": "Selected logos",
+      "heading": "Logos I designed with my clients",
+      "intro": "Each one started with questions about the business behind it. Here is the work, with a few words from the people I made it for.",
+      "moreHeading": "More logos",
+      "caseStudyCta": "Read the case study",
+      "items": {
+        "wegmann": {
+          "client": "Wegmann Unternehmensberatung",
+          "project": "Logo, letterhead and email signature for a business consultancy",
+          "quote": "My brand got a 'face'. He managed to find out through targeted questions what my style direction is and what best represents me as a person, my values, goals, and my entrepreneurial abilities.",
+          "author": "Tanja-Maria Wegmann",
+          "role": "Business Consultant, Owner, Wegmann Unternehmensberatung",
+          "alt": "Wegmann Unternehmensberatung logo"
+        },
+        "reutter": {
+          "client": "Reutter Farms",
+          "project": "Logo for a strawberry farm in Saskatchewan, Canada",
+          "quote": "Jan was taking all our business values into consideration and creating a comprehensive and beautiful logo.",
+          "author": "Viktoria & Stefan Reutter",
+          "role": "Owners, Reutter Farms",
+          "alt": "Reutter Farms logo"
+        },
+        "brisaBahia": {
+          "client": "Brisa Bahía",
+          "project": "Logo, colour palette and website for a boutique eco retreat center on Colombia's Caribbean coast",
+          "quote": "The logo and color palette he created perfectly capture the essence of our brand: tranquil, natural, and inviting.",
+          "author": "Dr. Kary Ritter, Ph.D.",
+          "role": "Founder & Retreat Partner, Brisa Bahía",
+          "alt": "Brisa Bahía logo"
+        },
+        "lisaMary": {
+          "client": "Lisa Mary",
+          "project": "Logo and a later redesign for a personal trainer",
+          "quote": "To this day, I receive positive feedback for my logo, which has become a central part of my brand identity.",
+          "author": "Lisa-Maria Wagner",
+          "role": "Personal Trainer & Entrepreneur, Kraftquelle Heilpraktik",
+          "alt": "Lisa Mary logo"
+        },
+        "einfachSchee": {
+          "client": "einfach schee",
+          "project": "Brand, logo and website",
+          "quote": "Jan supported me incredibly with his expertise when starting my own business and made many things much easier for me.",
+          "author": "Veronika Laimer",
+          "role": "Owner, einfach schee",
+          "alt": "einfach schee logo"
+        }
+      }
+    },
+    "process": {
+      "eyebrow": "Process",
+      "heading": "How I work on a logo",
+      "intro": "The same four steps, whether the logo is new or an existing one needs a refresh.",
+      "steps": [
+        {
+          "title": "Analysis",
+          "text": "I ask about your business, your values and your customers. For a refresh I also look at the current logo: what works, what holds it back and what has to stay recognisable."
+        },
+        {
+          "title": "Directions",
+          "text": "I develop distinct design directions and show them to you with a short explanation, so you can compare and choose with confidence."
+        },
+        {
+          "title": "Refinement",
+          "text": "We take the chosen direction further: shapes, proportions, typography and colour, until every detail fits."
+        },
+        {
+          "title": "Final files and usage sheet",
+          "text": "You receive the finished logo in all the files you need, plus a small sheet that shows how to use it."
+        }
+      ]
+    },
+    "deliverables": {
+      "eyebrow": "Deliverables",
+      "heading": "What you receive",
+      "intro": "Everything you need to use the logo yourself or hand it to a printer or developer.",
+      "items": [
+        {
+          "title": "Vector files",
+          "text": "The logo as clean vector artwork that scales from a business card to a banner without losing quality."
+        },
+        {
+          "title": "Colour and monochrome versions",
+          "text": "A full colour version plus single colour versions in black and white, for light and dark backgrounds."
+        },
+        {
+          "title": "Usage sheet",
+          "text": "A small sheet with colours, typeface, clear space and minimum size, so the logo looks right wherever it appears."
+        }
+      ]
+    },
+    "finalCta": {
+      "eyebrow": "Logo Design & Branding",
+      "heading": "Need a logo, or a better version of the one you have?",
+      "paragraph": "Tell me where you are. In a free 30 minute call we look at what you need and whether I am the right fit.",
+      "button": "Book a Free Discovery Call"
     }
   }
 }

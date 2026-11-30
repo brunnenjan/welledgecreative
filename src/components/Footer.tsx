@@ -17,6 +17,7 @@ const FOOTER_LINKS = [
 
 const LEGAL_LINKS = [
   { href: "/retreats", labelKey: "footer.legal.retreats", newTab: false },
+  { href: "/logo-branding", labelKey: "footer.legal.logoBranding", newTab: false },
   { href: "/imprint", labelKey: "footer.legal.imprint", newTab: true },
   { href: "/privacy", labelKey: "footer.legal.privacy", newTab: true },
 ];

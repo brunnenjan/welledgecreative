@@ -11,6 +11,7 @@ export const SITE_PAGES = [
   "/work",
   "/retreats",
   "/pub-websites",
+  "/logo-branding",
   "/case-studies/brisa-bahia",
   "/case-studies/vietnam-detox",
   "/contact",

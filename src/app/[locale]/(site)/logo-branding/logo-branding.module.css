@@ -1,0 +1,127 @@
+.page { background: #fff; color: #1a1a1a; --line: #e5e5e5; }
+.page * { box-sizing: border-box; }
+.wrap { width: min(1280px, 100% - 96px); margin-inline: auto; }
+.section { padding-block: 108px; }
+.page h1, .page h2, .page h3, .page p, .page figure, .page blockquote { margin: 0; }
+.page h1, .page h2 { text-wrap: balance; }
+.page h2 { font-size: clamp(2rem, 3.5vw, 3.25rem); line-height: 1.14; font-weight: 700; letter-spacing: -0.045em; }
+.page h3 { font-size: 1.2rem; line-height: 1.35; font-weight: 600; }
+.page p { line-height: 1.75; }
+.page a { text-decoration: none; }
+.page a:focus-visible { outline: 3px solid #c55b09; outline-offset: 6px; }
+.eyebrow { display: flex; align-items: center; gap: 10px; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.page .eyebrow { margin-bottom: 22px; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); flex-shrink: 0; }
+.lead { font-size: 1.0625rem; color: #616161; }
+
+.header :global(.mobile-header) { display: flex; align-items: center; justify-content: space-between; padding-inline: max(24px, calc((100vw - 1280px) / 2)); }
+.header :global(.mobile-menu-overlay) { display: block; }
+
+/* Hero */
+.hero { display: grid; place-items: center; text-align: center; padding-block: 156px 88px; }
+.heroInner { max-width: 880px; }
+.hero .eyebrow { justify-content: center; }
+.hero h1 { font-size: clamp(2.75rem, 5.2vw, 4.75rem); line-height: 1.08; letter-spacing: -0.045em; font-weight: 750; }
+.heroHighlight { display: inline; position: relative; isolation: isolate; line-height: 1.28; padding-inline: 0.04em; background-image: linear-gradient(var(--color-accent), var(--color-accent)); background-repeat: no-repeat; background-position: left center; background-size: 100% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.highlightText { position: relative; z-index: 1; color: #fff; }
+.hero .lead { margin: 28px auto 0; max-width: 42rem; font-size: 1.2rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px 26px; margin-top: 36px; }
+.actions :global(.btn) { min-height: 52px; font-size: 0.9375rem; gap: 14px; }
+.textLink { display: inline-flex; align-items: center; gap: 12px; color: #1a1a1a; font-size: 0.9375rem; font-weight: 600; }
+.textLink:hover { color: #b34d00; }
+.proof { margin-top: 26px; font-size: 0.875rem; color: #737373; }
+
+.jumpNav { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 36px; padding-bottom: 34px; }
+.jumpNav a { display: inline-flex; align-items: center; gap: 14px; padding-block: 10px; color: #525252; font-size: 0.9375rem; font-weight: 600; border-bottom: 1px solid #ddd; transition: color 0.2s, border-color 0.2s; }
+.jumpNav a:hover { color: #a94a00; border-color: var(--color-accent); }
+.page section[id] { scroll-margin-top: 100px; }
+
+/* Section heads */
+.sectionHead { max-width: 46rem; margin-bottom: 48px; }
+.sectionHead > p:last-child { margin-top: 16px; color: #616161; font-size: 1.0625rem; }
+
+/* Logos */
+.softBand { background: #f7f7f7; }
+/* Five equal cards: three in the first row, two centred in the second. */
+.logoGrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 28px; }
+.logoCard { grid-column: span 2; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; }
+.logoCard:nth-child(4) { grid-column: 2 / span 2; }
+.logoStage { display: grid; place-items: center; padding: 40px; min-height: 280px; background: #fff; border-bottom: 1px solid var(--line); }
+.logoStage img { width: 100%; height: 200px; max-width: 340px; object-fit: contain; }
+.logoBody { display: flex; flex-direction: column; flex: 1; padding: 32px 32px 36px; }
+.logoBody h3 { font-size: 1.5rem; letter-spacing: -0.02em; }
+.project { margin-top: 6px; color: #737373; font-size: 0.9375rem; }
+.page .quote { margin-top: 24px; padding-left: 20px; border-left: 2px solid var(--color-accent); }
+.quote p { color: #333; font-size: 0.9688rem; }
+.quote footer { display: flex; flex-direction: column; margin-top: 16px; font-size: 0.875rem; line-height: 1.5; }
+.quote footer span { color: #737373; }
+.caseCta { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; font-weight: 600; color: #a94a00; }
+.caseCta:hover { color: #1a1a1a; }
+
+.page .moreHeading { margin-top: 72px; font-size: 1.3rem; }
+.moreGrid { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.moreCard { display: flex; flex-direction: column; height: 100%; background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.moreStage { display: grid; place-items: center; flex: 1; min-height: 190px; padding: 28px; }
+.moreStage img { width: 100%; height: 130px; object-fit: contain; }
+.moreCard figcaption { padding: 14px 18px 16px; border-top: 1px solid var(--line); font-size: 0.9375rem; line-height: 1.45; }
+
+/* Process */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.stepNumber { display: grid; place-items: center; width: 42px; height: 42px; background: #f7f7f7; border-radius: 50%; color: #a94a00; font-size: 0.875rem; font-weight: 700; }
+.steps h3 { margin-top: 16px; }
+.steps p { margin-top: 10px; color: #616161; font-size: 0.9375rem; }
+
+/* Deliverables (dark) */
+.darkBand { background: #16140f; color: #fff; }
+.darkBand .eyebrow { color: #ffa052; }
+.darkBand h2 { color: #fff; }
+.darkBand .sectionHead > p:last-child { color: #cfcfcf; }
+.deliverGrid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #302c22; border: 1px solid #302c22; border-radius: 20px; overflow: hidden; }
+.deliverGrid li { background: #1d1a13; padding: 34px 32px 38px; }
+.deliverGrid h3 { color: #fff; }
+.deliverGrid h3::before { content: "✓"; margin-right: 12px; color: #ffa052; }
+.deliverGrid p { margin-top: 12px; color: #cfcfcf; font-size: 0.9375rem; }
+
+/* Closing */
+.closing { padding-block: 108px 64px; }
+.closingCard { padding: 70px 64px; border-radius: 24px; background: #fff5ec; border: 1px solid #fbd8ba; text-align: center; }
+.closingCard .eyebrow { justify-content: center; }
+.closingCard h2 { max-width: 800px; margin-inline: auto; font-size: clamp(2rem, 4.2vw, 4rem); }
+.closingCard .lead { max-width: 540px; margin: 24px auto 0; }
+.closingEmail { display: block; margin-top: 20px; font-size: 0.9375rem; color: #737373; }
+.closingEmail a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 1050px) {
+  .wrap { width: calc(100% - 64px); }
+  .logoGrid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .logoCard:nth-child(4) { grid-column: span 2; }
+  .logoCard:nth-child(5) { grid-column: 2 / span 2; }
+  .moreGrid { grid-template-columns: repeat(3, 1fr); }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .deliverGrid { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .hero { padding-block: 120px 56px; }
+  .section { padding-block: 76px; }
+  .closing { padding-top: 76px; }
+}
+@media (max-width: 700px) {
+  .wrap { width: calc(100% - 40px); }
+  .hero { padding-top: 116px; }
+  .section { padding-block: 60px; }
+  .closing { padding-top: 60px; }
+  .page .eyebrow { font-size: 0.75rem; margin-bottom: 16px; }
+  .logoGrid { grid-template-columns: 1fr; }
+  .logoCard, .logoCard:nth-child(4), .logoCard:nth-child(5) { grid-column: auto; }
+  .logoStage { min-height: 230px; padding: 32px; }
+  .logoStage img { height: 170px; }
+  .moreStage img { height: 100px; }
+  .logoBody { padding: 26px 24px 30px; }
+  .moreGrid { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .moreStage { min-height: 150px; padding: 20px; }
+  .steps { grid-template-columns: 1fr; gap: 28px; }
+  .closingCard { padding: 40px 22px; border-radius: 18px; }
+  .actions { flex-direction: column; align-items: stretch; }
+  .actions .textLink { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .page *, .page *::before { transition: none !important; } }

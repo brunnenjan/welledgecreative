@@ -357,7 +357,8 @@
     "legal": {
       "imprint": "Impressum",
       "privacy": "Datenschutz",
-      "retreats": "Für Retreat-Center"
+      "retreats": "Für Retreat-Center",
+      "logoBranding": "Logo & Branding"
     },
     "legalLine": "Ich unterstütze Unternehmen seit 2017 beim Aufbau klarer und bedeutungsvoller Marken."
   },
@@ -1016,6 +1017,126 @@
         "Entstanden aus echter operativer Arbeit mit einem bestehenden Retreat-Betrieb"
       ],
       "note": "Es ist noch nicht verkäuflich. Wenn das für dein Retreat interessant klingt, erwähne es im Gespräch, dann fließt es in die Roadmap ein."
+    }
+  },
+  "logoBrandingPage": {
+    "meta": {
+      "title": "Logo-Design & Branding | Well Edge Creative",
+      "description": "Logo-Design, Logo-Überarbeitungen und Marken-Basis für Selbstständige und kleine Unternehmen. Logos, Arbeitsweise und was du am Ende bekommst."
+    },
+    "hero": {
+      "eyebrow": "Logo-Design & Branding",
+      "headline": {
+        "prefix": "Ein Logo, das zeigt,",
+        "highlight": "wer du bist."
+      },
+      "subheadline": "Ich gestalte neue Logos und überarbeite bestehende für Selbstständige und kleine Unternehmen. Du bekommst ein Zeichen, das zu deinem Unternehmen passt, in sauberen Dateien für jeden Einsatz.",
+      "primaryCta": "Discovery Call buchen",
+      "secondaryCta": "Logos ansehen",
+      "proof": "Logos für ein Retreat-Center in Kolumbien, eine Erdbeerfarm in Kanada, eine Unternehmensberatung und mehr."
+    },
+    "nav": {
+      "label": "Abschnitte",
+      "logos": "Logos",
+      "process": "So arbeite ich",
+      "deliverables": "Das bekommst du"
+    },
+    "logos": {
+      "eyebrow": "Ausgewählte Logos",
+      "heading": "Logos, die ich mit meinen Kunden entwickelt habe",
+      "intro": "Jedes begann mit Fragen zum Unternehmen dahinter. Hier sind die Ergebnisse, mit ein paar Worten der Menschen, für die sie entstanden sind.",
+      "moreHeading": "Weitere Logos",
+      "caseStudyCta": "Zur Case Study",
+      "items": {
+        "wegmann": {
+          "client": "Wegmann Unternehmensberatung",
+          "project": "Logo, Briefpapier und E-Mail-Signatur für eine Unternehmensberatung",
+          "quote": "Meine Marke hat ein 'Gesicht' bekommen. Er hat es geschafft, durch gezieltes Fragen herauszufinden, was meine Stilrichtung ist und was mich als Person, meine Werte, Ziele und meine unternehmerischen Fähigkeiten am besten repräsentiert.",
+          "author": "Tanja-Maria Wegmann",
+          "role": "Unternehmensberaterin, Inhaberin, Wegmann Unternehmensberatung",
+          "alt": "Logo der Wegmann Unternehmensberatung"
+        },
+        "reutter": {
+          "client": "Reutter Farms",
+          "project": "Logo für eine Erdbeerfarm in Saskatchewan, Kanada",
+          "quote": "Jan hat alle unsere Unternehmenswerte berücksichtigt und ein umfassendes und wunderschönes Logo kreiert.",
+          "author": "Viktoria & Stefan Reutter",
+          "role": "Inhaber, Reutter Farms",
+          "alt": "Logo von Reutter Farms"
+        },
+        "brisaBahia": {
+          "client": "Brisa Bahía",
+          "project": "Logo, Farbpalette und Website für ein Boutique-Öko-Retreat-Center an Kolumbiens Karibikküste",
+          "quote": "Das Logo und die Farbpalette, die er kreiert hat, fangen die Essenz unserer Marke perfekt ein: ruhig, natürlich und einladend.",
+          "author": "Dr. Kary Ritter, Ph.D.",
+          "role": "Gründerin & Retreat-Partnerin, Brisa Bahía",
+          "alt": "Logo von Brisa Bahía"
+        },
+        "lisaMary": {
+          "client": "Lisa Mary",
+          "project": "Logo und späteres Redesign für eine Personaltrainerin",
+          "quote": "Ich bekomme bis heute positives Feedback für mein Logo, das ein zentraler Teil meiner Markenidentität geworden ist.",
+          "author": "Lisa-Maria Wagner",
+          "role": "Personaltrainerin & Unternehmerin, Kraftquelle Heilpraktik",
+          "alt": "Logo von Lisa Mary"
+        },
+        "einfachSchee": {
+          "client": "einfach schee",
+          "project": "Marke, Logo und Website",
+          "quote": "Jan hat mich bei dem Start in meine Selbstständigkeit mit seiner Expertise unglaublich unterstützt und mir vieles um einiges erleichtert.",
+          "author": "Veronika Laimer",
+          "role": "Inhaberin, einfach schee",
+          "alt": "Logo von einfach schee"
+        }
+      }
+    },
+    "process": {
+      "eyebrow": "Ablauf",
+      "heading": "So arbeite ich an einem Logo",
+      "intro": "Dieselben vier Schritte, egal ob das Logo neu entsteht oder ein bestehendes überarbeitet wird.",
+      "steps": [
+        {
+          "title": "Analyse",
+          "text": "Ich frage nach deinem Unternehmen, deinen Werten und deinen Kunden. Bei einer Überarbeitung schaue ich mir auch das bestehende Logo an: was funktioniert, was es bremst und was wiedererkennbar bleiben muss."
+        },
+        {
+          "title": "Richtungen",
+          "text": "Ich entwickle unterschiedliche Gestaltungsrichtungen und zeige sie dir mit einer kurzen Erklärung, damit du vergleichen und sicher entscheiden kannst."
+        },
+        {
+          "title": "Verfeinerung",
+          "text": "Die gewählte Richtung arbeiten wir aus: Formen, Proportionen, Typografie und Farbe, bis jedes Detail passt."
+        },
+        {
+          "title": "Finale Dateien und Anwendungsblatt",
+          "text": "Du bekommst das fertige Logo in allen Dateien, die du brauchst, dazu ein kleines Blatt, das zeigt, wie es eingesetzt wird."
+        }
+      ]
+    },
+    "deliverables": {
+      "eyebrow": "Lieferumfang",
+      "heading": "Das bekommst du",
+      "intro": "Alles, was du brauchst, um das Logo selbst zu verwenden oder an Druckerei und Entwickler weiterzugeben.",
+      "items": [
+        {
+          "title": "Vektordateien",
+          "text": "Das Logo als saubere Vektorgrafik, die sich von der Visitenkarte bis zum Banner ohne Qualitätsverlust skalieren lässt."
+        },
+        {
+          "title": "Farbige und einfarbige Versionen",
+          "text": "Eine farbige Version und einfarbige Versionen in Schwarz und Weiß, für helle und dunkle Hintergründe."
+        },
+        {
+          "title": "Anwendungsblatt",
+          "text": "Ein kleines Blatt mit Farben, Schrift, Schutzraum und Mindestgröße, damit das Logo überall richtig aussieht."
+        }
+      ]
+    },
+    "finalCta": {
+      "eyebrow": "Logo-Design & Branding",
+      "heading": "Du brauchst ein Logo oder eine bessere Version deines jetzigen?",
+      "paragraph": "Erzähl mir, wo du stehst. In einem kostenlosen 30-Minuten-Gespräch klären wir, was du brauchst und ob ich dafür der Richtige bin.",
+      "button": "Kostenloses Erstgespräch buchen"
     }
   }
 }
