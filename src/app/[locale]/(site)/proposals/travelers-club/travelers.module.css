@@ -1,0 +1,38 @@
+/* What only the Travelers Club proposal needs; the rest comes from ../proposal.module.css.
+   Navy and teal are taken from their logo and site. */
+.heroLogo { width: 200px; height: auto; margin-bottom: 24px; }
+
+/* Photo strip */
+.strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding-inline: 8px; }
+.stripImg { position: relative; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; }
+.stripImg img { object-fit: cover; }
+.stripNote { margin: 12px 0 0 !important; text-align: center; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: #8b8780; }
+
+/* Today: what a guest asks, what the site says */
+.qa { border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.qaHead, .qaRow { display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px; padding: 18px 28px; }
+.qaHead { background: #243b53; color: #fff; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.qaRow + .qaRow { border-top: 1px solid var(--line); }
+.q { font-weight: 650; color: #243b53; }
+.a { color: var(--ink-soft); }
+
+/* What the page does */
+.partNum { display: block; margin-bottom: 14px; font-size: 0.85rem; font-weight: 700; color: #13807e; }
+
+/* The offer: one project, two steps */
+.offer { display: grid; grid-template-columns: 1.6fr 0.8fr; gap: 24px; align-items: stretch; }
+.offerSteps { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+.offerNum { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #243b53; color: #fff; font-size: 0.85rem; font-weight: 700; }
+.offerSteps h4 { margin: 12px 0 0; font-size: 1.15rem; }
+.offerTime { margin-top: 2px !important; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: #a94a00; font-weight: 700; }
+.offerSteps ul { margin-top: 10px !important; }
+
+.posterButton { background: #243b53 !important; }
+
+@media (max-width: 900px) {
+  .heroLogo { width: 170px; }
+  .strip { grid-template-columns: repeat(2, 1fr); gap: 6px; padding-inline: 6px; }
+  .qaHead { display: none; }
+  .qaRow { grid-template-columns: 1fr; gap: 4px; padding: 18px 20px; }
+  .offer, .offerSteps { grid-template-columns: 1fr; }
+}
