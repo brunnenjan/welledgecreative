@@ -13,7 +13,7 @@ export const COPY = {
       {
         "img": "villa-living",
         "alt": "A villa living room opening to the terrace",
-        "name": "Boutique hotels and villas",
+        "name": "Boutique hotels, villas and Airbnb stays",
         "text": "Rooms, light, terrace and surroundings, so guests know how it feels to arrive."
       },
       {
@@ -102,7 +102,7 @@ export const COPY = {
       {
         "img": "villa-living",
         "alt": "Wohnzimmer einer Villa mit Blick auf die Terrasse",
-        "name": "Boutique Hotels und Villen",
+        "name": "Boutique Hotels, Villen und Airbnbs",
         "text": "Zimmer, Licht, Terrasse und Umgebung, damit Gäste wissen, wie sich das Ankommen anfühlt."
       },
       {
