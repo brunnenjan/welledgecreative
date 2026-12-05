@@ -7,28 +7,37 @@ const AURELIA = "https://aurelia-template.framer.website/";
 const SHIFT = [
   ["Who books", "Facilitators with a group", "Couples, families, friends and travellers"],
   ["What they book", "The whole property for a retreat", "A room or suite for their dates, or the whole bay"],
-  ["How they book", "An inquiry, then calls", "Dates and room in a request, or online booking"],
+  ["How they book", "An inquiry, then calls", "Dates on the page, booking in your system"],
   ["Retreats", "The main offer", "One page of their own, if you want to keep them"],
 ];
 
 const BOOKING = [
-  { name: "A request form", tag: "Like the template's bar", text: "Guests pick room and dates and send a request. You answer and confirm. No extra system and no monthly fee for one." },
-  { name: "Your booking system", tag: "If you have one", text: "If you already use a system, I connect it to the new site, as far as it allows. Tell me its name and I will check." },
-  { name: "Live online booking", tag: "If you want it", text: "Guests see free dates and pay online through a booking system. Its provider charges its own fees." },
+  { name: "Hand over the dates", tag: "Simplest", text: "Guests pick room and dates here and continue in your booking system. Dates travel with them, if your system allows it." },
+  { name: "Your booking window in the page", tag: "If it offers one", text: "Many systems give a booking window that sits inside the site, so guests never feel they left." },
+  { name: "Rates and free rooms in the cards", tag: "If it can share them", text: "Prices and availability appear next to each room. This depends on what your system can share." },
 ];
 
 const PLAN = [
-  { time: "Week 1", name: "Shape", text: "We agree on rooms, rates, texts and photos. You see the design." },
+  { time: "Week 1", name: "Shape", text: "We agree on rooms, rates, texts and photos, and I look into your booking system." },
   { time: "Week 2", name: "Build", text: "I build the pages. You try them on your phone and tell me what to change." },
-  { time: "Week 3", name: "Launch", text: "Request form, old links redirected, domain switched." },
+  { time: "Week 3", name: "Connect and launch", text: "Booking system connected and tested, old links redirected, domain switched." },
+];
+
+const ORDER = [
+  ["Dates on the first picture", "A guest who knows when can start at once."],
+  ["Rooms right after", "What can be booked comes before the story."],
+  ["Experience and one day", "Why this bay and not another."],
+  ["Voices and seasons", "Proof, and help with choosing the month."],
+  ["The way in, further down", "Remote is a promise first, then a plan."],
+  ["Answers, then dates again", "No open question left before the last step."],
 ];
 
 const NEED = [
+  "Which booking system do you use? Please send me the link and a contact or login for the setup",
   "Is it rooms by the night, the whole property, or both? Do retreats stay?",
   "Rates, minimum stay, deposit and cancellation",
   "What a night includes: meals, pickup, a hotel night in Medellín",
   "Check-in and check-out times",
-  "Whether you use a booking system today, and which one",
   "New photos after the changes, and the date you want to be live",
 ];
 
@@ -59,12 +68,36 @@ export default function ForKary() {
           ))}
         </div>
 
-        <h3>How long for a site like the template?</h3>
+        <h3>Why the page is in this order</h3>
+        <ol className={s.order}>
+          {ORDER.map(([what, why]) => (
+            <li key={what}>
+              <strong>{what}</strong>
+              {why}
+            </li>
+          ))}
+        </ol>
+
+        <h3>Your booking system stays</h3>
         <p className={s.text}>
-          About two to three weeks with a request form, once I have your room details and photos. With live online
-          booking, about three to five weeks, depending on the system. A first version in Claude Code goes quickly; the
-          time is in content, your changes, testing and launch. I build it with our own design and your material and do
-          not copy the template&apos;s files or pictures.
+          You already have one, so the new site does not replace it. How closely the two can work together depends on
+          the system:
+        </p>
+        <div className={s.three}>
+          {BOOKING.map((b) => (
+            <article key={b.name}>
+              <small>{b.tag}</small>
+              <h4>{b.name}</h4>
+              <p>{b.text}</p>
+            </article>
+          ))}
+        </div>
+
+        <h3>How long?</h3>
+        <p className={s.text}>
+          About two to three weeks when the dates are handed over to your system, once I have your room details and
+          photos. With a booking window or rates inside the page, about three to five weeks. Both are estimates until I
+          have seen the system.
         </p>
         <div className={s.three}>
           {PLAN.map((p) => (
@@ -72,17 +105,6 @@ export default function ForKary() {
               <small>{p.time}</small>
               <h4>{p.name}</h4>
               <p>{p.text}</p>
-            </article>
-          ))}
-        </div>
-
-        <h3>And your booking system?</h3>
-        <div className={s.three}>
-          {BOOKING.map((b) => (
-            <article key={b.name}>
-              <small>{b.tag}</small>
-              <h4>{b.name}</h4>
-              <p>{b.text}</p>
             </article>
           ))}
         </div>

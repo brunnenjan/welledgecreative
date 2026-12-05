@@ -20,25 +20,14 @@
 .gold:disabled { opacity: 0.5; cursor: default; }
 .ghost { display: inline-block; padding: 15px 26px; border: 1.5px solid #ffffffb3; border-radius: 999px; color: #fff; }
 
-.opening { position: relative; display: flex; align-items: flex-end; min-height: max(100svh, 640px); overflow: hidden; background: var(--night); color: #fff; }
 .openingImg { object-fit: cover; }
 .film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.8s ease; }
 .film.on { opacity: 1; }
 .pause { position: absolute; z-index: 4; right: 18px; bottom: 18px; padding: 8px 14px; border: 1px solid #ffffff66; border-radius: 999px; background: #0a1f1680; color: #fff; font: 600 0.74rem var(--font-body), sans-serif; cursor: pointer; }
 .shade { position: absolute; inset: 0; background: linear-gradient(180deg, #0a1f1680 0%, #0a1f1633 38%, #0a1f16e6 100%); }
 .sideShade { position: absolute; inset: 0; background: linear-gradient(90deg, #06231af2 0%, #06231ab3 55%, #06231a73 100%); }
-.nav { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; align-items: center; gap: 28px; padding: 22px max(24px, calc((100% - 1140px) / 2)); }
-.brand img { display: block; width: 54px; height: auto; }
-.nav nav { display: flex; gap: 28px; margin-left: auto; font-size: 0.93rem; }
-.site .navCta { padding: 11px 22px; border-radius: 999px; background: var(--gold); color: var(--night); font-size: 0.9rem; font-weight: 700; }
-.reveal { position: relative; width: min(1140px, 100% - 64px); margin: 0 auto; padding: 130px 0 80px; animation: rise 1.4s 0.2s ease-out both; }
 @keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
-.reveal > p:not(.script) { margin-top: 22px; max-width: 32rem; font-size: 1.15rem; }
-.ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
 
-.call { padding: 130px 24px; background: var(--night); color: #d8e3dd; text-align: center; }
-.call h2 { margin-inline: auto !important; color: #fff !important; }
-.site .call > p:last-child { margin: 22px auto 0; max-width: 34rem; }
 
 .story { position: relative; height: 420vh; background: var(--night); }
 .stage { position: sticky; top: 0; display: flex; align-items: center; height: 100svh; overflow: hidden; background: url("/proposals/brisa-bahia/tex-contour.webp") center / 620px, #062a17; color: #f5f2ec; }
@@ -74,32 +63,14 @@
 .mapBay { fill: transparent; stroke: var(--gold); stroke-width: 2; transition: fill 0.6s ease; }
 .mapBay.on { fill: var(--gold); }
 
-.place { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 52px; }
-.place article:nth-child(2) { margin-top: 56px; }
-.tall { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 220px 220px 8px 8px; }
-.tall img, .roomImg img, .kitchenImg img, .book > img { object-fit: cover; }
-.place h3 { margin-top: 20px; color: var(--jungle); }
-.place p { margin-top: 6px; color: var(--soft); }
 
-.rooms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 48px; }
-.rooms article { display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: #fffdf9; box-shadow: 0 18px 40px -28px #0a1f1666; }
 .roomImg { position: relative; aspect-ratio: 4 / 3; }
 .roomImg span { position: absolute; top: 14px; right: 0; padding: 4px 14px; background: #0a1f16e6; color: var(--gold); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-.roomBody { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px; }
-.roomBody small { font-size: 0.8rem; font-weight: 700; color: var(--gold-deep); }
-.roomBody h3 { color: var(--jungle); }
-.roomBody button { margin-top: auto; padding: 12px 20px; border: 0; border-radius: 999px; background: var(--jungle); color: #fff; font: 600 0.92rem var(--font-body), sans-serif; cursor: pointer; }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px !important; }
 .chips li { padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.9rem; }
 
-.kitchen { padding-block: 110px; background: var(--jungle); color: #e3ebe7; }
-.kitchen h2 { color: #fff; }
-.kitchen .kicker { color: var(--gold) !important; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
 .top { align-items: start; }
-.kitchenImg { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 220px 220px 8px 8px; }
-.kitchen ul { margin-top: 24px; }
-.kitchen li { padding: 12px 0; border-top: 1px solid #ffffff26; }
 
 .months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; margin-top: 40px; }
 .months button { padding: 12px 0; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--night); font: 600 0.86rem var(--font-body), sans-serif; cursor: pointer; }
@@ -125,22 +96,6 @@
 .reviews blockquote { font-family: var(--font-title), serif; font-size: 1.35rem; line-height: 1.45; color: var(--jungle); }
 .reviews figcaption { margin-top: 16px; font-size: 0.85rem; color: var(--soft); }
 
-.book { position: relative; padding-block: 120px; background: var(--night); color: #eef3f0; }
-.bookGrid { position: relative; }
-.book h2 { color: #fff; }
-.book .shade { background: linear-gradient(180deg, #0a1f16b3, #0a1f16d9); }
-.bookGrid > div > p:not(.script) { margin-top: 18px; max-width: 28rem; }
-.bookGrid ol { margin-top: 30px; counter-reset: n; }
-.bookGrid ol li { counter-increment: n; padding: 12px 0; border-top: 1px solid #ffffff33; }
-.bookGrid ol li::before { content: counter(n); margin-right: 14px; font-family: var(--font-title), serif; color: var(--gold); }
-.form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 30px; border-radius: 18px; background: var(--sand); color: var(--night); }
-.form label { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.form label span { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-deep); }
-.form input, .form select, .form textarea { width: 100%; min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--night); font: 1rem var(--font-body), sans-serif; }
-.full { grid-column: 1 / -1; }
-.summary { padding-top: 12px; border-top: 1px solid var(--line); font-weight: 700; }
-.summary em { display: block; font-style: normal; font-weight: 500; color: #9a3d12; }
-.site .small { font-size: 0.8rem; color: var(--soft); text-align: center; }
 
 .footer { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 64px 24px 110px; background: var(--night); color: #d8e3dd; text-align: center; }
 .footer img { height: auto; }
@@ -162,24 +117,126 @@
 .monday p { margin-top: 14px; }
 .site .credit { margin-top: 64px; font-size: 0.8rem; color: var(--soft); }
 
-.site .floating { position: fixed; z-index: 50; left: 50%; bottom: 18px; padding: 15px 30px; border-radius: 999px; background: var(--gold); color: var(--night); font-weight: 700; box-shadow: 0 12px 30px -8px #0a1f1699; opacity: 0; pointer-events: none; transform: translate(-50%, 20px); transition: opacity 0.3s ease, transform 0.3s ease; white-space: nowrap; }
-.site .floating.on { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+
+
+/* Opening: the layout of the template Kary pointed to, on their own film. */
+.opening { position: relative; display: flex; flex-direction: column; min-height: max(100svh, 700px); overflow: hidden; background: var(--night); color: #fff; }
+.nav { position: relative; z-index: 3; display: flex; align-items: center; gap: 28px; width: min(1140px, 100% - 64px); margin: 0 auto; padding-top: 24px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { width: 46px; height: auto; }
+.brand span { font-family: var(--font-title), serif; font-size: 1.55rem; }
+.nav nav { display: flex; gap: 26px; margin-inline: auto; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+.nav em { font-style: normal; font-size: 0.82rem; opacity: 0.85; }
+.site .navCta { padding: 11px 22px; border-radius: 6px; background: var(--gold); color: var(--night); font-size: 0.86rem; font-weight: 700; }
+.reveal { position: relative; width: min(1140px, 100% - 64px); margin: auto auto 0; padding: 70px 0 40px; animation: rise 1.4s 0.2s ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+.site .welcome { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; }
+.site .reveal h1 { margin-top: 12px; font-size: clamp(3rem, 7vw, 5.6rem); }
+.reveal > p:not(.welcome) { margin-top: 16px; max-width: 32rem; font-size: 1.1rem; }
+.reveal .ghost { margin-top: 24px; padding: 12px 24px; border-radius: 6px; }
+.heroBar { position: relative; z-index: 3; width: min(1140px, 100% - 64px); margin: 0 auto; padding-bottom: 72px; }
+.bar { display: grid; grid-template-columns: 1.5fr 1.1fr 1.1fr 0.6fr 0.6fr auto; gap: 12px; align-items: end; padding: 20px; border-radius: 12px; background: #0f2a22f2; box-shadow: 0 24px 50px -24px #000a; text-align: left; }
+.bar label { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.bar label span { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+.bar select, .bar input { width: 100%; min-width: 0; height: 46px; padding: 0 12px; border: 1px solid #ffffff26; border-radius: 6px; background: #ffffff14; color: #fff; color-scheme: dark; font: 0.95rem var(--font-body), sans-serif; }
+.bar option { background: #0f2a22; }
+.bar > button { height: 46px; padding: 0 22px; border: 0; border-radius: 6px; background: var(--gold); color: var(--night); font: 700 0.9rem var(--font-body), sans-serif; cursor: pointer; white-space: nowrap; }
+.bar > p { grid-column: 1 / -1; font-size: 0.9rem; color: #ffe0b8; }
+.bar > p button { border: 0; border-bottom: 1px solid currentColor; padding: 0; background: none; color: #fff; font: 700 0.9rem var(--font-body), sans-serif; cursor: pointer; }
+
+.intro { padding: 110px 0; background: url("/proposals/brisa-bahia/tex-palm.webp") center / cover, var(--night); color: #d8e3dd; text-align: center; }
+.intro h2 { margin-inline: auto !important; color: #fff !important; }
+.intro .kicker { color: var(--gold) !important; }
+.site .intro .wrap > p:not(.kicker) { margin: 20px auto 0; max-width: 36rem; font-size: 1.12rem; }
+.site .intro ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 56px; margin-top: 46px; }
+.intro li { display: flex; flex-direction: column; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.intro li strong { font-family: var(--font-title), serif; font-size: 3rem; font-weight: 400; letter-spacing: 0; color: var(--gold); }
+.site .intro figure { max-width: 40rem; margin: 52px auto 0; }
+.intro blockquote { font-family: var(--font-title), serif; font-size: 1.35rem; line-height: 1.5; color: #fff; }
+.intro figcaption { margin-top: 12px; font-size: 0.82rem; }
+
+/* The drawing behind the light sections is traced from their own photo of the shala. */
+.drawn { position: relative; isolation: isolate; background: var(--sand); }
+.drawn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("/proposals/brisa-bahia/sketch-shala.jpg") left bottom / min(1100px, 100%) auto no-repeat; mix-blend-mode: multiply; opacity: 0.34; -webkit-mask-image: linear-gradient(180deg, transparent, #000 45%); mask-image: linear-gradient(180deg, transparent, #000 45%); }
+
+.rooms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 48px; }
+.rooms article { display: flex; flex-direction: column; overflow: hidden; border-radius: 12px; background: #fffdf9; box-shadow: 0 18px 40px -28px #0a1f1666; }
+.roomImg { position: relative; aspect-ratio: 4 / 3; }
+.roomImg img, .beyondImg img, .gallery img, .book > img { object-fit: cover; }
+.roomImg span { position: absolute; top: 14px; right: 0; padding: 4px 14px; background: #0f2a22eb; color: var(--gold); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.roomBody { display: flex; flex: 1; flex-direction: column; gap: 12px; padding: 22px; }
+.roomBody h3 { color: var(--jungle); }
+.site .roomBody ul { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.8rem; font-weight: 700; color: var(--gold-deep); }
+.roomBody button { margin-top: auto; padding: 13px 20px; border: 0; border-radius: 6px; background: var(--jungle); color: #fff; font: 700 0.9rem var(--font-body), sans-serif; cursor: pointer; }
+.site .every { margin-top: 44px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-deep); }
+.site .every + .chips { margin-top: 14px !important; }
+.chips li { background: #fffdf9cc; }
+
+.beyond { padding-block: 120px; background: url("/proposals/brisa-bahia/tex-contour.webp") center / 620px, #0f2a22; color: #e3ebe7; }
+.beyond h2 { color: #fff; }
+.beyond .kicker { color: var(--gold) !important; }
+.beyond h2 + p { margin-top: 16px; }
+.beyondImg { position: relative; aspect-ratio: 4 / 3; margin-top: 36px; overflow: hidden; border-radius: 220px 220px 8px 8px; }
+.boxes { display: grid; gap: 16px; }
+.boxes article { padding: 38px 32px; border: 1px solid #f1cd7e80; text-align: center; }
+.boxes h3 { color: #fff; }
+.boxes article p { margin-top: 10px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.top { align-items: start; }
+
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 44px; }
+.gallery div { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 10px; }
+
+.book { position: relative; padding-block: 130px; background: var(--night); color: #eef3f0; text-align: center; }
+.book .shade { background: linear-gradient(180deg, #0a1f16b3, #0a1f16d9); }
+.bookInner { position: relative; width: min(1140px, 100% - 64px); margin-inline: auto; }
+.book h2 { margin-inline: auto !important; color: #fff !important; }
+.bookInner .bar { margin-top: 40px; }
+.site .bookLine { margin-top: 18px; font-weight: 700; }
+.site .bookInner ol { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 40px; margin-top: 40px; counter-reset: n; }
+.bookInner li { counter-increment: n; }
+.bookInner li::before { content: counter(n); margin-right: 10px; font-family: var(--font-title), serif; font-size: 1.3rem; color: var(--gold); }
+
+.dialog { width: min(560px, 100% - 24px); max-height: calc(100svh - 24px); margin: auto; padding: 34px; border: 0; border-radius: 16px; background: var(--sand); color: var(--night); font: 16px/1.6 var(--font-body), sans-serif; }
+.dialog::backdrop { background: #06150fcc; }
+.dialog h3 { color: var(--jungle); font-size: 1.35rem; }
+.close { position: absolute; top: 10px; right: 14px; border: 0; background: none; font-size: 1.8rem; line-height: 1; cursor: pointer; }
+.site .handover { margin-top: 18px; padding: 16px 18px; border: 1px dashed #c79a3f; border-radius: 10px; background: #fbf4e4; }
+.dialog > .gold { margin-top: 20px; }
+.dialog form { display: grid; gap: 10px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.dialog input, .dialog textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font: 1rem var(--font-body), sans-serif; color: var(--night); }
+.dialog form button { padding: 13px; border: 0; border-radius: 6px; background: var(--jungle); color: #fff; font: 700 0.95rem var(--font-body), sans-serif; cursor: pointer; }
+
+.floating { position: fixed; z-index: 50; left: 50%; bottom: 16px; display: flex; align-items: center; gap: 22px; width: max-content; max-width: calc(100% - 24px); padding: 10px 10px 10px 22px; border-radius: 12px; background: #0f2a22f5; color: #fff; font-size: 0.88rem; box-shadow: 0 14px 34px -10px #000a; opacity: 0; visibility: hidden; transform: translate(-50%, 20px); transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s; }
+.floating.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.floating button { padding: 12px 22px; border: 0; border-radius: 6px; background: var(--gold); color: var(--night); font: 700 0.9rem var(--font-body), sans-serif; cursor: pointer; white-space: nowrap; }
+
+.site .order { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 28px; margin-top: 24px; counter-reset: o; }
+.order li { counter-increment: o; display: flex; flex-direction: column; padding-top: 14px; border-top: 1px solid var(--line); color: var(--soft); }
+.order li strong { color: var(--night); }
+.order li strong::before { content: counter(o) ". "; color: var(--gold-deep); }
 
 @media (max-width: 860px) {
-  .wrap, .reveal { width: calc(100% - 40px); }
-  .section, .know, .book, .kitchen { padding-block: 72px; }
-  .call { padding-block: 84px; }
-  .nav nav { display: none; }
+  .wrap, .reveal, .nav, .heroBar, .bookInner { width: calc(100% - 32px); }
+  .section, .know, .book, .beyond, .intro { padding-block: 72px; }
+  .nav nav, .nav em { display: none; }
   .nav .navCta { margin-left: auto; }
+  .reveal { padding: 56px 0 24px; }
+  .heroBar { padding-bottom: 60px; }
+  .bar { grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px; }
+  .barRoom, .bar > button, .bar > p { grid-column: 1 / -1; }
+  .site .intro ul { gap: 28px; }
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .floating { left: 12px; right: 12px; bottom: 12px; width: auto; justify-content: center; padding: 8px; transform: translateY(20px); }
+  .floating.on { transform: none; }
+  .floating span { display: none; }
+  .floating button { width: 100%; }
   .wayGrid { grid-template-columns: 1fr; gap: 8px; align-self: flex-start; padding-top: 40px; }
   .wayGrid .steps { margin-top: 20px; }
   .map { justify-self: center; max-width: 250px; max-height: 34svh; }
   .sideShade { background: #06231ac2; }
-  .place, .rooms, .split, .outings, .reviews > div, .three, .monday { grid-template-columns: 1fr; gap: 28px; }
-  .place article:nth-child(2) { margin-top: 0; }
-  .tall { aspect-ratio: 4 / 5; }
+  .rooms, .split, .outings, .reviews > div, .three, .monday, .site .order { grid-template-columns: 1fr; gap: 28px; }
   .months { grid-template-columns: repeat(4, 1fr); }
-  .form { grid-template-columns: 1fr 1fr; padding: 18px; }
   .shift > div { grid-template-columns: 1fr; gap: 4px; }
   .shift > div:first-child { display: none; }
   .shift span:nth-child(2) { text-decoration: line-through; }
