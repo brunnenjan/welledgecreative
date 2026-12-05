@@ -2,8 +2,11 @@
 
 import { type FormEvent, type RefObject, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ADD_ONS, INCLUDED, MONTHS, REVIEWS, ROOMS, ROOM_FACTS } from "../homepage/data";
+import { ADD_ONS, INCLUDED, MONTHS, REVIEWS, ROOM_FACTS } from "../homepage/data";
 import ForKary from "./ForKary";
+import Lightbox, { type Open } from "./Lightbox";
+import RoomShow, { type Choice } from "./RoomShow";
+import { BAY_PHOTOS, GALLERY, ROOM_PHOTOS, SUITE_PHOTOS } from "./photos";
 import s from "./stays.module.css";
 
 /**
@@ -28,31 +31,24 @@ const WAY = [
 const DAY = [
   { img: "yoga-deck", time: "Early", title: "Wake to birds and surf", text: "Coffee, then the deck above the water. Stretch, read or do nothing at all." },
   { img: "season-reef", time: "Midday", title: "Into the sea", text: "Swim in the bay. Snorkeling over the reef in front of it when the water is calm." },
-  { img: "season-coconuts", time: "Afternoon", title: "Into the jungle", text: "Walk to a hidden beach or a waterfall, or stay in the hammock and let the monkeys do the talking." },
-  { img: "fruit", time: "Evening", title: "From the kitchen to the dark", text: "Nhung cooks with what grows here. Then night falls, with the sound of the sea and no traffic at all." },
+  { img: "photos/porch-hammock", time: "Afternoon", title: "Into the jungle", text: "Walk to a hidden beach or a waterfall, or stay in the hammock and let the monkeys do the talking." },
+  { img: "photos/sunset-coast", time: "Evening", title: "From the kitchen to the dark", text: "Nhung cooks with what grows here. Then night falls, with the sound of the sea and no traffic at all." },
 ];
 
 const ANY = "Any room";
-const CHOICES = [
-  { id: "Eco-Bungalow Room", img: ROOMS[0].img, name: ROOMS[0].name, facts: ["4 private rooms", "Up to 2 guests", "Ocean view"], text: ROOMS[0].text, max: 2 },
-  { id: "Eco-Bungalow Suite", img: ROOMS[1].img, name: ROOMS[1].name, facts: ["4 suites", "Up to 4 guests", "Two beds"], text: ROOMS[1].text, max: 4 },
-  { id: "The whole bay", img: "bay-from-sea", name: "The whole bay", facts: ["All 8 bungalows", "Up to 24 guests", "Only your people"], text: "For a family gathering, a group of friends, or a retreat.", max: 24 },
+const CHOICES: Choice[] = [
+  { id: "Eco-Bungalow Suite", name: "Eco-Bungalow Suites", line: "4 suites · up to 4 guests each", facts: ["Two beds", "Tall open-beam ceiling", "Veranda with hammock", "Garden and sea"], text: "White walls, dark timber and room to breathe. Two beds under a high roof, the door open to the garden and a veranda toward the water.", max: 4, photos: SUITE_PHOTOS },
+  { id: "Eco-Bungalow Room", name: "Eco-Bungalow Rooms", line: "4 private rooms · up to 2 guests each", facts: ["Own balcony", "Hammock", "Ocean view", "Windows to the palms"], text: "Raised to catch the breeze. A quiet room for one or two, with the sea in the windows and a hammock outside the door.", max: 2, photos: ROOM_PHOTOS },
+  { id: "The whole bay", name: "The whole bay", line: "All 8 bungalows · up to 24 guests", facts: ["Only your people", "Shala and yoga deck", "Spa area and pool", "For gatherings and retreats"], text: "Every bungalow for one group: a family gathering, a circle of friends, or a retreat.", max: 24, photos: BAY_PHOTOS },
 ];
 
 const BEYOND = [
-  { name: "From the kitchen", text: "Nhung cooks with fruit and greens that grow around you. Gluten-free; vegetarian and vegan as standard." },
-  { name: "Body and rest", text: "Yoga shala and deck, spa area, cold plunge and pool." },
-  { name: "Out into the bay", text: "Jungle walks to beaches and natural pools. Snorkeling, diving, surfing and more." },
+  { img: "photos/breakfast-sea", name: "From the kitchen", text: "Nhung cooks with fruit and greens that grow around you. Gluten-free; vegetarian and vegan as standard." },
+  { img: "photos/meditation", name: "Body and rest", text: "Yoga shala and deck, spa area, cold plunge and pool." },
+  { img: "season-reef", name: "Out into the bay", text: "Jungle walks to beaches and natural pools. Snorkeling, diving, surfing and more." },
 ];
 
-const GALLERY = [
-  { img: "veranda", alt: "A hammock on a veranda facing the sea" },
-  { img: "yoga-deck", alt: "The deck above the water" },
-  { img: "season-turtles-duo", alt: "Turtle hatchlings and a green turtle" },
-  { img: "shala", alt: "The shala between the palms" },
-  { img: "season-surf", alt: "Swell on the rocks of the bay" },
-  { img: "fruit", alt: "Fruit from the bay" },
-];
+const FOOD = ["photos/breakfast-tray", "photos/lunch-plate", "photos/lunch-bowl", "fruit"];
 
 const KNOW: { q: string; a: string; confirm?: boolean }[] = [
   { q: "How do I book?", a: "Choose your room and dates on this page. Rates, free rooms and payment come from our booking system." },
@@ -302,6 +298,7 @@ export default function StaysContent({ fonts }: { fonts: string }) {
   const [month, setMonth] = useState(0);
   const [stay, setStay] = useState<Stay>({ room: ANY, from: "", to: "", adults: 2, children: 0 });
   const [today, setToday] = useState("");
+  const [view, setView] = useState<Open>(null);
   const [bar, setBar] = useState(false);
 
   useEffect(() => setToday(iso(Date.now() - new Date().getTimezoneOffset() * 60000)), []);
@@ -376,49 +373,23 @@ export default function StaysContent({ fonts }: { fonts: string }) {
         </div>
       </section>
 
-      {/* 2. What this place is, in one breath */}
-      <section className={s.intro}>
+      {/* 2. The rooms, at the centre */}
+      <section id="rooms" className={s.roomsBand}>
         <div className={s.wrap}>
-          <p className={s.kicker}>Brisa Bahía, Bahía El Aguacate</p>
-          <h2>More than a place to sleep.</h2>
-          <p>Eight bungalows in a bay you reach by boat. No traffic, no crowds. Sea, rain, birds, monkeys, wind.</p>
-          <ul>
-            <li><strong>8</strong>bungalows by the sea</li>
-            <li><strong>0</strong>roads into the bay</li>
-            <li><strong>100%</strong>solar power</li>
-          </ul>
-          <figure>
-            <blockquote>&ldquo;{REVIEWS[1].text}&rdquo;</blockquote>
-            <figcaption>{REVIEWS[1].name}</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      {/* 3. Rooms first: what can be booked */}
-      <section id="rooms" className={`${s.section} ${s.drawn}`}>
-        <div className={s.wrap}>
-          <p className={s.kicker}>Suites and rooms</p>
-          <h2>Choose your place by the sea.</h2>
-          <div className={s.rooms}>
-            {CHOICES.map((c) => (
-              <article key={c.id}>
-                <div className={s.roomImg}>
-                  <Image src={`${IMG}/${c.img}.webp`} alt={c.name} fill sizes="(max-width: 860px) 100vw, 33vw" />
-                  <span>Rate on request</span>
-                </div>
-                <div className={s.roomBody}>
-                  <h3>{c.name}</h3>
-                  <ul>
-                    {c.facts.map((f) => (
-                      <li key={f}>{f}</li>
-                    ))}
-                  </ul>
-                  <p>{c.text}</p>
-                  <button type="button" onClick={() => pick(c.id)}>Check availability</button>
-                </div>
-              </article>
-            ))}
+          <div className={s.roomsHead}>
+            <div>
+              <p className={s.kicker}>Suites and rooms</p>
+              <h2>Choose your place by the sea.</h2>
+            </div>
+            <ul>
+              <li><strong>8</strong>bungalows</li>
+              <li><strong>0</strong>roads in</li>
+              <li><strong>100%</strong>solar</li>
+            </ul>
           </div>
+          {CHOICES.map((c, i) => (
+            <RoomShow key={c.id} room={c} flip={i % 2 === 1} onView={(index) => setView({ photos: c.photos, index })} onPick={() => pick(c.id)} />
+          ))}
           <p className={s.every}>In every bungalow</p>
           <ul className={s.chips}>
             {ROOM_FACTS.map((f) => (
@@ -428,26 +399,44 @@ export default function StaysContent({ fonts }: { fonts: string }) {
         </div>
       </section>
 
+      {/* 3. What this place is, in one breath */}
+      <section className={s.intro}>
+        <Image src={`${IMG}/photos/sunset-coast.webp`} alt="" fill sizes="100vw" />
+        <div className={s.wrap}>
+          <p className={s.kicker}>Brisa Bahía, Bahía El Aguacate</p>
+          <h2>More than a place to sleep.</h2>
+          <p>A bay you reach by boat. No traffic, no crowds. Sea, rain, birds, monkeys, wind.</p>
+          <figure>
+            <blockquote>&ldquo;{REVIEWS[1].text}&rdquo;</blockquote>
+            <figcaption>{REVIEWS[1].name}</figcaption>
+          </figure>
+        </div>
+      </section>
+
       {/* 4. What a stay holds */}
       <section id="experiences" className={s.beyond}>
-        <div className={`${s.wrap} ${s.split} ${s.top}`}>
-          <div>
-            <p className={s.kicker}>The Brisa experience</p>
-            <h2>Beyond your stay.</h2>
-            <p>Food, rest and days out between jungle and reef.</p>
-            <div className={s.beyondImg}>
-              <Image src={`${IMG}/bungalows.webp`} alt="Bungalows in the garden" fill sizes="(max-width: 860px) 100vw, 50vw" />
-            </div>
-          </div>
-          <div className={s.boxes}>
+        <div className={s.wrap}>
+          <p className={s.kicker}>The Brisa experience</p>
+          <h2>Beyond your room.</h2>
+          <div className={s.cards}>
             {BEYOND.map((b) => (
               <article key={b.name}>
+                <div className={s.cardImg}>
+                  <Image src={`${IMG}/${b.img}.webp`} alt="" fill sizes="(max-width: 860px) 100vw, 33vw" />
+                </div>
                 <h3>{b.name}</h3>
                 <p>{b.text}</p>
               </article>
             ))}
-            <p className={s.todo}>Which meals and activities come with a night: to confirm</p>
           </div>
+          <div className={s.food}>
+            {FOOD.map((f) => (
+              <div key={f}>
+                <Image src={`${IMG}/${f}.webp`} alt="Food from Brisa Bahía" fill sizes="(max-width: 860px) 50vw, 25vw" />
+              </div>
+            ))}
+          </div>
+          <p className={s.todo}>Which meals and activities come with a night: to confirm</p>
         </div>
       </section>
 
@@ -481,19 +470,24 @@ export default function StaysContent({ fonts }: { fonts: string }) {
       </section>
 
       {/* 6. Pictures and voices */}
-      <section id="gallery" className={`${s.section} ${s.drawn}`}>
+      <section id="gallery" className={s.galleryBand}>
         <div className={s.wrap}>
-          <p className={s.kicker}>Highlights</p>
-          <h2>A glimpse of the bay.</h2>
-          <div className={s.gallery}>
-            {GALLERY.map((g) => (
-              <div key={g.img}>
-                <Image src={`${IMG}/${g.img}.webp`} alt={g.alt} fill sizes="(max-width: 860px) 50vw, 33vw" />
-              </div>
+          <p className={s.kicker}>Impressions</p>
+          <h2>The bay, picture by picture.</h2>
+          <div className={s.mosaic}>
+            {GALLERY.map((g, i) => (
+              <button key={g.src} type="button" onClick={() => setView({ photos: GALLERY, index: i })} aria-label={`Enlarge: ${g.alt}`}>
+                <Image src={g.src} alt={g.alt} fill sizes="(max-width: 860px) 50vw, 25vw" />
+              </button>
             ))}
           </div>
         </div>
       </section>
+
+      <div className={s.panorama}>
+        <Image src={`${IMG}/photos/couple-sunset.webp`} alt="Two guests watching the evening sky over the sea" fill sizes="100vw" />
+        <p className={s.script}>Stay a little longer</p>
+      </div>
 
       <section className={`${s.wrap} ${s.section} ${s.reviews}`}>
         <p className={s.kicker}>From people who stayed</p>
@@ -541,7 +535,7 @@ export default function StaysContent({ fonts }: { fonts: string }) {
       {/* The way in: further down, once the stay is wanted */}
       <section id="way" ref={way} className={`${s.story} ${s.way}`}>
         <div className={s.stage}>
-          {["", "between", "dock", "bay-from-sea"].map((img, i) =>
+          {["", "between", "photos/boats-dock", "photos/aerial-bay"].map((img, i) =>
             img ? (
               <div key={img} className={`${s.layer} ${wayStep === i ? s.on : ""}`}>
                 <Image src={`${IMG}/${img}.webp`} alt="" fill sizes="100vw" />
@@ -596,7 +590,7 @@ export default function StaysContent({ fonts }: { fonts: string }) {
 
       {/* 10. Book */}
       <section id="book" className={s.book}>
-        <Image src={`${IMG}/season-rest.webp`} alt="" fill sizes="100vw" />
+        <Image src={`${IMG}/photos/night-moon.webp`} alt="" fill sizes="100vw" />
         <div className={s.shade} />
         <div className={s.bookInner}>
           <p className={s.script}>Your turn</p>
@@ -618,6 +612,8 @@ export default function StaysContent({ fonts }: { fonts: string }) {
       </footer>
 
       <ForKary />
+
+      <Lightbox open={view} onClose={() => setView(null)} />
 
       <BookingStep stay={stay} dialog={dialog} />
 

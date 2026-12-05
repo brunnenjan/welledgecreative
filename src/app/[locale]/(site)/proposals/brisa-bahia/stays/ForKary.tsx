@@ -38,6 +38,7 @@ const NEED = [
   "Rates, minimum stay, deposit and cancellation",
   "What a night includes: meals, pickup, a hotel night in Medellín",
   "Check-in and check-out times",
+  "Please check that I assigned the photos to the right room type, and that I may use all of them",
   "New photos after the changes, and the date you want to be live",
 ];
 

@@ -64,8 +64,6 @@
 .mapBay.on { fill: var(--gold); }
 
 
-.roomImg { position: relative; aspect-ratio: 4 / 3; }
-.roomImg span { position: absolute; top: 14px; right: 0; padding: 4px 14px; background: #0a1f16e6; color: var(--gold); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px !important; }
 .chips li { padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.9rem; }
 
@@ -144,48 +142,15 @@
 .bar > p { grid-column: 1 / -1; font-size: 0.9rem; color: #ffe0b8; }
 .bar > p button { border: 0; border-bottom: 1px solid currentColor; padding: 0; background: none; color: #fff; font: 700 0.9rem var(--font-body), sans-serif; cursor: pointer; }
 
-.intro { padding: 110px 0; background: url("/proposals/brisa-bahia/tex-palm.webp") center / cover, var(--night); color: #d8e3dd; text-align: center; }
-.intro h2 { margin-inline: auto !important; color: #fff !important; }
-.intro .kicker { color: var(--gold) !important; }
-.site .intro .wrap > p:not(.kicker) { margin: 20px auto 0; max-width: 36rem; font-size: 1.12rem; }
-.site .intro ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 56px; margin-top: 46px; }
-.intro li { display: flex; flex-direction: column; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; }
-.intro li strong { font-family: var(--font-title), serif; font-size: 3rem; font-weight: 400; letter-spacing: 0; color: var(--gold); }
-.site .intro figure { max-width: 40rem; margin: 52px auto 0; }
-.intro blockquote { font-family: var(--font-title), serif; font-size: 1.35rem; line-height: 1.5; color: #fff; }
-.intro figcaption { margin-top: 12px; font-size: 0.82rem; }
 
-/* The drawing behind the light sections is traced from their own photo of the shala. */
-.drawn { position: relative; isolation: isolate; background: var(--sand); }
-.drawn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("/proposals/brisa-bahia/sketch-shala.jpg") left bottom / min(1100px, 100%) auto no-repeat; mix-blend-mode: multiply; opacity: 0.34; -webkit-mask-image: linear-gradient(180deg, transparent, #000 45%); mask-image: linear-gradient(180deg, transparent, #000 45%); }
 
-.rooms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 48px; }
-.rooms article { display: flex; flex-direction: column; overflow: hidden; border-radius: 12px; background: #fffdf9; box-shadow: 0 18px 40px -28px #0a1f1666; }
-.roomImg { position: relative; aspect-ratio: 4 / 3; }
-.roomImg img, .beyondImg img, .gallery img, .book > img { object-fit: cover; }
-.roomImg span { position: absolute; top: 14px; right: 0; padding: 4px 14px; background: #0f2a22eb; color: var(--gold); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-.roomBody { display: flex; flex: 1; flex-direction: column; gap: 12px; padding: 22px; }
-.roomBody h3 { color: var(--jungle); }
-.site .roomBody ul { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.8rem; font-weight: 700; color: var(--gold-deep); }
-.roomBody button { margin-top: auto; padding: 13px 20px; border: 0; border-radius: 6px; background: var(--jungle); color: #fff; font: 700 0.9rem var(--font-body), sans-serif; cursor: pointer; }
 .site .every { margin-top: 44px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-deep); }
 .site .every + .chips { margin-top: 14px !important; }
 .chips li { background: #fffdf9cc; }
 
-.beyond { padding-block: 120px; background: url("/proposals/brisa-bahia/tex-contour.webp") center / 620px, #0f2a22; color: #e3ebe7; }
-.beyond h2 { color: #fff; }
-.beyond .kicker { color: var(--gold) !important; }
-.beyond h2 + p { margin-top: 16px; }
-.beyondImg { position: relative; aspect-ratio: 4 / 3; margin-top: 36px; overflow: hidden; border-radius: 220px 220px 8px 8px; }
-.boxes { display: grid; gap: 16px; }
-.boxes article { padding: 38px 32px; border: 1px solid #f1cd7e80; text-align: center; }
-.boxes h3 { color: #fff; }
-.boxes article p { margin-top: 10px; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
 .top { align-items: start; }
 
-.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 44px; }
-.gallery div { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 10px; }
 
 .book { position: relative; padding-block: 130px; background: var(--night); color: #eef3f0; text-align: center; }
 .book .shade { background: linear-gradient(180deg, #0a1f16b3, #0a1f16d9); }
@@ -216,17 +181,96 @@
 .order li strong { color: var(--night); }
 .order li strong::before { content: counter(o) ". "; color: var(--gold-deep); }
 
+/* Rooms: the centre of the page. Warm sand with a soft light, large pictures. */
+.roomsBand { padding-block: 110px 100px; background: radial-gradient(900px 600px at 100% 0%, #f1cd7e40, transparent 70%), radial-gradient(900px 700px at 0% 55%, #afd6c94d, transparent 70%), linear-gradient(180deg, #fbf7f0, #f1e9dc); }
+.roomsHead { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px; }
+.site .roomsHead ul { display: flex; gap: 38px; }
+.roomsHead li { display: flex; flex-direction: column; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--soft); }
+.roomsHead li strong { font-family: var(--font-title), serif; font-size: 2.4rem; font-weight: 400; letter-spacing: 0; line-height: 1.1; color: var(--jungle); }
+.show { display: grid; grid-template-columns: 1.65fr 1fr; gap: 44px; align-items: center; margin-top: 72px; }
+.flip { grid-template-columns: 1fr 1.65fr; }
+.flip .showMedia { order: 2; }
+.showMedia { min-width: 0; }
+.showMain { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; border: 0; border-radius: 18px; padding: 0; background: #ddd3c2; cursor: zoom-in; box-shadow: 0 34px 60px -38px #0a1f1699; }
+.showMain img, .thumbs img, .cardImg img, .food img, .mosaic img, .panorama img, .intro > img, .book > img { object-fit: cover; }
+.showMain img { animation: fade 0.5s ease; }
+@keyframes fade { from { opacity: 0.35; } to { opacity: 1; } }
+.showMain span { position: absolute; right: 14px; bottom: 14px; padding: 5px 14px; border-radius: 999px; background: #0f2a22d9; color: #fff; font: 600 0.76rem var(--font-body), sans-serif; }
+.thumbs { display: flex; gap: 8px; margin-top: 10px; padding: 2px; overflow-x: auto; scrollbar-width: thin; }
+.thumbs button { position: relative; flex: 0 0 86px; height: 62px; overflow: hidden; border: 0; border-radius: 8px; padding: 0; opacity: 0.85; cursor: pointer; }
+.thumbs button[aria-pressed="true"] { opacity: 1; outline: 2px solid #c79a3f; outline-offset: -2px; }
+.showText { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.showText small { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-deep); }
+.site .showText h3 { font-size: clamp(1.9rem, 3vw, 2.5rem); color: var(--jungle); }
+.site .showText ul { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 0 18px; }
+.showText li { padding: 10px 0; border-top: 1px solid #0a1f161f; font-size: 0.9rem; font-weight: 600; }
+.site .rate { font-family: var(--font-title), serif; font-size: 1.3rem; color: var(--jungle); }
+.pick { padding: 15px 30px; border: 0; border-radius: 6px; background: var(--jungle); color: #fff; font: 700 0.95rem var(--font-body), sans-serif; cursor: pointer; }
+.pick:hover { background: #0f2a22; }
+.site .every { margin-top: 70px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-deep); }
+.site .every + .chips { margin-top: 14px !important; }
+.chips li { background: #fffdf9cc; }
+
+.intro { position: relative; padding: 150px 0; overflow: hidden; background: var(--night); color: #eef3f0; text-align: center; }
+.intro::after { content: ""; position: absolute; inset: 0; background: #07191199; }
+.intro .wrap { position: relative; z-index: 1; }
+.intro h2 { margin-inline: auto !important; color: #fff !important; }
+.intro .kicker { color: var(--gold) !important; }
+.site .intro .wrap > p:not(.kicker) { margin: 20px auto 0; max-width: 36rem; font-size: 1.12rem; }
+.site .intro figure { max-width: 40rem; margin: 52px auto 0; }
+.intro blockquote { font-family: var(--font-title), serif; font-size: 1.4rem; line-height: 1.5; color: #fff; }
+.intro figcaption { margin-top: 12px; font-size: 0.82rem; }
+
+.beyond { padding-block: 120px; background: url("/proposals/brisa-bahia/tex-palm.webp") center / cover, #06150f; color: #e3ebe7; }
+.beyond h2 { color: #fff; }
+.beyond .kicker { color: var(--gold) !important; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 48px; }
+.cardImg { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 200px 200px 10px 10px; }
+.cards h3 { margin-top: 20px; color: #fff; }
+.cards p { margin-top: 8px; }
+.food { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 48px; }
+.food div { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 10px; }
+
+.galleryBand { padding-block: 110px; background: radial-gradient(800px 600px at 0% 0%, #f1cd7e33, transparent 70%), linear-gradient(180deg, #fbf7f0, #efe7d9); }
+.mosaic { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 190px; grid-auto-flow: dense; gap: 10px; margin-top: 44px; }
+.mosaic button { position: relative; overflow: hidden; border: 0; border-radius: 10px; padding: 0; background: #ddd3c2; cursor: zoom-in; }
+.mosaic button:nth-child(8n + 1) { grid-column: span 2; grid-row: span 2; }
+.mosaic button:nth-child(8n + 4), .mosaic button:nth-child(8n + 7) { grid-row: span 2; }
+.mosaic img { transition: transform 0.6s ease; }
+.mosaic button:hover img { transform: scale(1.05); }
+.panorama { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 70svh; min-height: 380px; overflow: hidden; }
+.site .panorama p { position: relative; margin-bottom: 36px; font-size: 3.2rem; text-shadow: 0 2px 18px #000a; }
+
+.light { width: 100vw; max-width: 100vw; height: 100svh; max-height: 100svh; margin: 0; border: 0; padding: 0; background: #050f0af7; color: #fff; }
+.light::backdrop { background: #050f0a; }
+.lightStage { position: absolute; inset: 62px 16px 74px; }
+.lightStage img { object-fit: contain; }
+.site .light p { position: absolute; left: 16px; right: 16px; bottom: 20px; text-align: center; font-size: 0.9rem; }
+.light p span { margin-left: 12px; opacity: 0.6; }
+.prev, .next, .lightClose { position: absolute; z-index: 2; width: 48px; height: 48px; border: 1px solid #ffffff4d; border-radius: 50%; background: #0f2a22cc; color: #fff; font-size: 1.7rem; line-height: 1; cursor: pointer; }
+.prev { left: 14px; top: calc(50% - 24px); }
+.next { right: 14px; top: calc(50% - 24px); }
+.lightClose { right: 14px; top: 10px; }
+
 @media (max-width: 860px) {
   .wrap, .reveal, .nav, .heroBar, .bookInner { width: calc(100% - 32px); }
-  .section, .know, .book, .beyond, .intro { padding-block: 72px; }
+  .section, .know, .book, .beyond, .intro, .roomsBand, .galleryBand { padding-block: 72px; }
   .nav nav, .nav em { display: none; }
   .nav .navCta { margin-left: auto; }
   .reveal { padding: 56px 0 24px; }
   .heroBar { padding-bottom: 60px; }
   .bar { grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px; }
   .barRoom, .bar > button, .bar > p { grid-column: 1 / -1; }
-  .site .intro ul { gap: 28px; }
-  .gallery { grid-template-columns: 1fr 1fr; }
+  .show, .flip { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 56px; }
+  .flip .showMedia { order: 0; }
+  .showMain { aspect-ratio: 4 / 3; }
+  .pick { width: 100%; }
+  .cards { grid-template-columns: 1fr; gap: 34px; }
+  .food { grid-template-columns: 1fr 1fr; }
+  .mosaic { grid-template-columns: 1fr 1fr; grid-auto-rows: 130px; }
+  .lightStage { inset: 62px 4px 150px; }
+  .site .light p { bottom: 84px; }
+  .prev, .next { top: auto; bottom: 20px; }
   .floating { left: 12px; right: 12px; bottom: 12px; width: auto; justify-content: center; padding: 8px; transform: translateY(20px); }
   .floating.on { transform: none; }
   .floating span { display: none; }
@@ -235,7 +279,7 @@
   .wayGrid .steps { margin-top: 20px; }
   .map { justify-self: center; max-width: 250px; max-height: 34svh; }
   .sideShade { background: #06231ac2; }
-  .rooms, .split, .outings, .reviews > div, .three, .monday, .site .order { grid-template-columns: 1fr; gap: 28px; }
+  .split, .outings, .reviews > div, .three, .monday, .site .order { grid-template-columns: 1fr; gap: 28px; }
   .months { grid-template-columns: repeat(4, 1fr); }
   .shift > div { grid-template-columns: 1fr; gap: 4px; }
   .shift > div:first-child { display: none; }
