@@ -9,11 +9,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return locale === "de"
     ? {
         title: "One Last Good Idea: Landingpage für Imagefilme | Well Edge Creative",
-        description: "Wie ein Filmteam für Hotels, Villen, Airbnbs und Boote eine eigene Seite mit eigener Domain bekam: Filme zuerst, Kontakt per WhatsApp oder E-Mail.",
+        description: "Wie ein Filmteam für Anwesen, Villen und Yachten eine eigene Seite mit eigener Domain bekam: Filme zuerst, Kontakt per WhatsApp oder E-Mail.",
       }
     : {
         title: "One Last Good Idea: a landing page for image films | Well Edge Creative",
-        description: "How a film crew for hotels, villas, Airbnb stays and boats got its own page and domain: films first, contact by WhatsApp or email.",
+        description: "How a film crew for estates, villas and yachts got its own page and domain: films first, contact by WhatsApp or email.",
       };
 }
 

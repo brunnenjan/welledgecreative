@@ -45,14 +45,14 @@ export const cases: Case[] = [
     year: "2026",
     role: ["Webdesign","Webdev","Domain & hosting"],
     outcome: "Own domain, films first, contact in one tap.",
-    summary: "A one-page site for a film crew that shoots hotels, villas, Airbnb stays and boats.",
-    problem: "Good footage needed a place where hosts see it and can get in touch.",
+    summary: "A one-page site for a film crew that shoots estates, villas and yachts.",
+    problem: "Good footage needed a place where owners see it and can get in touch.",
     approach: "Built the page as a journey, with an own design system and colours from their footage.",
     result: "A live page the two founders can send to possible clients.",
     site: "/case-studies/one-last-good-idea",
     color: "#0B2427",
     images: [
-      { src: "/case-studies/one-last-good-idea/home.webp", alt: "The One Last Good Idea homepage" },
+      { src: "/case-studies/one-last-good-idea/v2/home.webp", alt: "The One Last Good Idea homepage" },
     ],
   },
   {

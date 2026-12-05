@@ -15,7 +15,7 @@ import styles from "./onelastgoodidea.module.css";
  * taken on 4 December 2026.
  */
 
-const IMG = "/case-studies/one-last-good-idea";
+const IMG = "/case-studies/one-last-good-idea/v2";
 
 /** Outbound clicks to the partner, counted only after analytics consent. */
 const visit = (place: string) => () => track("partner_click", { partner: "onelastgoodidea", place });

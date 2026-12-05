@@ -57,7 +57,7 @@ export const COPY: Record<"en" | "de", Copy> = {
     "crumbWork": "Work",
     "eyebrow": "Case study · One Last Good Idea",
     "title": "A film crew, one page and a clear way to get in touch.",
-    "lead": "Luca and Clemens make image films for hotels, villas, Airbnb stays and boats. I designed and built their website, so the films come first and a host can write to them in one tap.",
+    "lead": "Luca and Clemens make films for estates, villas and yachts. I designed and built their website, so the films come first and an owner can write to them in one tap.",
     "visit": "Visit onelastgoodidea.com",
     "heroAlt": "The One Last Good Idea homepage: Guests don't book rooms. They book a feeling.",
     "facts": [
@@ -81,7 +81,7 @@ export const COPY: Record<"en" | "de", Copy> = {
     "startEyebrow": "Where we started",
     "startTitle": "Good footage needs a place to be seen.",
     "start": [
-      "A host or hotel owner should see within seconds what this crew does, what one shoot delivers and who stands behind the camera.",
+      "An owner of an estate, villa or yacht should see within seconds what this crew does, what one shoot delivers and who stands behind the camera.",
       "The page had to work as the first thing Luca and Clemens send to a possible client, on a phone as much as on a desktop."
     ],
     "workEyebrow": "What I did",
@@ -110,8 +110,8 @@ export const COPY: Record<"en" | "de", Copy> = {
       {
         "img": "process",
         "label": "On location",
-        "caption": "Outside, inside and from the air: what a shoot at a place looks like.",
-        "alt": "Section showing a villa filmed on location next to the benefits of filming there"
+        "caption": "Outside, inside and on the water: what a shoot at a place looks like.",
+        "alt": "Section showing a villa filmed on location next to what the shoot covers"
       },
       {
         "img": "work",
@@ -157,7 +157,7 @@ export const COPY: Record<"en" | "de", Copy> = {
     ],
     "partnerEyebrow": "Partnership",
     "partnerTitle": "Film and website, made to fit each other.",
-    "partnerIntro": "One Last Good Idea and Well Edge Creative work as partners for hosts who want to be seen and booked.",
+    "partnerIntro": "One Last Good Idea and Well Edge Creative work as partners for owners who want to be seen and booked.",
     "partners": [
       {
         "name": "One Last Good Idea",
@@ -177,7 +177,7 @@ export const COPY: Record<"en" | "de", Copy> = {
     "crumbWork": "Projekte",
     "eyebrow": "Fallstudie · One Last Good Idea",
     "title": "Ein Filmteam, eine Seite und ein klarer Weg zum Kontakt.",
-    "lead": "Luca und Clemens drehen Imagefilme für Hotels, Villen, Airbnbs und Boote. Ich habe ihre Website gestaltet und gebaut, damit die Filme zuerst wirken und Gastgeber sie mit einem Tipp erreichen.",
+    "lead": "Luca und Clemens drehen Filme für Anwesen, Villen und Yachten. Ich habe ihre Website gestaltet und gebaut, damit die Filme zuerst wirken und Eigentümer sie mit einem Tipp erreichen.",
     "visit": "onelastgoodidea.com ansehen",
     "heroAlt": "Die Startseite von One Last Good Idea: Guests don't book rooms. They book a feeling.",
     "facts": [
@@ -201,7 +201,7 @@ export const COPY: Record<"en" | "de", Copy> = {
     "startEyebrow": "Ausgangslage",
     "startTitle": "Gutes Material braucht einen Ort, an dem man es sieht.",
     "start": [
-      "Gastgeber und Hotelinhaber sollen in Sekunden sehen, was das Team macht, was ein Dreh liefert und wer hinter der Kamera steht.",
+      "Eigentümer von Anwesen, Villen und Yachten sollen in Sekunden sehen, was das Team macht, was ein Dreh liefert und wer hinter der Kamera steht.",
       "Die Seite soll das Erste sein, was Luca und Clemens möglichen Kunden schicken, auf dem Handy genauso wie am Rechner."
     ],
     "workEyebrow": "Was ich gemacht habe",
@@ -230,8 +230,8 @@ export const COPY: Record<"en" | "de", Copy> = {
       {
         "img": "process",
         "label": "Vor Ort",
-        "caption": "Außen, innen und aus der Luft: so sieht ein Dreh vor Ort aus.",
-        "alt": "Abschnitt mit einer gefilmten Villa neben den Vorteilen des Drehs vor Ort"
+        "caption": "Außen, innen und auf dem Wasser: so sieht ein Dreh vor Ort aus.",
+        "alt": "Abschnitt mit einer gefilmten Villa neben dem, was der Dreh abdeckt"
       },
       {
         "img": "work",
@@ -277,7 +277,7 @@ export const COPY: Record<"en" | "de", Copy> = {
     ],
     "partnerEyebrow": "Partnerschaft",
     "partnerTitle": "Film und Website, die zusammenpassen.",
-    "partnerIntro": "One Last Good Idea und Well Edge Creative arbeiten als Partner für Gastgeber, die gesehen und gebucht werden wollen.",
+    "partnerIntro": "One Last Good Idea und Well Edge Creative arbeiten als Partner für Eigentümer, die gesehen und gebucht werden wollen.",
     "partners": [
       {
         "name": "One Last Good Idea",
