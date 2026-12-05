@@ -85,6 +85,59 @@ function useStep(ref: RefObject<HTMLElement | null>, count: number) {
   return step;
 }
 
+/**
+ * The opening film: a short loop cut from Brisa Bahía's own header film. The still shows first; the
+ * film is left out for visitors who ask for less motion or less data, and it can be paused.
+ */
+function HeroFilm() {
+  const video = useRef<HTMLVideoElement>(null);
+  const [src, setSrc] = useState("");
+  const [playing, setPlaying] = useState(false);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (saveData || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const upright = window.matchMedia("(max-width: 860px) and (orientation: portrait)").matches;
+    setSrc(`${IMG}/video/hero-drone${upright ? "-portrait" : ""}.mp4`);
+  }, []);
+
+  useEffect(() => {
+    const el = video.current;
+    if (!el || !src) return;
+    el.muted = true;
+    el.play().catch(() => {});
+  }, [src]);
+
+  return (
+    <>
+      <Image src={`${IMG}/video/hero-drone-poster.webp`} alt="Brisa Bahía from the air: bungalows between rainforest and the Caribbean" fill priority sizes="100vw" className={s.openingImg} />
+      {src && (
+        <>
+          <video ref={video} className={`${s.film} ${playing ? s.on : ""}`} src={src} muted loop playsInline autoPlay preload="auto" aria-hidden="true" onPlaying={() => setPlaying(true)} />
+          <button
+            type="button"
+            className={s.pause}
+            onClick={() => {
+              const el = video.current;
+              if (!el) return;
+              if (el.paused) {
+                el.play().catch(() => {});
+              } else {
+                el.pause();
+                setPlaying(true);
+              }
+              setPaused(el.paused);
+            }}
+          >
+            {paused ? "Play film" : "Pause film"}
+          </button>
+        </>
+      )}
+    </>
+  );
+}
+
 /** The way in: the flight, then the last stretch by boat in a magnified inset. */
 function WayMap({ step }: { step: number }) {
   const on = (n: number) => (step >= n ? s.on : "");
@@ -175,7 +228,7 @@ export default function StaysContent({ fonts }: { fonts: string }) {
 
       {/* The call */}
       <section id="top" className={s.opening}>
-        <Image src={`${IMG}/beach-aerial.webp`} alt="Brisa Bahía from above: a beach between rainforest and the Caribbean" fill priority sizes="100vw" className={s.openingImg} />
+        <HeroFilm />
         <div className={s.shade} />
         <header className={s.nav}>
           <a href="#top" className={s.brand} aria-label="Brisa Bahía">
