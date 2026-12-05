@@ -1,5 +1,6 @@
 "use client";
 
+import PartnerFilm from "@/components/PartnerFilm";
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -378,6 +379,8 @@ export default function RetreatsContent() {
             </div>
           </div>
         </section>
+
+        <PartnerFilm place="retreats" />
 
         {/* Closing */}
         <section className={`${styles.wrap} ${styles.closing}`}>

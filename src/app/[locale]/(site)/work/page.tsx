@@ -1,6 +1,7 @@
 "use client";
 
 import WorkGrid from "@/components/WorkGrid";
+import PartnerFilm from "@/components/PartnerFilm";
 import { useI18n } from "@/components/providers/I18nProvider";
 
 export default function WorkPage() {
@@ -14,6 +15,8 @@ export default function WorkPage() {
           <WorkGrid />
         </div>
       </section>
+
+      <PartnerFilm place="work" />
     </div>
   );
 }

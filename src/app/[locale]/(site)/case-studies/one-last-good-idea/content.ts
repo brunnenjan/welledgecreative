@@ -157,7 +157,7 @@ export const COPY: Record<"en" | "de", Copy> = {
     ],
     "partnerEyebrow": "Partnership",
     "partnerTitle": "Film and website, made to fit each other.",
-    "partnerIntro": "One Last Good Idea and Well Edge Creative work as partners for owners who want to be seen and booked.",
+    "partnerIntro": "One Last Good Idea and Well Edge Creative work as partners for boutique hotels, yacht clubs, villas and everyone who wants to be seen and booked.",
     "partners": [
       {
         "name": "One Last Good Idea",
@@ -277,7 +277,7 @@ export const COPY: Record<"en" | "de", Copy> = {
     ],
     "partnerEyebrow": "Partnerschaft",
     "partnerTitle": "Film und Website, die zusammenpassen.",
-    "partnerIntro": "One Last Good Idea und Well Edge Creative arbeiten als Partner für Eigentümer, die gesehen und gebucht werden wollen.",
+    "partnerIntro": "One Last Good Idea und Well Edge Creative arbeiten als Partner für Boutique Hotels, Yachtclubs, Villen und alle, die gesehen und gebucht werden wollen.",
     "partners": [
       {
         "name": "One Last Good Idea",

@@ -1,5 +1,6 @@
 'use client';
 
+import PartnerFilm from "@/components/PartnerFilm";
 import { useI18n } from "@/components/providers/I18nProvider";
 
 export default function Services() {
@@ -32,6 +33,8 @@ export default function Services() {
           <p className="mt-2 text-black/70">{t("servicesPage.cta.body")}</p>
         </div>
       </section>
+
+      <PartnerFilm place="services" />
     </div>
   );
 }

@@ -1,0 +1,19 @@
+/* Film partner band: their deep water colour, so it reads as a partner and not as our own offer. */
+.band { padding: 64px 24px; background: #fff; }
+.card { display: grid; grid-template-columns: 1fr 1fr; width: min(1120px, 100%); margin-inline: auto; overflow: hidden; border-radius: 20px; background: #061719; color: #f2efe8; }
+.text { padding: 48px; }
+.text h2 { margin: 14px 0 0; font-size: clamp(1.6rem, 2.6vw, 2.3rem); font-weight: 700; line-height: 1.15; color: #f2efe8; text-wrap: balance; }
+.text p { margin: 16px 0 0; line-height: 1.65; color: #c8d6d4; }
+.text .eyebrow { margin: 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #56d1c7; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 30px; }
+.link { color: #f2efe8; font-weight: 600; border-bottom: 1px solid #f2efe866; }
+.link:hover { border-color: #56d1c7; }
+.media { position: relative; min-height: 320px; }
+.media img { object-fit: cover; object-position: left center; }
+
+@media (max-width: 800px) {
+  .band { padding: 40px 20px; }
+  .card { grid-template-columns: 1fr; }
+  .text { padding: 32px 24px; }
+  .media { order: -1; min-height: 0; aspect-ratio: 16 / 10; }
+}
