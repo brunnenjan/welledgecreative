@@ -14,6 +14,7 @@ export const SITE_PAGES = [
   "/logo-branding",
   "/case-studies/brisa-bahia",
   "/case-studies/vietnam-detox",
+  "/case-studies/one-last-good-idea",
   "/contact",
   "/imprint",
   "/privacy",
