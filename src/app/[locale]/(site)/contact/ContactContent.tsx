@@ -27,7 +27,7 @@ const COPY = {
     formTag: "Write me",
     formTitle: "Prefer to write?",
     topicLabel: "What is it about?",
-    topics: ["Retreat or wellness", "Website", "Branding", "Something else"],
+    topics: ["Retreat or wellness", "Website", "Branding", "Something else", "Film and drone"],
     name: "Name",
     email: "Email",
     website: "Website (if you have one)",
@@ -54,7 +54,7 @@ const COPY = {
     formTag: "Schreib mir",
     formTitle: "Lieber schreiben?",
     topicLabel: "Worum geht es?",
-    topics: ["Retreat oder Wellness", "Website", "Branding", "Etwas anderes"],
+    topics: ["Retreat oder Wellness", "Website", "Branding", "Etwas anderes", "Film und Drohne"],
     name: "Name",
     email: "E-Mail",
     website: "Website (falls vorhanden)",
@@ -88,6 +88,8 @@ export default function ContactContent() {
 
   useEffect(() => {
     startedAt.current = Date.now();
+    // Visitors from the film page arrive with the topic already chosen.
+    if (new URLSearchParams(window.location.search).get("topic") === "film") setTopic(4);
   }, []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {

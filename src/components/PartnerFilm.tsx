@@ -12,7 +12,7 @@ const COPY = {
     eyebrow: "Film partner",
     title: "A website shows your place. A film lets guests feel it.",
     text: "For boutique hotels, yacht clubs, villas and everyone who wants to be seen well: One Last Good Idea films your place, I build the website around it.",
-    story: "How we work together",
+    story: "Film and website",
     visit: "Watch their films",
     alt: "The One Last Good Idea homepage opening inside a villa",
   },
@@ -20,7 +20,7 @@ const COPY = {
     eyebrow: "Filmpartner",
     title: "Eine Website zeigt deinen Ort. Ein Film lässt Gäste ihn fühlen.",
     text: "Für Boutique Hotels, Yachtclubs, Villen und alle, die sich gut zeigen wollen: One Last Good Idea filmt deinen Ort, ich baue die Website darum.",
-    story: "So arbeiten wir zusammen",
+    story: "Film und Website",
     visit: "Ihre Filme ansehen",
     alt: "Die Startseite von One Last Good Idea mit Blick in eine Villa",
   },
@@ -39,7 +39,7 @@ export default function PartnerFilm({ place }: { place: string }) {
           <h2>{c.title}</h2>
           <p>{c.text}</p>
           <div className={s.actions}>
-            <Link href={`/${locale}/case-studies/one-last-good-idea`} className="btn btn-primary">
+            <Link href={`/${locale}/film`} className="btn btn-primary">
               {c.story}
             </Link>
             <a href={href} target="_blank" rel="noopener" className={s.link} onClick={() => track("partner_click", { partner: "onelastgoodidea", place })}>

@@ -1,0 +1,55 @@
+/* Film funnel: the partner's deep water and sand, with the site's orange button as the one action. */
+.header :global(.mobile-header) { display: flex; align-items: center; justify-content: space-between; padding-inline: max(24px, calc((100vw - 1280px) / 2)); }
+.header :global(.mobile-menu-overlay) { display: block; }
+
+.page { background: #f2efe8; color: #0b2427; }
+.page * { box-sizing: border-box; }
+.page h1, .page h2, .page h3, .page p, .page ul, .page ol { margin: 0; }
+.page ul, .page ol { list-style: none; padding: 0; }
+.page h1 { font-size: clamp(2.4rem, 5vw, 4.4rem); line-height: 1.05; letter-spacing: -0.035em; max-width: 17ch; text-wrap: balance; }
+.page h2 { font-size: clamp(1.8rem, 3.2vw, 2.8rem); line-height: 1.12; letter-spacing: -0.03em; max-width: 22ch; text-wrap: balance; color: #0b2427; }
+.page h3 { font-size: 1.15rem; line-height: 1.35; font-weight: 700; }
+.page p { line-height: 1.65; }
+.wrap { width: min(1120px, 100% - 96px); margin-inline: auto; }
+.page .eyebrow { margin-bottom: 16px; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #116b65; }
+
+.hero { position: relative; display: flex; align-items: flex-end; min-height: 100svh; padding: 140px 0 72px; overflow: hidden; background: #061719; }
+.video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shade { position: absolute; inset: 0; background: linear-gradient(0deg, #061719f2 0%, #061719b8 45%, #06171940 100%); }
+.heroText { position: relative; color: #f2efe8; }
+.page .heroText h1 { color: #f2efe8; }
+.page .heroText .eyebrow { color: #56d1c7; }
+.page .lead { margin-top: 22px; max-width: 38rem; font-size: 1.15rem; color: #dbe6e4; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 32px; }
+.ghost { padding: 13px 24px; border: 1px solid #f2efe880; border-radius: 999px; color: #f2efe8; font-weight: 600; }
+.ghost:hover { border-color: #56d1c7; }
+
+.section { padding-block: 96px; }
+.sand { background: #e6ded0; }
+.cards, .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 44px !important; }
+.shot { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 16px; }
+.shot img { object-fit: cover; }
+.cards h3 { margin-top: 18px; }
+.cards p, .cols p { margin-top: 8px; color: #4a6366; }
+.cols li { padding-top: 24px; border-top: 1px solid #0b242733; }
+.num { display: block; margin-bottom: 10px; font-size: 1.5rem; color: #116b65; }
+.more { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 36px !important; }
+.more a { font-weight: 600; color: #0b2427; border-bottom: 2px solid #22aaa1; }
+.client { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.page .text { margin: 18px 0 28px; max-width: 30rem; color: #4a6366; }
+.team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 40px !important; }
+.team li { display: flex; align-items: center; gap: 18px; }
+.team img { width: 80px; height: 80px; flex: none; border-radius: 50%; object-fit: cover; }
+.team p { font-size: 0.9rem; color: #4a6366; }
+.close { padding-block: 110px; background: #061719; color: #f2efe8; text-align: center; }
+.page .close h2 { margin-inline: auto; color: #f2efe8; }
+.page .close p { margin: 18px auto 0; max-width: 34rem; color: #c8d6d4; }
+.close .actions { justify-content: center; }
+
+@media (max-width: 800px) {
+  .wrap { width: calc(100% - 40px); }
+  .hero { padding: 120px 0 40px; }
+  .shade { background: linear-gradient(0deg, #061719f5 0%, #061719cc 60%, #06171966 100%); }
+  .section { padding-block: 68px; }
+  .cards, .cols, .client, .team { grid-template-columns: 1fr; gap: 28px; }
+}
