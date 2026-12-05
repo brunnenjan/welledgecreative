@@ -1,351 +1,472 @@
+"use client";
+
+import { type FormEvent, type RefObject, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Header from "@/components/Header";
+import { ADD_ONS, INCLUDED, KITCHEN, MONTHS, REVIEWS, ROOMS, ROOM_FACTS } from "../homepage/data";
+import ForKary from "./ForKary";
 import s from "./stays.module.css";
 
 /**
- * Second proposal for Brisa Bahía (December 2026): their model is changing away from retreats and
- * Kary asked for a site in the direction of a hotel template with a request bar. Photos and facts come
- * from the first proposal (Brisa Bahía's own material, November 2026); anything the new model may
- * change is marked "to confirm". The request bar is a picture of the idea and sends nothing.
+ * Second proposal for Brisa Bahía (December 2026): a booking page for secluded stays, told as the
+ * guest's journey while scrolling: the call, the crossing, the arrival, a day, a room, the booking.
+ * Facts and photos are Brisa Bahía's own (first proposal, November 2026). What was only said about
+ * retreats, or is unknown for stays, is marked "to confirm". The booking form sends nothing to us: it
+ * opens an email draft to Brisa Bahía.
  */
 const IMG = "/proposals/brisa-bahia";
 
-const AURELIA = "https://aurelia-template.framer.website/";
-
-const NAV = ["Home", "Rooms", "Experiences", "Gallery", "Contact"];
-
-// Room facts from the first proposal (Kary's answers, August 2026); rates stay out until Kary decides.
-const ROOMS = [
-  { img: "veranda", name: "Eco-Bungalow Rooms", facts: ["4 rooms", "Up to 2 guests"], text: "Raised on stilts to catch the breeze, each with its own balcony, hammock and ocean view." },
-  { img: "suite", name: "Eco-Bungalow Suites", facts: ["4 suites", "Up to 4 guests"], text: "Two beds under a tall open-beam ceiling, with a veranda onto the garden and the sea." },
-  { img: "bay-from-sea", name: "The whole bay", facts: ["All 8", "Up to 24 guests"], text: "Every bungalow for one group: families, friends, or a retreat if you keep that." },
+const WAY = [
+  { k: "Step one", title: "Fly to Medellín", text: "An international flight you would book anyway. Most travellers sleep one night in the city." },
+  { k: "Step two · about 1 hour", title: "A short flight to the coast", text: "From Olaya Herrera, the in-city airport. Flights go to Acandí Monday to Friday, charter flights to Capurganá on Mondays and Fridays." },
+  { k: "Step three", title: "The last stretch is water", text: "From Acandí about twenty minutes by boat into the bay, from Capurganá five to ten. Boats also leave Necoclí for Capurganá every morning." },
+  { k: "Arrival", title: "No road reaches us. That is the point.", text: "You step off the boat between jungle and sea. Nobody arrives here by accident." },
 ];
 
-const BEYOND = [
-  { name: "From the kitchen", text: "Nhung's kitchen, fruit from the property, herbal teas and Colombian coffee." },
-  { name: "Body and rest", text: "Yoga shala and deck, spa area, cold plunge and pool." },
-  { name: "Out into the bay", text: "Jungle walks and natural pools. Snorkeling, diving or surfing as extras." },
+const DAY = [
+  { img: "yoga-deck", time: "Early", title: "Wake to birds and surf", text: "Coffee, then the deck above the water. Stretch, read or do nothing at all." },
+  { img: "season-reef", time: "Midday", title: "Into the sea", text: "Swim in the bay. Snorkeling over the reef in front of it when the water is calm." },
+  { img: "season-coconuts", time: "Afternoon", title: "Into the jungle", text: "Walk to a hidden beach or a waterfall, or stay in the hammock and let the monkeys do the talking." },
+  { img: "fruit", time: "Evening", title: "From the kitchen to the dark", text: "Nhung cooks with what grows here. Then night falls, with the sound of the sea and no traffic at all." },
 ];
 
-const GALLERY = [
-  { img: "yoga-deck", alt: "The yoga deck" },
-  { img: "season-reef", alt: "The reef" },
-  { img: "shala", alt: "The shala by the sea" },
-  { img: "fruit", alt: "Fruit from the property" },
-  { img: "season-rest", alt: "Palms by the sea" },
-  { img: "dock", alt: "Boats at the dock" },
+const PLACE = [
+  { img: "between", title: "Between jungle and sea", text: "Protected rainforest behind you, the Caribbean in front." },
+  { img: "bungalows", title: "Off the grid", text: "Solar power, mountain spring water and eight bungalows." },
+  { img: "season-turtles-duo", title: "Wild neighbours", text: "Turtles nest on the beach in season. Seasonal, never promised." },
 ];
 
-// The new direction as I understand it from Kary's mail and the template; to be confirmed on Monday.
-const SHIFT = [
-  ["Who books", "Facilitators with a group", "Couples, families, friends and travellers"],
-  ["What they book", "The whole property for a retreat", "A room or suite for their dates, or the whole bay"],
-  ["How they book", "An inquiry, then calls", "Dates and room in the request bar, or online booking"],
-  ["What the homepage sells", "Hosting a retreat", "Staying in the bay"],
-  ["Retreats", "The main offer", "One page of their own, if you want to keep them"],
+const CHOICES = [
+  { id: "Eco-Bungalow Room", img: ROOMS[0].img, name: ROOMS[0].name, who: ROOMS[0].who, text: ROOMS[0].text, max: 2 },
+  { id: "Eco-Bungalow Suite", img: ROOMS[1].img, name: ROOMS[1].name, who: ROOMS[1].who, text: ROOMS[1].text, max: 4 },
+  { id: "The whole bay", img: "bay-from-sea", name: "The whole bay", who: "All 8 bungalows · up to 24 guests", text: "Only your people: a family gathering, friends, or a retreat.", max: 24 },
 ];
 
-const FAQ = [
-  { q: "Can I book just one room?", a: "That is the idea: by the night. Minimum stay to confirm with you." },
-  { q: "Are meals included?", a: "To confirm with you for stays." },
-  { q: "How do I get here?", a: "Fly into Medellín, then about an hour to Acandí or Capurganá, and a short boat ride into the bay." },
-  { q: "Is there air conditioning and hot water?", a: "No. Tall ceilings, a fan over every bed and the breeze from the sea." },
-  { q: "Should I bring cash?", a: "Yes. There are no ATMs in the area." },
-  { q: "When are check-in and check-out?", a: "To confirm with you." },
+const KNOW: { q: string; a: string; confirm?: boolean }[] = [
+  { q: "How do I get here?", a: "Fly to Medellín, take the short flight to Acandí or Capurganá, then the boat into the bay. From most US cities that means one night in Medellín and arriving the next morning." },
+  { q: "Do you pick me up?", a: "Tell us your flights and we agree on pickup, the hotel night in Medellín and the boat.", confirm: true },
+  { q: "What if my flight is delayed?", a: "There is more than one way in: Acandí on weekdays, charter flights to Capurganá, and morning boats from Necoclí." },
+  { q: "What is included in a night?", a: "Your bungalow. Meals and what else a night includes will stand here with the rates.", confirm: true },
+  { q: "Check-in, check-out, minimum stay?", a: "Times and minimum stay will stand here.", confirm: true },
+  { q: "Payment and cancellation?", a: "Deposit, payment and cancellation terms will stand here.", confirm: true },
+  { q: "Air conditioning and hot water?", a: "No. Tall ceilings, a fan over every bed and almost always a breeze." },
+  { q: "Is there Wi-Fi?", a: "Yes, there is Wi-Fi. The power is solar." },
+  { q: "Cash and extra costs?", a: "There are no ATMs in the area, so bring cash for trail entry fees, boat taxis and extras. Boat transfers have a luggage weight limit." },
+  { q: "What is the weather like?", a: "Warm all year, 24 to 30 °C, sea around 28 to 29 °C. December to April is drier; May to November brings bright mornings and some afternoon rain." },
+  { q: "Is it safe?", a: "Capurganá is considered one of the safest destinations on Colombia's Caribbean coast, and the owners live on site.", confirm: true },
 ];
 
-const MATCH = [
-  ["Large picture with a booking request bar", "Your bay from above, with name, email, room, dates, adults and children"],
-  ["Featured rooms with size, beds, guests and price", "Your suites and rooms. Sizes, beds and rates as you give them to me"],
-  ["Services page", "Experiences: kitchen, wellness, days in the bay"],
-  ["Gallery", "Your photos, new ones after the changes"],
-  ["Guest reviews", "Only real ones from your guests, with their permission"],
-  ["Questions before the stay", "Getting here, weather, cash, check-in"],
-  ["Contact page", "Your contact details and the request form"],
-];
+/** Which step of a tall section with a sticky stage is on screen. */
+function useStep(ref: RefObject<HTMLElement | null>, count: number) {
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const el = ref.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const total = r.height - window.innerHeight;
+      const p = total <= 0 ? 0 : Math.min(1, Math.max(0, -r.top / total));
+      el.style.setProperty("--p", p.toFixed(4));
+      setStep(Math.min(count - 1, Math.floor(p * count)));
+    };
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    return () => {
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+      cancelAnimationFrame(raf);
+    };
+  }, [ref, count]);
+  return step;
+}
 
-const BOOKING = [
-  { name: "A request form", tag: "Like the template's bar", text: "Guests pick room and dates and send a request. You answer and confirm. No extra system and no monthly fee for one." },
-  { name: "Your booking system", tag: "If you have one", text: "If you already use a system, I connect it to the new site, as far as it allows. Tell me its name and I will check." },
-  { name: "Live online booking", tag: "If you want it", text: "Guests see free dates and pay online through a booking system. Its provider charges its own fees." },
-];
-
-const PLAN = [
-  { time: "Week 1", name: "Shape", text: "We agree on rooms, rates, texts and photos. You see the design." },
-  { time: "Week 2", name: "Build", text: "I build the pages. You try them on your phone and tell me what to change." },
-  { time: "Week 3", name: "Launch", text: "Request form, old links redirected, domain switched." },
-];
-
-const NEED = [
-  "Is it rooms by the night, the whole property, or both? Do retreats stay?",
-  "Minimum stay, meals and what a night includes",
-  "Room list with sleeping places, and rates if they should show",
-  "Whether you use a booking system today, and which one",
-  "New photos after the changes, if you have them",
-  "The date you want to be live",
-];
-
-export default function StaysContent() {
+/** The way in: the flight, then the last stretch by boat in a magnified inset. */
+function WayMap({ step }: { step: number }) {
+  const on = (n: number) => (step >= n ? s.on : "");
   return (
-    <>
-      <Header className={s.header} />
-      <main className={s.page}>
-        <section className={`${s.wrap} ${s.intro}`}>
-          <p className={s.eyebrow}>For Kary and your partner</p>
-          <h1>From retreats to stays.</h1>
-          <p>
-            Hi Kary, you sent me the <a href={AURELIA} target="_blank" rel="noopener noreferrer">Aurelia template</a>.
-            I read it as a new direction: guests book a stay in the bay, not only a retreat. Here is what that
-            changes, a homepage built that way with your rooms and pictures, and timing and booking. Please correct
-            me where I got it wrong.
-          </p>
-        </section>
+    <svg className={s.map} viewBox="0 0 420 520" role="img" aria-label="Map: a flight from Medellín to Acandí or Capurganá, then a boat to Brisa Bahía">
+      <text x="180" y="24" className={s.mapSea}>CARIBBEAN SEA</text>
+      <text x="4" y="120" className={s.mapSea}>PANAMA</text>
+      <text x="96" y="430" className={s.mapSea}>COLOMBIA</text>
+      <path className={`${s.mapLine} ${on(1)}`} pathLength={1} d="M341 452Q170 330 70 180" />
+      <circle cx="341" cy="452" r="5" className={s.mapDot} />
+      <text x="330" y="478" textAnchor="end">Medellín</text>
+      <circle cx="70" cy="180" r="4" className={s.mapDot} />
+      <text x="82" y="198">Acandí</text>
+      <text x="82" y="214" className={s.mapSmall}>or Capurganá</text>
+      <path className={s.mapLink} d="M74 176 208 118" />
+      <circle cx="290" cy="130" r="92" className={s.mapInset} />
+      <text x="290" y="62" textAnchor="middle" className={s.mapSmall}>BY BOAT</text>
+      <path className={`${s.mapLine} ${on(2)}`} pathLength={1} d="M344 186Q318 138 268 118" />
+      <circle cx="344" cy="186" r="4" className={s.mapDot} />
+      <text x="336" y="206" textAnchor="end">Acandí</text>
+      <path className={`${s.mapLine} ${on(2)}`} pathLength={1} d="M236 90Q256 96 266 112" />
+      <circle cx="236" cy="90" r="4" className={s.mapDot} />
+      <text x="248" y="86">Capurganá</text>
+      <circle cx="268" cy="118" r="7" className={`${s.mapBay} ${on(3)}`} />
+      <text x="282" y="124" className={s.mapGold}>Brisa Bahía</text>
+    </svg>
+  );
+}
 
-        <section className={`${s.wrap} ${s.shift}`}>
-          <div className={s.match}>
-            <div>
-              <small>What changes</small>
-              <small>Until now</small>
-              <small>With stays</small>
-            </div>
-            {SHIFT.map(([what, before, after]) => (
-              <div key={what}>
-                <span>{what}</span>
-                <span>{before}</span>
-                <span>{after}</span>
-              </div>
-            ))}
+const nights = (from: string, to: string) => (from && to ? Math.round((Date.parse(to) - Date.parse(from)) / 86400000) : 0);
+
+export default function StaysContent({ fonts }: { fonts: string }) {
+  const way = useRef<HTMLElement>(null);
+  const day = useRef<HTMLElement>(null);
+  const wayStep = useStep(way, WAY.length);
+  const dayStep = useStep(day, DAY.length);
+  const [month, setMonth] = useState(0);
+  const [stay, setStay] = useState({ room: CHOICES[1].id, from: "", to: "", adults: 2, children: 0 });
+  const [sent, setSent] = useState(false);
+  const [bar, setBar] = useState(false);
+
+  // The booking button follows the guest once the opening is gone, and steps aside at the form.
+  useEffect(() => {
+    const update = () => {
+      const book = document.getElementById("book")?.getBoundingClientRect();
+      setBar(window.scrollY > window.innerHeight * 0.8 && !!book && book.top > window.innerHeight * 0.7);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  const set = (patch: Partial<typeof stay>) => {
+    setSent(false);
+    setStay((v) => ({ ...v, ...patch }));
+  };
+  const choice = CHOICES.find((c) => c.id === stay.room) ?? CHOICES[0];
+  const count = nights(stay.from, stay.to);
+  const guests = stay.adults + stay.children;
+
+  const pick = (room: string) => {
+    set({ room });
+    document.getElementById("book")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  // No backend in a draft: the request opens as an email to Brisa Bahía.
+  const send = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const body = [
+      `Room: ${stay.room}`,
+      `Check in: ${stay.from || "open"}`,
+      `Check out: ${stay.to || "open"}`,
+      `Adults: ${stay.adults}, children: ${stay.children}`,
+      "",
+      String(data.get("note") ?? ""),
+      "",
+      String(data.get("name") ?? ""),
+    ].join("\n");
+    window.location.href = `mailto:info@brisabahia.com?subject=${encodeURIComponent("Stay request, Brisa Bahía")}&body=${encodeURIComponent(body)}`;
+    setSent(true);
+  };
+
+  return (
+    <div className={`${s.site} ${fonts}`}>
+      {/* The site's cookie banner is not part of this draft. */}
+      <style>{".cookie-banner{display:none!important}"}</style>
+
+      {/* The call */}
+      <section id="top" className={s.opening}>
+        <Image src={`${IMG}/beach-aerial.webp`} alt="Brisa Bahía from above: a beach between rainforest and the Caribbean" fill priority sizes="100vw" className={s.openingImg} />
+        <div className={s.shade} />
+        <header className={s.nav}>
+          <a href="#top" className={s.brand} aria-label="Brisa Bahía">
+            <Image src={`${IMG}/brisa-mark-gold.svg`} alt="" width={54} height={54} priority unoptimized />
+          </a>
+          <nav aria-label="Page">
+            <a href="#way">Getting here</a>
+            <a href="#day">A day here</a>
+            <a href="#rooms">Rooms</a>
+            <a href="#know">Before you book</a>
+          </nav>
+          <a href="#book" className={s.navCta}>Book your stay</a>
+        </header>
+        <div className={s.reveal}>
+          <p className={s.script}>Between the jungle and the sea</p>
+          <h1>Stay where no road goes.</h1>
+          <p>A handful of bungalows in a secluded bay on Colombia&apos;s Caribbean coast, near Capurganá.</p>
+          <div className={s.ctas}>
+            <a href="#book" className={s.gold}>Check your dates</a>
+            <a href="#call" className={s.ghost}>Begin the journey ↓</a>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* The homepage draft: the order of the template's homepage, in Brisa Bahía's own look */}
-        <div className={s.mock} aria-label="Homepage draft">
-          <section className={s.hero}>
-            <Image src={`${IMG}/beach-aerial.webp`} alt="The bay of Brisa Bahía from above" fill priority sizes="100vw" />
-            <div className={s.shade} />
-            <div className={`${s.wrap} ${s.nav}`} aria-hidden="true">
-              <strong>Brisa Bahía</strong>
-              <span>
-                {NAV.map((n) => (
-                  <i key={n}>{n}</i>
-                ))}
-              </span>
-              <em>Capurganá, Colombia</em>
-            </div>
-            <div className={`${s.wrap} ${s.heroText}`}>
-              <p>Welcome to Brisa Bahía</p>
-              <h2>
-                Stay where
-                <br />
-                no road goes.
-              </h2>
-              <p>Rooms and suites in a private bay on Colombia&apos;s Caribbean coast, between rainforest and sea.</p>
-              <span className={s.ghost}>Discover rooms</span>
-              <div className={s.bar} aria-label="Request bar, a picture only">
-                {[
-                  ["Name", "Your name"],
-                  ["Email", "Your email"],
-                  ["Room type", "Select a room"],
-                  ["Check in", "Date"],
-                  ["Check out", "Date"],
-                  ["Adults", "2"],
-                  ["Children", "0"],
-                ].map(([label, value]) => (
-                  <span key={label}>
-                    <small>{label}</small>
-                    {value}
-                  </span>
-                ))}
-                <b>Request booking</b>
+      <section id="call" className={s.call}>
+        <p className={s.script}>Somewhere in the middle of nowhere</p>
+        <h2>When did you last hear nothing but water and leaves?</h2>
+        <p>No traffic, no crowds, no nightlife. Sea, rain, birds, monkeys, wind. This is how you get there.</p>
+      </section>
+
+      {/* The crossing */}
+      <section id="way" ref={way} className={`${s.story} ${s.way}`}>
+        <div className={s.stage}>
+          {["", "between", "dock", "bay-from-sea"].map((img, i) =>
+            img ? (
+              <div key={img} className={`${s.layer} ${wayStep === i ? s.on : ""}`}>
+                <Image src={`${IMG}/${img}.webp`} alt="" fill sizes="100vw" />
               </div>
-            </div>
-          </section>
-
-          <section className={`${s.section} ${s.green} ${s.center}`}>
-            <div className={s.wrap}>
-              <p className={s.eyebrow}>Brisa Bahía, Caribbean Colombia</p>
-              <h2>More than a place to sleep.</h2>
-              <p className={s.lead}>
-                Eight bungalows between rainforest and sea, on solar power and mountain spring water. There is no
-                road in. You arrive by boat.
-              </p>
-              <span className={s.link}>Book your stay →</span>
-            </div>
-          </section>
-
-          <section className={s.section}>
-            <div className={s.wrap}>
-              <p className={s.eyebrow}>Suites and rooms</p>
-              <h2>Featured rooms.</h2>
-              <p className={s.note}>From what you sent me in August. We check it on Monday.</p>
-              <div className={s.cards}>
-                {ROOMS.map((r) => (
-                  <article key={r.name}>
-                    <div className={s.photo}>
-                      <Image src={`${IMG}/${r.img}.webp`} alt={r.name} fill sizes="(max-width: 900px) 100vw, 360px" />
-                      <span>Rate on request</span>
-                    </div>
-                    <div>
-                      <h3>{r.name}</h3>
-                      <ul>
-                        {r.facts.map((f) => (
-                          <li key={f}>{f}</li>
-                        ))}
-                      </ul>
-                      <p>{r.text}</p>
-                      <span className={s.link}>Explore room →</span>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          <section className={`${s.section} ${s.green}`}>
-            <div className={`${s.wrap} ${s.split} ${s.top}`}>
-              <div>
-                <p className={s.eyebrow}>The Brisa experience</p>
-                <h2>Beyond your stay.</h2>
-                <p>Food, rest and days out in the bay, each with its own page section.</p>
-                <div className={`${s.photo} ${s.beyondPhoto}`}>
-                  <Image src={`${IMG}/yoga-deck.webp`} alt="The yoga deck" fill sizes="(max-width: 900px) 100vw, 540px" />
-                </div>
-              </div>
-              <div className={s.boxes}>
-                {BEYOND.map((b) => (
-                  <article key={b.name}>
-                    <h3>{b.name}</h3>
-                    <p>{b.text}</p>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          <section className={s.section}>
-            <div className={s.wrap}>
-              <p className={s.eyebrow}>Highlights</p>
-              <h2>A glimpse of the bay.</h2>
-              <div className={s.gallery}>
-                {GALLERY.map((g) => (
-                  <div key={g.img}>
-                    <Image src={`${IMG}/${g.img}.webp`} alt={g.alt} fill sizes="(max-width: 900px) 50vw, 360px" />
+            ) : null,
+          )}
+          <div className={s.sideShade} />
+          <div className={`${s.wrap} ${s.wayGrid}`}>
+            <div>
+              <p className={s.kicker}>The journey</p>
+              <h2>Two flights and a boat ride.</h2>
+              <div className={s.steps}>
+                {WAY.map((w, i) => (
+                  <div key={w.title} className={`${s.step} ${i === wayStep ? s.on : ""}`}>
+                    <span>{w.k}</span>
+                    <h3>{w.title}</h3>
+                    <p>{w.text}</p>
                   </div>
                 ))}
               </div>
             </div>
-          </section>
-
-          <section className={`${s.section} ${s.white}`}>
-            <div className={`${s.wrap} ${s.split} ${s.top}`}>
-              <div>
-                <p className={s.eyebrow}>Questions</p>
-                <h2>Before your stay.</h2>
-              </div>
-              <div className={s.faq}>
-                {FAQ.map((f) => (
-                  <details key={f.q}>
-                    <summary>{f.q}</summary>
-                    <p>{f.a}</p>
-                  </details>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          <div className={s.foot}>
-            <div className={s.wrap}>
-              <strong>Brisa Bahía</strong>
-              <span>{NAV.join(" · ")}</span>
-            </div>
+            <WayMap step={wayStep} />
           </div>
+          <i className={s.progress} />
         </div>
+      </section>
 
-        <section className={s.section}>
-          <div className={s.wrap}>
-            <p className={s.eyebrow}>Your question</p>
-            <h2>How long for a site like this template?</h2>
-            <p className={s.note}>
-              About two to three weeks with a request form, once I have your room details and photos. A first version
-              in Claude Code goes quickly. The time is in content, your changes, testing and launch. I build it with
-              our own design and your material and do not copy the template&apos;s files or pictures.
-            </p>
-            <div className={s.match}>
-              <div>
-                <small>In Aurelia</small>
-                <small>In your site</small>
+      {/* The arrival */}
+      <section className={`${s.wrap} ${s.section}`}>
+        <p className={s.kicker}>You have arrived</p>
+        <h2>Jungle on one side. The Caribbean on the other.</h2>
+        <div className={s.place}>
+          {PLACE.map((p) => (
+            <article key={p.title}>
+              <div className={s.tall}>
+                <Image src={`${IMG}/${p.img}.webp`} alt="" fill sizes="(max-width: 860px) 100vw, 33vw" />
               </div>
-              {MATCH.map(([theirs, yours]) => (
-                <div key={theirs}>
-                  <span>{theirs}</span>
-                  <span>{yours}</span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* A day */}
+      <section id="day" ref={day} className={s.story}>
+        <div className={s.stage}>
+          {DAY.map((d, i) => (
+            <div key={d.img} className={`${s.layer} ${dayStep === i ? s.on : ""}`}>
+              <Image src={`${IMG}/${d.img}.webp`} alt="" fill sizes="100vw" />
+            </div>
+          ))}
+          <div className={s.shade} />
+          <div className={`${s.wrap} ${s.dayText}`}>
+            <p className={s.kicker}>One day in the bay</p>
+            <div className={s.steps}>
+              {DAY.map((d, i) => (
+                <div key={d.title} className={`${s.step} ${i === dayStep ? s.on : ""}`}>
+                  <span>{d.time}</span>
+                  <h3>{d.title}</h3>
+                  <p>{d.text}</p>
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* The proposal */}
-        <section className={`${s.section} ${s.white}`}>
-          <div className={s.wrap}>
-            <p className={s.eyebrow}>Booking</p>
-            <h2>And your booking system?</h2>
-            <p className={s.note}>Three ways to take bookings, depending on what you have today.</p>
-            <div className={s.three}>
-              {BOOKING.map((b) => (
-                <article key={b.name}>
-                  <small>{b.tag}</small>
-                  <h3>{b.name}</h3>
-                  <p>{b.text}</p>
-                </article>
+            <ol className={s.clock} aria-hidden="true">
+              {DAY.map((d, i) => (
+                <li key={d.time} className={i === dayStep ? s.on : ""}>{d.time}</li>
               ))}
-            </div>
+            </ol>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className={s.section}>
-          <div className={s.wrap}>
-            <p className={s.eyebrow}>Timing</p>
-            <h2>Three steps to launch.</h2>
-            <p className={s.note}>
-              With live online booking, plan about three to five weeks, depending on the system. Both are estimates
-              and start once I have your room details and photos.
-            </p>
-            <div className={s.three}>
-              {PLAN.map((p) => (
-                <article key={p.name}>
-                  <small>{p.time}</small>
-                  <h3>{p.name}</h3>
-                  <p>{p.text}</p>
-                </article>
+      {/* The room */}
+      <section id="rooms" className={`${s.wrap} ${s.section}`}>
+        <p className={s.kicker}>Where you sleep</p>
+        <h2>Choose your place by the sea.</h2>
+        <div className={s.rooms}>
+          {CHOICES.map((c) => (
+            <article key={c.id}>
+              <div className={s.roomImg}>
+                <Image src={`${IMG}/${c.img}.webp`} alt={c.name} fill sizes="(max-width: 860px) 100vw, 33vw" />
+                <span>Rate on request</span>
+              </div>
+              <div className={s.roomBody}>
+                <small>{c.who}</small>
+                <h3>{c.name}</h3>
+                <p>{c.text}</p>
+                <button type="button" onClick={() => pick(c.id)}>Choose and pick dates</button>
+              </div>
+            </article>
+          ))}
+        </div>
+        <ul className={s.chips}>
+          {ROOM_FACTS.map((f) => (
+            <li key={f}>{f}</li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Table */}
+      <section className={s.kitchen}>
+        <div className={`${s.wrap} ${s.split}`}>
+          <div className={s.kitchenImg}>
+            <Image src={`${IMG}/fruit.webp`} alt="Fruit from the bay" fill sizes="(max-width: 860px) 100vw, 50vw" />
+          </div>
+          <div>
+            <p className={s.kicker}>Nhung&apos;s kitchen</p>
+            <h2>Food that grows around you.</h2>
+            <ul>
+              {KITCHEN.map((k) => (
+                <li key={k}>{k}</li>
               ))}
-            </div>
+            </ul>
+            <p className={s.todo}>Which meals come with a night: to confirm</p>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className={`${s.section} ${s.white}`}>
-          <div className={`${s.wrap} ${s.split} ${s.top}`}>
-            <div>
-              <p className={s.eyebrow}>Monday</p>
-              <h2>What I would like to know.</h2>
-              <ul className={s.list}>
-                {NEED.map((n) => (
-                  <li key={n}>{n}</li>
+      {/* When, and what to do */}
+      <section className={`${s.wrap} ${s.section}`}>
+        <p className={s.kicker}>When to come</p>
+        <h2>There is no bad month. Only different ones.</h2>
+        <div className={s.months}>
+          {MONTHS.map((m, i) => (
+            <button key={m.m} type="button" aria-pressed={month === i} onClick={() => setMonth(i)}>{m.m}</button>
+          ))}
+        </div>
+        <p className={s.monthLine} aria-live="polite">{MONTHS[month].line}</p>
+        <div className={s.outings}>
+          <div>
+            <h3>Days out nearby</h3>
+            <ul className={s.walks}>
+              {INCLUDED.map((x) => (
+                <li key={x.name}><strong>{x.name}</strong>{x.text}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3>Add to your stay</h3>
+            <ul className={s.chips}>
+              {ADD_ONS.map((a) => (
+                <li key={a}>{a}</li>
+              ))}
+            </ul>
+            <p className={s.todo}>Prices and what is included: to confirm</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Before you book */}
+      <section id="know" className={s.know}>
+        <div className={`${s.wrap} ${s.split} ${s.top}`}>
+          <div>
+            <p className={s.kicker}>Before you book</p>
+            <h2>Everything you need to know.</h2>
+            <p className={s.text}>A remote place rewards a little planning.</p>
+            <ol className={s.route}>
+              <li><strong>Medellín</strong>one night in the city</li>
+              <li><strong>Acandí or Capurganá</strong>about 1 hour by plane</li>
+              <li><strong>Brisa Bahía</strong>5 to 20 minutes by boat</li>
+            </ol>
+          </div>
+          <div className={s.qa}>
+            {KNOW.map((k, i) => (
+              <details key={k.q} open={i === 0}>
+                <summary>{k.q}</summary>
+                <p>{k.a}</p>
+                {k.confirm && <p className={s.todo}>To confirm with Kary</p>}
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={`${s.wrap} ${s.section} ${s.reviews}`}>
+        <p className={s.kicker}>From people who stayed</p>
+        <div>
+          {REVIEWS.map((r) => (
+            <figure key={r.name}>
+              <blockquote>&ldquo;{r.text}&rdquo;</blockquote>
+              <figcaption>{r.name}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      {/* Your turn */}
+      <section id="book" className={s.book}>
+        <Image src={`${IMG}/season-rest.webp`} alt="" fill sizes="100vw" />
+        <div className={s.shade} />
+        <div className={`${s.wrap} ${s.split} ${s.top} ${s.bookGrid}`}>
+          <div>
+            <p className={s.script}>Your turn</p>
+            <h2>Ask for your dates.</h2>
+            <p>Pick your room and nights. Kary and Nhung answer you with availability, rate and the way in.</p>
+            <ol>
+              <li>You send the request</li>
+              <li>We confirm dates and rate</li>
+              <li>We plan your flights and boat together</li>
+            </ol>
+          </div>
+          <form className={s.form} onSubmit={send}>
+            <label className={s.full}>
+              <span>Room</span>
+              <select value={stay.room} onChange={(e) => set({ room: e.target.value })}>
+                {CHOICES.map((c) => (
+                  <option key={c.id}>{c.id}</option>
                 ))}
-              </ul>
-            </div>
-            <div>
-              <p className={s.eyebrow}>Price</p>
-              <h2>Fixed, in writing, after our call.</h2>
-              <p>Paid in two parts: half at the start, half at launch.</p>
-              <p className={s.extra}>
-                Optional: my partners can film the bay and the rooms, with drone.{" "}
-                <a href="/en/film">Film and website</a>
-              </p>
-            </div>
-          </div>
-        </section>
-      </main>
-    </>
+              </select>
+            </label>
+            <label>
+              <span>Check in</span>
+              <input type="date" value={stay.from} onChange={(e) => set({ from: e.target.value })} required />
+            </label>
+            <label>
+              <span>Check out</span>
+              <input type="date" value={stay.to} min={stay.from || undefined} onChange={(e) => set({ to: e.target.value })} required />
+            </label>
+            <label>
+              <span>Adults</span>
+              <input type="number" min={1} max={24} value={stay.adults} onChange={(e) => set({ adults: Number(e.target.value) })} />
+            </label>
+            <label>
+              <span>Children</span>
+              <input type="number" min={0} max={20} value={stay.children} onChange={(e) => set({ children: Number(e.target.value) })} />
+            </label>
+            <label className={s.full}>
+              <span>Your name</span>
+              <input type="text" name="name" required />
+            </label>
+            <label className={s.full}>
+              <span>Anything we should know? Flights, wishes</span>
+              <textarea name="note" rows={3} />
+            </label>
+            <p className={`${s.full} ${s.summary}`} aria-live="polite">
+              {stay.room} · {count > 0 ? `${count} ${count === 1 ? "night" : "nights"}` : "pick your dates"} · {guests} {guests === 1 ? "guest" : "guests"}
+              {guests > choice.max && <em>This room sleeps up to {choice.max}. Add a note, or choose a bigger one.</em>}
+              {stay.from && stay.to && count <= 0 && <em>Check out must be after check in.</em>}
+            </p>
+            <button type="submit" className={`${s.full} ${s.gold}`} disabled={!!stay.from && !!stay.to && count <= 0}>
+              {sent ? "Your email draft is open" : "Request your stay"}
+            </button>
+            <p className={`${s.full} ${s.small}`}>Draft: opens an email to Brisa Bahía. Nothing is booked or paid.</p>
+          </form>
+        </div>
+      </section>
+
+      <footer className={s.footer}>
+        <Image src={`${IMG}/brisa-lockup-gold.svg`} alt="Brisa Bahía" width={200} height={108} unoptimized />
+        <p>Bahía El Aguacate · Capurganá, Chocó, Colombia</p>
+        <a href="mailto:info@brisabahia.com">info@brisabahia.com</a>
+      </footer>
+
+      <ForKary />
+
+      <a href="#book" className={`${s.floating} ${bar ? s.on : ""}`} tabIndex={bar ? 0 : -1}>Check your dates</a>
+    </div>
   );
 }
