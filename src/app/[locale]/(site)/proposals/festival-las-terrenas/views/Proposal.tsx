@@ -133,7 +133,7 @@ export default function Proposal({ lang }: { lang: Lang }) {
         <h2>{t("Su festival, presentado de nuevo.", "Your festival, presented anew.")}</h2>
         <p>{t("Es interactiva: desplácese, haga clic, cambie de público.", "It is interactive: scroll, click, switch audience.")}</p>
         <Showcase lang={lang} />
-        <p className={s.concept}>{t("Concepto no oficial de Well Edge Creative, pendiente de su aprobación.", "Unofficial concept by Well Edge Creative, subject to your approval.")}</p>
+        <p className={s.concept}>{t("Concepto creativo avanzado y no oficial de Well Edge Creative, desarrollado para su evaluación.", "Advanced, unofficial creative concept by Well Edge Creative, developed for your evaluation.")}</p>
       </section>
 
       {/* 3 · Before and after: the same screens, side by side */}
@@ -304,24 +304,24 @@ export default function Proposal({ lang }: { lang: Lang }) {
           <article className={s.preferred}>
             <p className={s.mark}>{t("Opción B · Nuestra recomendación", "Option B · Our recommendation")}</p>
             <h3>{t("Alianza estratégica de crecimiento", "Strategic Growth Partnership")}</h3>
-            <p className={s.price}>US$2,500 <span>+ 3 %</span></p>
-            <p className={s.terms}>{t("Inversión inicial, más 3 % sobre ingresos nuevos elegibles y efectivamente cobrados.", "Initial investment, plus 3% on eligible new revenue actually received.")}</p>
+            <p className={s.price}>US$3,500 <span>+ 5 %</span></p>
+            <p className={s.terms}>{t("Tarifa inicial del proyecto, más 5 % de los ingresos de patrocinio nuevos, acordados como elegibles y efectivamente cobrados.", "Initial project fee, plus 5% of mutually agreed, eligible, newly secured sponsorship revenue actually received.")}</p>
             <h4>{t("Entregas iniciales", "Initial deliverables")}</h4>
             <ul>{items("Optimización digital y de la marca|Experiencias para patrocinadores y expositores|Estrategia de captación de patrocinadores|Plan de acción de seis semanas|Kit de ventas y materiales de presentación|Conceptos reutilizables para visualizar a cada patrocinador", "Digital and visual brand optimisation|Sponsorship and exhibitor experiences|Sponsorship acquisition strategy|Six week commercial action plan|Sales kit and presentation materials|Reusable concepts to visualise each sponsor")}</ul>
             <h4>{t("Acompañamiento durante seis semanas", "Six weeks of ongoing support")}</h4>
-            <ul>{items("Una sesión de revisión estratégica por semana|Apoyo creativo y de comunicación comercial, con alcance limitado", "One strategic review session a week|Creative and commercial communication support, limited in scope")}</ul>
+            <ul>{items("Una sesión de revisión estratégica por semana, hasta 60 minutos (máximo seis)|Apoyo creativo y de comunicación comercial: hasta 2 horas por semana, sin acumular|No incluye venta directa intensiva, presentaciones individuales a patrocinadores ni gestión de publicidad pagada", "One strategic review session a week, up to 60 minutes (six at most)|Creative and commercial communication support: up to 2 hours a week, no carry-over|Not included: extensive direct sales, individual sponsor presentations or paid advertising management")}</ul>
             <p className={s.fit}>{t("Menor compromiso inicial, y una parte de nuestra remuneración depende de resultados cobrados.", "A lower initial commitment, with part of our fee tied to revenue received.")}</p>
           </article>
         </div>
 
         <div className={s.fine}>
           <div>
-            <h3>{t("Cómo funciona el 3 %", "How the 3% works")}</h3>
-            <ul>{items("Solo sobre ingresos nuevos, de las categorías definidas por escrito, y ya cobrados. No es una parte de todos los ingresos del festival.|Antes de empezar anotamos los acuerdos y negociaciones existentes: quedan fuera.|La atribución de cada venta, el plazo y la forma de pago se acuerdan por escrito antes de comenzar.", "Only on new revenue, in categories defined in writing, once received. It is not a share of all festival revenue.|Existing agreements and negotiations are listed before we start: they are excluded.|Attribution, period and payment conditions are agreed in writing before work begins.")}</ul>
+            <h3>{t("Cómo funciona el 5 %", "How the 5% works")}</h3>
+            <ul>{items("Solo sobre ingresos de patrocinio nuevos, de las categorías acordadas por ambas partes por escrito, y ya cobrados. No es una parte de todos los ingresos del festival.|Antes de empezar anotamos los acuerdos y negociaciones existentes: quedan fuera.|La atribución de cada venta, el plazo y la forma de pago se acuerdan por escrito antes de comenzar.", "Only on newly secured sponsorship revenue, in categories mutually agreed in writing, once received. It is not a share of all festival revenue.|Existing agreements and negotiations are listed before we start: they are excluded.|Attribution, period and payment conditions are agreed in writing before work begins.")}</ul>
           </div>
           <div>
             <h3>{t("En ambas opciones", "In both options")}</h3>
-            <ul>{items("Dos rondas de cambios por entrega.|Publicidad, costos de terceros, impresión, video y producción van aparte.|Enviar, calificar, negociar, contratar y cobrar siguen en sus manos.|Prospección adicional, investigación de empresas, gestión de campañas o presentaciones individuales solo si se definen por escrito.|Francés, alemán, italiano y portugués se muestran como borrador sin revisar; su alcance se acuerda por escrito.|Alcance y condiciones finales sujetos a acuerdo por escrito.", "Two rounds of changes per deliverable.|Advertising, third party costs, print, video and production are separate.|Sending, qualifying, negotiating, contracting and collecting stay with you.|Extra outreach, prospect research, campaign management or individual presentations only if defined in writing.|French, German, Italian and Portuguese are shown as an unproofread draft; their scope is agreed in writing.|Final scope and terms are subject to written agreement.")}</ul>
+            <ul>{items("Pago: 50 % de la tarifa del proyecto antes de cualquier trabajo adicional encargado; el resto antes del lanzamiento oficial y la entrega final de producción.|Dos rondas de cambios por entrega.|Venta directa intensiva, presentaciones individuales a patrocinadores y gestión de publicidad pagada son servicios aparte.|Publicidad, costos de terceros, impresión, video y producción van aparte.|Enviar, calificar, negociar, contratar y cobrar siguen en sus manos.|Idiomas adicionales se cotizan aparte, con revisión profesional por hablantes nativos cuando se requiera. Los que muestra el concepto son un borrador sin revisar.|Alcance y condiciones finales sujetos a acuerdo por escrito.", "Payment: 50% of the project fee before any further commissioned work; the rest before the official launch and final production handover.|Two rounds of changes per deliverable.|Extensive direct sales, individual sponsor presentations and paid advertising management are separate services.|Advertising, third party costs, print, video and production are separate.|Sending, qualifying, negotiating, contracting and collecting stay with you.|Additional languages are quoted separately, with professional native-speaker proofreading where required. Those shown in the concept are an unproofread draft.|Final scope and terms are subject to written agreement.")}</ul>
           </div>
         </div>
       </section>
