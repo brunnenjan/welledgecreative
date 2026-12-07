@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import { CONTACT, OTHER_SPACES, STANDS, shot, wa } from "../data";
-import { ASSETS, from, photo, pick, type Lang } from "../i18n";
+import { ASSETS, docLang, from, photo, pick, type Lang } from "../i18n";
 import Gallery from "./Gallery";
 import Lead, { Choose } from "./Lead";
 import { Faq, Head, Hero, Terms } from "./ui";
@@ -17,12 +17,12 @@ export default function Exhibit({ lang }: { lang: Lang }) {
         eyebrow={t("Expositores 2027", "Exhibitors 2027")}
         title={t("Presenta tus proyectos frente al mar.", "Present your projects facing the sea.")}
         text={t("Stands montados desde US$5,000 para presentar tu empresa a compradores e inversionistas durante cinco días.", "Ready-built stands from US$5,000 to put your company in front of buyers and investors for five days.")}
-        img={shot("img_4357")}
-        alt={t("Empresarios en un stand de la primera edición", "Business leaders at a stand at the first edition")}
+        img={shot("img_4116")}
+        alt={t("Visitantes en un stand", "Visitors at a stand")}
       >
         <div className={s.actions}>
           <a className={`${s.btn} ${s.primary}`} href="#enquiry" data-event="exhibit_cta">{t("Solicitar un stand", "Request a stand")}</a>
-          <a className={`${s.btn} ${s.light}`} href={`${ASSETS}/brochure-${lang}.pdf`} download data-event="brochure_download">{t("Folleto de expositores (PDF)", "Exhibitor brochure (PDF)")}</a>
+          <a className={`${s.btn} ${s.light}`} href={`${ASSETS}/brochure-${docLang(lang)}.pdf`} download data-event="brochure_download">{t("Folleto de expositores (PDF)", "Exhibitor brochure (PDF)")}</a>
         </div>
       </Hero>
 
@@ -37,7 +37,7 @@ export default function Exhibit({ lang }: { lang: Lang }) {
       </section>
 
       <section className={s.section}>
-        <Gallery lang={lang} className={s.strip} pick={["img_4366", "img_4299", "img_4116", "img_4387"]} />
+        <Gallery lang={lang} className={s.strip} pick={["img_4366", "img_3780", "img_4313", "img_4387"]} />
       </section>
 
       <section className={s.section} id="stands">

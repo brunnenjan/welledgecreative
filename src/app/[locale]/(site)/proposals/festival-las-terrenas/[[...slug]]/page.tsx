@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Newsreader, Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { SITE_URL } from "@/lib/site";
 import ProposalScroll from "../../ProposalScroll";
-import { href, pick, type Lang } from "../i18n";
+import { LANGS, href, pick, type Lang } from "../i18n";
 import SiteShell from "../views/SiteShell";
 import Home from "../views/Home";
 import Sponsor from "../views/Sponsor";
@@ -12,9 +12,9 @@ import { About, Programme, Visit } from "../views/Pages";
 import Documents from "../views/Documents";
 import Proposal from "../views/Proposal";
 import Identity from "../views/Identity";
+import Kit from "../views/Kit";
 
 const font = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap", variable: "--sans" });
-const serif = Newsreader({ subsets: ["latin"], display: "swap", variable: "--serif", axes: ["opsz"], style: ["normal", "italic"] });
 
 const SITE_PAGES = {
   "": { title: ["Inicio", "Home"], view: Home },
@@ -29,22 +29,18 @@ type SitePage = keyof typeof SITE_PAGES;
 type Params = { slug?: string[] };
 
 function read({ slug = [] }: Params) {
-  const lang: Lang = slug[0] === "es" ? "es" : "en";
-  return { lang, rest: lang === "es" ? slug.slice(1) : slug };
+  const lang: Lang = LANGS.find((l) => l !== "en" && l === slug[0]) ?? "en";
+  return { lang, rest: lang === "en" ? slug : slug.slice(1) };
 }
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  const paths = [
-    [],
-    ["identity"],
-    ["prospectus"],
-    ["brochure"],
-    ["summary"],
-    ...Object.keys(SITE_PAGES).map((p) => (p ? ["site", p] : ["site"])),
-  ];
-  return paths.flatMap((slug) => [{ slug }, { slug: ["es", ...slug] }]);
+  const proposal = [[], ["identity"], ["kit"], ["prospectus"], ["brochure"], ["summary"]];
+  const website = Object.keys(SITE_PAGES).map((p) => (p ? ["site", p] : ["site"]));
+  return LANGS.flatMap((lang) =>
+    (lang === "en" || lang === "es" ? [...proposal, ...website] : website).map((path) => ({ slug: lang === "en" ? path : [lang, ...path] })),
+  );
 }
 
 // A proposal for one client: reachable by link only, never listed or indexed.
@@ -52,10 +48,16 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { lang, rest } = read(await params);
   const t = pick(lang);
   const page = rest[0] === "site" ? SITE_PAGES[(rest[1] ?? "") as SitePage] : null;
-  const title = page
+  // The sponsor page travels on its own (WhatsApp, email, LinkedIn): its link preview has to explain itself.
+  const forSponsors = rest[1] === "sponsor";
+  const title = forSponsors
+    ? t("Patrocina el Festival Inmobiliario de Las Terrenas · 21–25 enero 2027 (borrador)", "Sponsor the Las Terrenas Real Estate Festival · January 21–25, 2027 (draft)")
+    : page
     ? `${t(...(page.title as unknown as [string, string]))} | Festival Las Terrenas (${t("borrador", "draft")})`
     : t("Festival Las Terrenas × Well Edge Creative | Propuesta", "Festival Las Terrenas × Well Edge Creative | Proposal");
-  const description = t("Más alianzas. Más oportunidades. Un festival más fuerte.", "More partnerships. More opportunity. A stronger festival.");
+  const description = forSponsors
+    ? t("Propiedades, negocios y Caribe en una playa de Samaná. Paquetes, precios y dossier.", "Property, business and the Caribbean on a beach in Samaná. Packages, prices and prospectus.")
+    : t("Más alianzas. Más oportunidades. Un festival más fuerte.", "More partnerships. More opportunity. A stronger festival.");
   const url = `${SITE_URL}${href(lang, rest.join("/"))}`;
   const image = `${SITE_URL}/proposals/festival-las-terrenas/og.jpg`;
   return {
@@ -74,6 +76,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   let content: React.ReactNode;
   if (rest.length === 0) content = <Proposal lang={lang} />;
   else if (rest[0] === "identity") content = <Identity lang={lang} />;
+  else if (rest[0] === "kit") content = <Kit lang={lang} />;
   else if (rest[0] === "prospectus" || rest[0] === "brochure" || rest[0] === "summary") content = <Documents lang={lang} kind={rest[0]} />;
   else if (rest[0] === "site") {
     const key = (rest[1] ?? "") as SitePage;
@@ -88,7 +91,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   } else notFound();
 
   return (
-    <div className={`${font.className} ${font.variable} ${serif.variable}`} lang={lang}>
+    <div className={`${font.className} ${font.variable}`} lang={lang}>
       <ProposalScroll />
       {/* The agency site's cookie banner, rotate notice and skip link are English only: off here, so
           both languages stay complete. Without the banner nothing is tracked for new visitors. */}

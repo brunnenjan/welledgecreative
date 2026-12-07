@@ -52,8 +52,8 @@ export function Visit({ lang }: { lang: Lang }) {
         eyebrow={t("Visítanos", "Visit")}
         title={t("Entrada gratis. Cinco días de Caribe.", "Free entry. Five days of Caribbean.")}
         text={t("Descubre propiedades, disfruta conciertos, sabores y deporte con tu familia. 21 al 25 de enero de 2027.", "Discover properties, enjoy concerts, food and sport with your family. January 21–25, 2027.")}
-        img={shot("img_4053")}
-        alt={t("Escenario de noche en la primera edición", "Night stage at the first edition")}
+        img={photo("beach-sail")}
+        alt={t("Costa de Samaná desde el aire", "Samaná coast from above")}
       >
         <div className={s.actions}>
           <a className={`${s.btn} ${s.primary}`} href="#register">{t("Registrarme gratis", "Register for free")}</a>
@@ -68,7 +68,7 @@ export function Visit({ lang }: { lang: Lang }) {
         </div>
       </section>
       <section className={s.section}>
-        <Gallery lang={lang} className={s.strip} pick={["img_3485", "img_4392", "img_3780", "img_4075"]} />
+        <Gallery lang={lang} className={s.strip} pick={["img_3485", "img_3626", "img_3780", "img_4075"]} />
       </section>
       <section className={s.section}>
         <Head kicker={t("En familia y VIP", "Family and VIP")} title={t("Para disfrutarlo a tu manera", "Enjoy it your way")} />
@@ -87,8 +87,12 @@ export function Visit({ lang }: { lang: Lang }) {
           <div><h3>≈ 1 h</h3><p>{t("Desde el aeropuerto El Catey (AZS), el más cercano.", "From El Catey airport (AZS), the closest.")}</p></div>
         </div>
         <div className={s.views}>
-          <img src={photo("hero-punta-popy-1600")} alt="Playa Punta Popy" loading="lazy" />
-          <img src={photo("beach-sail")} alt={t("Costa de Samaná desde el aire", "Samaná coast from above")} loading="lazy" />
+          {([
+            ["dest-bay-aerial", t("Costa de Las Terrenas desde el aire", "The Las Terrenas coast from above")],
+            ["dest-beach-aerial", t("Playa desde el aire", "Beach from above")],
+            ["dest-catamaran", t("Catamarán frente a la costa", "Catamaran off the coast")],
+            ["dest-sunset-coast", t("Atardecer en la costa", "Sunset on the coast")],
+          ] as const).map(([name, alt]) => <img key={name} src={photo(name)} alt={alt} loading="lazy" />)}
         </div>
         <a className={s.textLink} href={CONTACT.map} target="_blank" rel="noopener noreferrer">{t("Abrir el mapa →", "Open the map →")}</a>
       </section>

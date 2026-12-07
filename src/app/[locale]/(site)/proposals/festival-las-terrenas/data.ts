@@ -266,6 +266,7 @@ export const LEVELS: { id: string; name: Pair; range: string; from: string; pack
 export const EDITION: { id: string; caption: Pair }[] = (
   [
     ["img_4366", "Presentación de proyectos", "Project presentations"],
+    ["ev-img_3966", "Escenario de noche", "Evening stage"],
     ["img_3780", "Premiados", "Award winners"],
     ["img_4071", "Entrevistas a patrocinadores", "Sponsor interviews"],
     ["img_4217", "Conferencias", "Talks"],

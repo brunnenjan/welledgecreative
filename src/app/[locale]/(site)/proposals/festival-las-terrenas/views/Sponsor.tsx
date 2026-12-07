@@ -1,11 +1,14 @@
 /* eslint-disable @next/next/no-img-element */
 import { CONTACT, EXPERIENCE_SPONSORSHIPS, PACKAGES, PRESS, shot, wa } from "../data";
-import { ASSETS, from, photo, pick, type Lang } from "../i18n";
+import { ASSETS, docLang, from, photo, pick, type Lang } from "../i18n";
+import Benefits from "./Benefits";
 import Compare from "./Compare";
 import Gallery from "./Gallery";
 import Levels, { levelOption } from "./Levels";
 import Lead, { Choose } from "./Lead";
 import Placements from "./Placements";
+import Sectors from "./Sectors";
+import Share from "./Share";
 import President from "./President";
 import { Faq, Head, Hero, Partners, Terms } from "./ui";
 import s from "./site.module.css";
@@ -14,6 +17,8 @@ export default function Sponsor({ lang }: { lang: Lang }) {
   const t = pick(lang);
   const l = from(lang);
   const word = t("Paquete", "Package");
+  const doc = docLang(lang);
+  const english = lang !== "es" && lang !== "en";
   const options = [
     ...[0, 1, 2].map((i) => levelOption(lang, i)),
     ...PACKAGES.map((p) => `${word} ${p.n} (${p.price})`),
@@ -27,19 +32,59 @@ export default function Sponsor({ lang }: { lang: Lang }) {
     <>
       <Hero
         eyebrow={t("Patrocinios 2027", "Sponsorship 2027")}
-        title={t("Pon tu marca donde se decide invertir en Samaná.", "Put your brand where Samaná investment decisions are made.")}
-        text={t("5 días en la playa de Las Terrenas, del 21 al 25 de enero de 2027. Tres niveles, desde US$1,000.", "5 days on the beach in Las Terrenas, January 21–25, 2027. Three levels, from US$1,000.")}
-        img={shot("img_4217")}
-        alt={t("Conferencia en la primera edición", "A talk at the first edition")}
+        title={t("Pon tu marca en el encuentro inmobiliario de Las Terrenas.", "Put your brand at the Las Terrenas real estate gathering.")}
+        text={t("Cinco días en una playa de la península de Samaná, República Dominicana: propiedades, negocios y vida caribeña. 21 al 25 de enero de 2027.", "Five days on a beach on the Samaná peninsula, Dominican Republic: property, business and Caribbean life. January 21–25, 2027.")}
+        img={shot("img_3780")}
+        alt={t("Premiados en la primera edición", "Award winners at the first edition")}
       >
         <div className={s.actions}>
           <a className={`${s.btn} ${s.primary}`} href="#enquiry" data-event="sponsor_cta">{t("Pedir una propuesta", "Request a Sponsorship Proposal")}</a>
-          <a className={`${s.btn} ${s.light}`} href={`${ASSETS}/prospectus-${lang}.pdf`} download data-event="prospectus_download">{t("Descargar el dossier (PDF)", "Download Sponsorship Prospectus")}</a>
+          <a className={`${s.btn} ${s.light}`} href={`${ASSETS}/prospectus-${doc}.pdf`} download data-event="prospectus_download">{t("Descargar el dossier (PDF)", "Download Sponsorship Prospectus")}</a>
         </div>
       </Hero>
 
+      <Benefits lang={lang} proof />
+
+      <nav className={s.jump} aria-label={t("En esta página", "On this page")}>
+        {([
+          ["destination", t("El destino", "Destination")],
+          ["record", t("Lo ya hecho", "Track record")],
+          ["sector", t("Tu sector", "Your sector")],
+          ["packages", t("Paquetes y precios", "Packages and prices")],
+          ["documents", t("Documentos", "Documents")],
+          ["enquiry", t("Consultar", "Enquire")],
+        ] as const).map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+      </nav>
+
+      <section className={s.place} id="destination">
+        <img src={photo("dest-coast-town")} alt={t("Costa de Las Terrenas desde el aire", "The Las Terrenas coast from above")} loading="lazy" />
+        <div>
+          <h2>{t("Un destino que ya mira al mundo", "A destination already facing the world")}</h2>
+          <p>{t("Las Terrenas combina playas abiertas, construcción de baja densidad y una comunidad internacional establecida. A una hora del aeropuerto El Catey y a unas dos horas y media de Santo Domingo.", "Las Terrenas combines open beaches, low-density building and an established international community. One hour from El Catey airport and about two and a half hours from Santo Domingo.")}</p>
+          <dl className={s.market}>
+            <div><dt>11.6 M</dt><dd>{t("visitantes recibió República Dominicana en 2025", "visitors to the Dominican Republic in 2025")}</dd></div>
+            <div><dt>US$5,032 M</dt><dd>{t("de inversión extranjera directa en el país en 2025; el turismo captó el 26.3 %", "of foreign direct investment in the country in 2025; tourism took 26.3%")}</dd></div>
+          </dl>
+          <p className={s.small}>
+            {t("Cifras nacionales preliminares del Banco Central, no de Samaná. Fuente:", "Preliminary national figures from the Central Bank, not for Samaná. Source:")}{" "}
+            <a href="https://eldia.com.do/inversion-extranjera-directa-alcanzo-los-us5032-3-millones-al-cierre-de-2025-informa-el-banco-central/" target="_blank" rel="noopener noreferrer">El Día</a>
+          </p>
+        </div>
+      </section>
+
       <section className={s.section}>
-        <Head kicker={t("La oportunidad", "The opportunity")} title={t("Cinco días de presencia ante un público que invierte, construye y vive el destino", "Five days in front of people who invest in, build and live the destination")} text={t("Un encuentro inmobiliario internacional en la playa, con entrada gratis, escenario, conferencias, stands y experiencias.", "An international real estate gathering on the beach, with free entry, a stage, talks, stands and experiences.")} />
+        <Head kicker={t("El festival", "The festival")} title={t("Donde las oportunidades de la región se encuentran con relaciones internacionales", "Where regional opportunity meets international business relationships")} text={t("Un encuentro inmobiliario en la playa, organizado por FEDE Real Estate: stands, conferencias, escenario y experiencias para desarrolladores, agencias, inversionistas, empresas de servicios y público. Entrada gratis.", "A real estate gathering on the beach, organised by FEDE Real Estate: stands, talks, a stage and experiences for developers, agencies, investors, service companies and the public. Free entry.")} />
+      </section>
+
+      <section className={s.section} id="record">
+        <Head kicker={t("Con historia", "With a track record")} title={t("La 1.ª edición ya se celebró", "The 1st edition has taken place")} text={t("El 9 y 10 de mayo de 2026 reunió a desarrolladores, agentes, inversionistas e instituciones.", "On May 9 and 10, 2026 it brought together developers, agents, investors and institutions.")} />
+        <p className={s.pressWord}>
+          {t("En la prensa:", "In the press:")}
+          {PRESS.map((p) => (
+            <a key={p.url} href={p.url} target="_blank" rel="noopener noreferrer">{p.outlet}</a>
+          ))}
+        </p>
+        <Gallery lang={lang} className={s.strip} pick={["img_3626", "img_4299", "img_4366", "img_4387"]} />
       </section>
 
       <section className={s.dark}>
@@ -56,31 +101,14 @@ export default function Sponsor({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section className={s.place}>
-        <img src={photo("hero-aerea-1-1600")} alt={t("Costa de Las Terrenas desde el aire", "The Las Terrenas coast from above")} loading="lazy" />
-        <div>
-          <h2>{t("Por qué Las Terrenas", "Why Las Terrenas")}</h2>
-          <p>{t("Playas abiertas, construcción de baja densidad y una comunidad internacional establecida, en la península de Samaná.", "Open beaches, low-density building and an established international community on the Samaná peninsula.")}</p>
-          <p>{t("A una hora del aeropuerto El Catey y a unas dos horas y media de Santo Domingo.", "One hour from El Catey airport and about two and a half hours from Santo Domingo.")}</p>
-        </div>
+      <section className={s.section}>
+        <Head kicker={t("Dónde se ve tu marca", "Where your brand appears")} title={t("Imagínalo en el festival", "Picture it at the festival")} text={t("Visualizaciones conceptuales. Lo incluido depende del paquete.", "Concept visuals. What is included depends on the package.")} />
+        <div className={s.three}><Placements lang={lang} only={["entrance", "flags", "lounge"]} /></div>
       </section>
 
-      <section className={s.section}>
-        <Head kicker={t("Para tu empresa", "For your company")} title={t("Lo que un patrocinio puede hacer por ti", "What a sponsorship can do for you")} />
-        <ul className={s.value}>
-          {([
-            [t("Visibilidad estratégica", "Strategic visibility"), t("Entrada, escenario, pantallas, playa y canales digitales.", "Entrance, stage, screens, beach and digital channels.")],
-            [t("Conversaciones directas", "Direct conversations"), t("Stands y encuentros con compradores e inversionistas.", "Stands and meetings with buyers and investors.")],
-            [t("Autoridad", "Authority"), t("Presentaciones y conferencias, según el nivel.", "Stage slots and talks, depending on the level.")],
-            [t("Relaciones", "Relationships"), t("Pases, palco y atención a tus clientes.", "Passes, box seats and client hospitality.")],
-          ] as const).map(([title, text]) => <li key={title}><strong>{title}</strong><span>{text}</span></li>)}
-        </ul>
-        <p className={s.small}>{t("El festival no garantiza ventas, contactos ni alcance.", "The festival does not guarantee sales, leads or reach.")}</p>
-      </section>
-
-      <section className={s.section}>
-        <Head kicker={t("Dónde se ve tu marca", "Where your brand appears")} title={t("Imagínalo en el festival", "Picture it at the festival")} text={t("Visualizaciones conceptuales. No son entregables confirmados: lo incluido depende del paquete.", "Concept visuals. They are not confirmed deliverables: what is included depends on the package.")} />
-        <div className={s.showcase}><Placements lang={lang} limit={5} /></div>
+      <section className={s.section} id="sector">
+        <Head kicker={t("Tu sector", "Your sector")} title={t("Encuentra tu lugar en el festival", "Find your place at the festival")} text={t("Elige tu tipo de empresa. Visualizaciones conceptuales, no entregables confirmados.", "Choose your kind of business. Concept visuals, not confirmed deliverables.")} />
+        <Sectors lang={lang} />
       </section>
 
       <section className={s.section} id="levels">
@@ -116,20 +144,24 @@ export default function Sponsor({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section className={s.section}>
-        <Head kicker={t("Con historia", "With a track record")} title={t("La 1.ª edición ya se celebró", "The 1st edition has taken place")} text={t("El 9 y 10 de mayo de 2026 reunió a desarrolladores, agentes, inversionistas e instituciones.", "On May 9 and 10, 2026 it brought together developers, agents, investors and institutions.")} />
-        <p className={s.pressWord}>
-          {t("En la prensa:", "In the press:")}
-          {PRESS.map((p) => (
-            <a key={p.url} href={p.url} target="_blank" rel="noopener noreferrer">{p.outlet}</a>
-          ))}
-        </p>
-        <Gallery lang={lang} className={s.strip} pick={["img_4313", "img_4116", "img_4075", "img_4163"]} />
-      </section>
-
       <Partners lang={lang} />
 
       <President lang={lang} />
+
+      <section className={s.section} id="documents">
+        <Head kicker={t("Para decidir en equipo", "To decide as a team")} title={t("Llévalo a tu equipo", "Take it to your team")} text={t("Todo lo necesario para dirección, marketing o finanzas, sin tener que explicarlo.", "Everything management, marketing or finance need, with no explaining required.")} />
+        <ul className={s.docs}>
+          {([
+            [`${ASSETS}/summary-${doc}.pdf`, t("Resumen ejecutivo", "Executive overview"), english ? t("2 páginas, en inglés", "2 pages, in English") : t("2 páginas", "2 pages")],
+            [`${ASSETS}/prospectus-${doc}.pdf`, t("Dossier de patrocinio", "Sponsorship prospectus"), english ? t("En inglés", "In English") : t("Paquetes, precios y condiciones", "Packages, prices and conditions")],
+            [`${ASSETS}/prospectus-${lang === "es" ? "en" : "es"}.pdf`, lang === "es" ? "Sponsorship prospectus (English)" : "Dossier de patrocinio (español)", lang === "es" ? "Para colegas en inglés" : "Para colegas en español"],
+          ] as const).map(([to, name, hint]) => (
+            <li key={to}><a href={to} target="_blank" rel="noopener" data-event="prospectus_download">{name} ↓</a><span>{hint}</span></li>
+          ))}
+        </ul>
+        <p className={s.shareTitle}>{t("Compartir esta página", "Share this page")}</p>
+        <Share lang={lang} />
+      </section>
 
       <section className={s.section}>
         <Faq

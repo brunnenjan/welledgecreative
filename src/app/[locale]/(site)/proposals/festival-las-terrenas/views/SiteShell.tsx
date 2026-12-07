@@ -1,12 +1,12 @@
 /* eslint-disable @next/next/no-img-element */
 import type { ReactNode } from "react";
 import { CONTACT, wa } from "../data";
-import { ASSETS, pick, site, type Lang } from "../i18n";
+import { ASSETS, LANGS, LANG_NAMES, pick, site, type Lang } from "../i18n";
+import Lightbox from "./Lightbox";
 import s from "./site.module.css";
 
 export default function SiteShell({ lang, page, children }: { lang: Lang; page: string; children: ReactNode }) {
   const t = pick(lang);
-  const other: Lang = lang === "es" ? "en" : "es";
   const nav: [string, string][] = [
     ["programme", t("Programa", "Programme")],
     ["sponsor", t("Patrocina", "Sponsor")],
@@ -23,16 +23,17 @@ export default function SiteShell({ lang, page, children }: { lang: Lang; page: 
       {label}
     </a>
   ));
-  const language = (
-    <a href={site(other, page)} className={s.language} hrefLang={other} lang={other}>
-      {other === "es" ? "Español" : "English"}
+  const languages = LANGS.map((l) => (
+    <a key={l} href={site(l, page)} hrefLang={l} lang={l} aria-current={l === lang ? "true" : undefined}>
+      {LANG_NAMES[l]}
     </a>
-  );
+  ));
 
   return (
     <div className={s.site}>
       <div className={s.draftBar}>
         <span>{t("Borrador de Well Edge Creative. No es la web oficial.", "Draft by Well Edge Creative. Not the official website.")}</span>
+        {lang !== "en" && lang !== "es" && <span>{t("Traducción pendiente de revisión.", "Translation awaiting proofreading.")}</span>}
       </div>
       <header className={s.header}>
         <a href={site(lang)} className={page ? s.logo : s.wordmark}>
@@ -40,20 +41,23 @@ export default function SiteShell({ lang, page, children }: { lang: Lang; page: 
         </a>
         <nav className={s.nav} aria-label={t("Principal", "Main")}>{links}</nav>
         <div className={s.headerActions}>
-          {language}
           <a className={`${s.btn} ${s.ghost}`} href={secondary.to} data-event={secondary.event}>{secondary.label}</a>
           <a className={`${s.btn} ${s.primary}`} href={primary.to} data-event={primary.event}>{primary.label}</a>
         </div>
+        <details className={s.langs}>
+          <summary aria-label={t("Idioma", "Language")}>{lang.toUpperCase()}</summary>
+          <div>{languages}</div>
+        </details>
         <details className={s.menu}>
           <summary>{t("Menú", "Menu")}</summary>
           <nav aria-label={t("Principal", "Main")}>
             {links}
-            {language}
           </nav>
         </details>
       </header>
 
       <main>{children}</main>
+      <Lightbox lang={lang} />
 
       <footer className={s.footer}>
         <div className={s.footerLogo}>
@@ -75,9 +79,13 @@ export default function SiteShell({ lang, page, children }: { lang: Lang; page: 
             <h3>{t("Más", "More")}</h3>
             <a href={site(lang, "about", "press")}>{t("Recursos de prensa", "Press resources")}</a>
             <a href={CONTACT.privacy}>{t("Política de privacidad", "Privacy policy (Spanish)")}</a>
-            {language}
+            <div className={s.footerLangs}>{languages}</div>
           </div>
         </div>
+        <a className={s.credit} href="https://www.welledgecreative.com" target="_blank" rel="noopener">
+          <span>{t("Concepto y diseño", "Concept and design")}</span>
+          <img src="/proposals/festival-las-terrenas/welledge.webp" alt="Well Edge Creative" width={900} height={326} loading="lazy" />
+        </a>
         <p className={s.footerNote}>{t("Organiza FEDE Real Estate · Borrador de diseño de Well Edge Creative", "Organised by FEDE Real Estate · Design draft by Well Edge Creative")} · {t("Fotos de playa", "Beach photos")}: Victor Rosario, Ruddy Corporan (Unsplash)</p>
       </footer>
 

@@ -1,14 +1,12 @@
 /* eslint-disable @next/next/no-img-element */
 import type { ReactNode } from "react";
-import { shot } from "../data";
 import { ASSETS, href, photo, pick, site, type Lang } from "../i18n";
-import Gallery from "./Gallery";
 import Placements from "./Placements";
 import Showcase, { Unfold } from "./Showcase";
 import s from "./proposal.module.css";
 
-// Show first, explain second, sell third. Link-only page, but the repository is public: the two fee
-// options are shown on purpose; funding figures, scenarios and company names stay in the private annex.
+// Discover, experience, understand, trust, decide. Link-only page, but the repository is public: the two
+// fee options are shown on purpose; funding figures, scenarios and company names stay in the private annex.
 const MAIL = "jan@welledgecreative.com";
 const PHONE = "4915789150323";
 
@@ -18,8 +16,9 @@ export default function Proposal({ lang }: { lang: Lang }) {
   const list = (es: string, en: string) => t(es, en).split("|");
   const items = (es: string, en: string) => list(es, en).map((x) => <li key={x}>{x}</li>);
   const talk = `https://wa.me/${PHONE}?text=${encodeURIComponent(t("Hola Jan, me gustaría conversar sobre la propuesta del festival.", "Hi Jan, I would like to talk about the festival proposal."))}`;
-  const head = (title: string, lead?: string) => (
+  const head = (kicker: string, title: string, lead?: string) => (
     <header className={s.head}>
+      <p className={s.kicker}>{kicker}</p>
       <h2>{title}</h2>
       {lead && <p className={s.lead}>{lead}</p>}
     </header>
@@ -73,16 +72,16 @@ export default function Proposal({ lang }: { lang: Lang }) {
   ];
 
   const journey: string[][] = list(
-    "Identificación~Elegir empresas con motivo claro~Lista priorizada~Equipo del festival y Well Edge~Asignar responsable;Introducción personal~Abrir la puerta con confianza~Invitación breve y resumen de 2 páginas~Fede y equipo~Enviar y llamar;Página de patrocinio~Explicar el valor en minutos~Página y dossier~Well Edge~Enviar el enlace;Conversación~Entender objetivos~Guion de preguntas~Fede y equipo~Anotar objetivos;Propuesta a medida~Unir objetivo y paquete~Propuesta de 2 a 3 páginas~Well Edge, aprueba la organización~Entregar en 48 horas;Negociación~Cerrar condiciones~Condiciones publicadas~Fede~Fecha de decisión;Acuerdo~Dejarlo por escrito~Contrato~Organización~Firmar;Pago~Cobrar lo acordado~Factura y calendario~Organización~Confirmar ingreso;Activación~Cumplir y documentar~Lista de beneficios y reporte~Equipo del festival~Programar entregas",
-    "Identification~Choose companies with a clear reason~Prioritised list~Festival team and Well Edge~Assign an owner;Personal introduction~Open the door with trust~Short invitation and 2 page summary~Fede and team~Send and call;Sponsorship page~Explain the value in minutes~Page and prospectus~Well Edge~Send the link;Conversation~Understand their goals~Question guide~Fede and team~Note the goals;Tailored proposal~Connect goal and package~2 to 3 page proposal~Well Edge, organiser approves~Deliver within 48 hours;Negotiation~Close the terms~Published conditions~Fede~Set a decision date;Agreement~Put it in writing~Contract~Organiser~Sign;Payment~Collect what was agreed~Invoice and schedule~Organiser~Confirm receipt;Activation~Deliver and document~Benefit checklist and report~Festival team~Schedule deliveries",
+    "Identificación~Elegir empresas con motivo claro~Lista priorizada~Equipo del festival~Asignar responsable;Introducción personal~Abrir la puerta con confianza~Invitación breve y resumen de 2 páginas~Fede y equipo~Enviar y llamar;Página de patrocinio~Explicar el valor en minutos~Página y dossier~Equipo del festival~Enviar el enlace;Conversación~Entender objetivos~Guion de preguntas~Fede y equipo~Anotar objetivos;Propuesta a medida~Unir objetivo y paquete~Propuesta de 2 a 3 páginas~Equipo del festival, con plantilla de Well Edge~Entregar en 48 horas;Negociación~Cerrar condiciones~Condiciones publicadas~Fede~Fecha de decisión;Acuerdo~Dejarlo por escrito~Contrato~Organización~Firmar;Pago~Cobrar lo acordado~Factura y calendario~Organización~Confirmar ingreso;Activación~Cumplir y documentar~Lista de beneficios y reporte~Equipo del festival~Programar entregas",
+    "Identification~Choose companies with a clear reason~Prioritised list~Festival team~Assign an owner;Personal introduction~Open the door with trust~Short invitation and 2 page summary~Fede and team~Send and call;Sponsorship page~Explain the value in minutes~Page and prospectus~Festival team~Send the link;Conversation~Understand their goals~Question guide~Fede and team~Note the goals;Tailored proposal~Connect goal and package~2 to 3 page proposal~Festival team, with a Well Edge template~Deliver within 48 hours;Negotiation~Close the terms~Published conditions~Fede~Set a decision date;Agreement~Put it in writing~Contract~Organiser~Sign;Payment~Collect what was agreed~Invoice and schedule~Organiser~Confirm receipt;Activation~Deliver and document~Benefit checklist and report~Festival team~Schedule deliveries",
   ).join("|").split(";").map((row) => row.split("~"));
 
   const weeks: { when: string; name: string; goal: string; out: string; who: string; measure: string; needs: string; decide: string }[] = [
-    { when: t("7 – 13 dic", "Dec 7 – 13"), name: t("Base comercial", "Commercial foundation"), goal: t("Ordenar la oferta y empezar a contactar.", "Get the offer in order and start reaching out."), out: t("Inventario de patrocinios, lista de prospectos, mensajes base, página de patrocinio, primeros contactos.", "Sponsorship inventory, prospect list, core messages, sponsor page, first contacts."), who: t("Ambos equipos", "Both teams"), measure: t("Prospectos con responsable; primeros contactos enviados.", "Prospects with an owner; first contacts sent."), needs: t("Acuerdos actuales y datos de la 1.ª edición.", "Current agreements and 1st edition data."), decide: t("Objetivo económico, alcance y modelo de colaboración.", "Financial objective, scope and collaboration model.") },
-    { when: t("14 – 20 dic", "Dec 14 – 20"), name: t("Aliados principales", "Premium partners"), goal: t("Reuniones con quienes pueden liderar.", "Meetings with those who can lead."), out: t("Introducciones personales y propuestas a medida.", "Personal introductions and tailored proposals."), who: t("Fede; Well Edge prepara", "Fede; Well Edge prepares"), measure: t("Reuniones agendadas y propuestas entregadas.", "Meetings booked and proposals delivered."), needs: t("Disponibilidad de Fede.", "Fede’s availability."), decide: t("Qué categorías exclusivas se ofrecen. Condición de cancelación antes del 21 de diciembre.", "Which exclusive categories are offered. Note the December 21 cancellation date.") },
+    { when: t("7 – 13 dic", "Dec 7 – 13"), name: t("Base comercial", "Commercial foundation"), goal: t("Ordenar la oferta y empezar a contactar.", "Get the offer in order and start reaching out."), out: t("Inventario de patrocinios, lista de prospectos, mensajes base, página de patrocinio, primeros contactos.", "Sponsorship inventory, prospect list, core messages, sponsor page, first contacts."), who: t("Equipo del festival; Well Edge prepara materiales", "Festival team; Well Edge prepares materials"), measure: t("Prospectos con responsable; primeros contactos enviados.", "Prospects with an owner; first contacts sent."), needs: t("Acuerdos actuales y datos de la 1.ª edición.", "Current agreements and 1st edition data."), decide: t("Objetivo económico, alcance y modelo de colaboración.", "Financial objective, scope and collaboration model.") },
+    { when: t("14 – 20 dic", "Dec 14 – 20"), name: t("Aliados principales", "Premium partners"), goal: t("Reuniones con quienes pueden liderar.", "Meetings with those who can lead."), out: t("Introducciones personales y propuestas a medida.", "Personal introductions and tailored proposals."), who: t("Fede y equipo, con plantillas", "Fede and team, with templates"), measure: t("Reuniones agendadas y propuestas entregadas.", "Meetings booked and proposals delivered."), needs: t("Disponibilidad de Fede.", "Fede’s availability."), decide: t("Qué categorías exclusivas se ofrecen. Condición de cancelación antes del 21 de diciembre.", "Which exclusive categories are offered. Note the December 21 cancellation date.") },
     { when: t("21 – 27 dic", "Dec 21 – 27"), name: t("Regional y local", "Regional and local"), goal: t("Sumar comercios, hoteles y expositores cercanos.", "Bring in nearby businesses, hotels and exhibitors."), out: t("Campaña local, ofertas de entrada y stands.", "Local campaign, entry level offers and stands."), who: t("Equipo del festival", "Festival team"), measure: t("Consultas, reservas y visitas.", "Enquiries, bookings and visits."), needs: t("Semana de Navidad: respuestas más lentas.", "Christmas week: slower replies."), decide: t("Quién atiende durante los feriados.", "Who covers the holidays.") },
     { when: t("28 dic – 3 ene", "Dec 28 – Jan 3"), name: t("Negociación y compromiso", "Negotiation and commitment"), goal: t("Convertir conversaciones en acuerdos.", "Turn conversations into agreements."), out: t("Seguimientos, ajustes de propuesta, contratos.", "Follow-ups, proposal adjustments, contracts."), who: t("Fede y organización", "Fede and organiser"), measure: t("Acuerdos firmados y pagos recibidos.", "Agreements signed and payments received."), needs: t("Feriados de fin de año.", "Year end holidays."), decide: t("Calendario de pago para quien confirme tarde.", "Payment schedule for late confirmations.") },
-    { when: t("4 – 10 ene", "Jan 4 – 10"), name: t("Impulso final", "Final push"), goal: t("Cerrar lo abierto antes de producir.", "Close what is open before production."), out: t("Último seguimiento, inventario restante, campaña de visitantes.", "Last follow-up, remaining inventory, visitor campaign."), who: t("Ambos equipos", "Both teams"), measure: t("Saldos cobrados; registros de visitantes.", "Balances collected; visitor registrations."), needs: t("Saldo antes del 6 de enero. Plazos de imprenta por confirmar.", "Balance due before January 6. Print deadlines to be confirmed."), decide: t("Fecha límite real para materiales con logo.", "Real cut-off for branded materials.") },
+    { when: t("4 – 10 ene", "Jan 4 – 10"), name: t("Impulso final", "Final push"), goal: t("Cerrar lo abierto antes de producir.", "Close what is open before production."), out: t("Último seguimiento, inventario restante, campaña de visitantes.", "Last follow-up, remaining inventory, visitor campaign."), who: t("Equipo del festival; Well Edge prepara materiales", "Festival team; Well Edge prepares materials"), measure: t("Saldos cobrados; registros de visitantes.", "Balances collected; visitor registrations."), needs: t("Saldo antes del 6 de enero. Plazos de imprenta por confirmar.", "Balance due before January 6. Print deadlines to be confirmed."), decide: t("Fecha límite real para materiales con logo.", "Real cut-off for branded materials.") },
     { when: t("11 – 20 ene", "Jan 11 – 20"), name: t("Activación", "Activation and readiness"), goal: t("Que cada patrocinador reciba lo prometido.", "Every sponsor gets what was promised."), out: t("Lista de entregas, piezas, horarios, plan de fotos y reporte.", "Delivery checklist, artwork, schedule, photo and report plan."), who: t("Equipo del festival", "Festival team"), measure: t("Beneficios listos por patrocinador.", "Benefits ready per sponsor."), needs: t("Logos y materiales de cada aliado.", "Each partner’s logos and files."), decide: t("Responsable en sitio por patrocinador.", "On-site owner per sponsor.") },
   ];
 
@@ -91,17 +90,18 @@ export default function Proposal({ lang }: { lang: Lang }) {
 
   const nav: [string, string][] = [
     ["web", t("La web", "Website")],
-    ["cambio", t("El cambio", "The change")],
+    ["cambio", t("Antes y después", "Before and after")],
     ["patrocinio", t("Patrocinio", "Sponsorship")],
-    ["plan", t("Seis semanas", "Six weeks")],
+    ["plan", t("Plan", "Plan")],
     ["inversion", t("Inversión", "Investment")],
-    ["anexo", t("Detalle", "Detail")],
   ];
 
   return (
-    <main className={s.page}>
+    <main className={s.page} id="top">
       <header className={s.top}>
-        <span>Well Edge Creative</span>
+        <a className={s.brand} href="#top" aria-label="Well Edge Creative">
+          <img src="/proposals/festival-las-terrenas/welledge.webp" alt="Well Edge Creative" width={900} height={326} />
+        </a>
         <nav className={s.chapters} aria-label={t("Secciones", "Sections")}>
           {nav.map(([id, name]) => <a key={id} href={`#${id}`}>{name}</a>)}
         </nav>
@@ -113,40 +113,51 @@ export default function Proposal({ lang }: { lang: Lang }) {
 
       {/* 1 · A short, personal opening */}
       <section className={s.hero}>
+        <img className={s.heroPhoto} src={photo("beach-bay")} alt={t("Playa Bonita, Las Terrenas", "Playa Bonita, Las Terrenas")} />
         <div className={s.heroText}>
-          <img className={s.heroLogo} src={`${ASSETS}/logo.webp`} alt={t("Logo del festival", "Festival logo")} width={1321} height={917} />
-          <p className={s.salute}>{t("Estimado Fede:", "Dear Fede,")}</p>
+          <p className={s.kicker}>{t("Estimado Fede:", "Dear Fede,")}</p>
           <h1>{t("Más alianzas. Más oportunidades. Un festival más fuerte.", "More partnerships. More opportunity. A stronger festival.")}</h1>
-          <p className={s.intro}>{t("Una nueva experiencia digital diseñada para atraer patrocinadores, generar oportunidades comerciales y elevar la imagen del Festival Internacional Inmobiliario de Las Terrenas.", "A new digital experience designed to attract sponsors, create commercial opportunities and elevate the image of the Las Terrenas International Real Estate Festival.")}</p>
+          <p>{t("Una nueva web que vende con usted: envía un mensaje corto y un enlace, y la página presenta el festival, el patrocinio y los precios en cualquier país.", "A new website that sells alongside you: send a short message and one link, and the page presents the festival, the sponsorship and the prices in any country.")}</p>
           <div className={s.actions}>
             <a className={s.button} href="#web">{t("Descubra la nueva web", "Discover the new website")}</a>
-            <a className={s.link} href="#estrategia">{t("Explore la estrategia", "Explore the strategy")}</a>
+            <a className={`${s.button} ${s.ghost}`} href="#estrategia">{t("Explore la estrategia", "Explore the strategy")}</a>
           </div>
         </div>
-        <figure className={s.heroPhoto}>
-          <img src={photo("hero-aerea-1-1600")} alt={t("La costa de Las Terrenas desde el aire", "The coast of Las Terrenas from above")} />
-        </figure>
+        <div className={s.heroLogo}>
+          <img src={`${ASSETS}/logo.webp`} alt={t("Logo del festival", "Festival logo")} width={1321} height={917} />
+        </div>
       </section>
 
       {/* 2 · The website itself */}
       <section className={s.stage} id="web">
-        <div className={s.stageHead}>
-          <h2>{t("Su festival, presentado de nuevo.", "Your festival, presented anew.")}</h2>
-          <p>{t("Es interactiva: desplácese, haga clic, cambie de público. Concepto no oficial, pendiente de su aprobación.", "It is interactive: scroll, click, switch audience. An unofficial concept, subject to your approval.")}</p>
-        </div>
+        <h2>{t("Su festival, presentado de nuevo.", "Your festival, presented anew.")}</h2>
+        <p>{t("Es interactiva: desplácese, haga clic, cambie de público.", "It is interactive: scroll, click, switch audience.")}</p>
         <Showcase lang={lang} />
+        <p className={s.concept}>{t("Concepto no oficial de Well Edge Creative, pendiente de su aprobación.", "Unofficial concept by Well Edge Creative, subject to your approval.")}</p>
       </section>
 
-      {/* 3 · Before and after, with the four commercial challenges */}
-      <section id="cambio">
-        {head(t("El mismo festival, mucho más claro", "The same festival, far clearer"))}
+      {/* 3 · Before and after: the same screens, side by side */}
+      <section className={s.change} id="cambio">
+        {head(t("Antes y después", "Before and after"), t("El mismo festival, mucho más claro", "The same festival, far clearer"))}
+        <div className={s.pairs}>
+          <figure>
+            <figcaption><b>{t("Hoy", "Today")}</b>{t("La web actual en computadora", "The current website on desktop")}</figcaption>
+            <img src={`${ASSETS}/today-desktop-${lang}.webp`} alt={t("Portada actual en computadora", "Current homepage on desktop")} width={1600} height={1000} loading="lazy" />
+          </figure>
+          <figure className={s.after}>
+            <figcaption><b>{t("Propuesta", "Proposed")}</b>{t("La nueva portada", "The new homepage")}</figcaption>
+            <a href={site(lang)} target="_blank" rel="noopener">
+              <img src={`${ASSETS}/home3-${lang}.webp`} alt={t("Portada propuesta en computadora", "Proposed homepage on desktop")} width={1600} height={1100} loading="lazy" />
+            </a>
+          </figure>
+        </div>
         <div className={s.compare}>
           <figure>
             <img src={`${ASSETS}/today2-${lang}.webp`} alt={t("Primera pantalla actual en el celular", "Current first screen on a phone")} width={1170} height={2532} />
             <figcaption>{t("Hoy", "Today")}</figcaption>
           </figure>
-          <figure>
-            <img src={`${ASSETS}/draft4-${lang}.webp`} alt={t("Primera pantalla propuesta en el celular", "Proposed first screen on a phone")} width={1170} height={2532} />
+          <figure className={s.after}>
+            <img src={`${ASSETS}/draft6-${lang}.webp`} alt={t("Primera pantalla propuesta en el celular", "Proposed first screen on a phone")} width={1170} height={2532} />
             <figcaption>{t("Propuesta", "Proposed")}</figcaption>
           </figure>
           <ol className={s.shifts}>
@@ -158,46 +169,48 @@ export default function Proposal({ lang }: { lang: Lang }) {
             ] as const).map(([before, after]) => (
               <li key={before}><span>{before}</span><strong>{after}</strong></li>
             ))}
-            <li><Unfold to="diagnostico">{t("Ver el diagnóstico completo →", "See the full audit →")}</Unfold></li>
+            <li className={s.more}><Unfold to="diagnostico">{t("Ver el diagnóstico completo →", "See the full audit →")}</Unfold></li>
           </ol>
         </div>
       </section>
 
       {/* 4 · Three audiences */}
       <section className={s.audiences} id="estrategia">
-        {head(t("Un festival. Tres públicos. Tres caminos claros.", "One festival. Three audiences. Three clear journeys."))}
+        {head(t("La estrategia", "The strategy"), t("Un festival. Tres públicos. Tres caminos claros.", "One festival. Three audiences. Three clear journeys."))}
         <div className={s.trio}>
           {([
-            [shot("img_4163"), "sponsor", t("Patrocinadores", "Sponsors"), t("Descubren la oportunidad y piden una propuesta.", "Discover the opportunity and request a partnership proposal.")],
-            [shot("img_4116"), "exhibit", t("Expositores", "Exhibitors"), t("Entienden el valor y solicitan su espacio.", "Understand the value and request exhibition space.")],
-            [photo("beach-sail"), "visit", t("Visitantes", "Visitors"), t("Exploran el festival y se registran en un paso.", "Explore the festival and register easily.")],
+            ["ed1-img_4357-1600", "sponsor", t("Patrocinadores", "Sponsors"), t("Descubren la oportunidad y piden una propuesta.", "Discover the opportunity and request a partnership proposal.")],
+            ["ed1-img_4116-1600", "exhibit", t("Expositores", "Exhibitors"), t("Entienden el valor y solicitan su espacio.", "Understand the value and request exhibition space.")],
+            ["dest-coast-palms", "visit", t("Visitantes", "Visitors"), t("Exploran el festival y se registran en un paso.", "Explore the festival and register easily.")],
           ] as const).map(([img, page, who, what]) => (
             <a key={page} href={site(lang, page)} target="_blank" rel="noopener">
-              <img src={img} alt="" loading="lazy" />
+              <img src={photo(img)} alt="" loading="lazy" />
               <h3>{who} →</h3>
               <p>{what}</p>
             </a>
           ))}
         </div>
+        <div className={s.platform}>
+          <h3>{t("No es otra web. Es su plataforma de ventas.", "Not another website. Your sales platform.")}</h3>
+          <p>{t("Su red abre la puerta. La web presenta. Los materiales circulan. La consulta muestra quién está interesado. Usted entra cuando vale la pena.", "Your network opens the door. The website presents. The materials travel. The enquiry shows who is interested. You step in when it is worth it.")}</p>
+          <ol className={s.flow}>
+            {list("Distribución|Página comercial|Exploración propia|Consulta|Conversación|Acuerdo|Pago", "Distribution|Sales page|Self-service|Enquiry|Conversation|Agreement|Payment").map((x) => <li key={x}>{x}</li>)}
+          </ol>
+          <Unfold to="roles">{t("Ver quién hace qué →", "See who does what →")}</Unfold>
+        </div>
       </section>
 
-      {/* Evidence: real photographs of the first edition */}
-      <div className={s.evidence}>
-        <p>{t("Esto ya ocurrió. Fotos de la primera edición, mayo de 2026.", "This has already happened. Photos from the first edition, May 2026.")}</p>
-        <Gallery lang={lang} className={s.band} pick={["img_4313", "img_3485", "img_4366", "img_4071", "img_3626"]} />
-      </div>
-
       {/* 5 · Sponsorship, the central argument */}
-      <section id="patrocinio">
-        {head(t("Que un patrocinador entienda, confíe y dé el paso", "So a sponsor understands, trusts and takes the step"))}
+      <section className={s.sponsor} id="patrocinio">
+        {head(t("El corazón comercial", "The commercial core"), t("Que un patrocinador entienda, confíe y dé el paso", "So a sponsor understands, trusts and takes the step"), t("La página funciona sola, para quien nunca ha oído de Las Terrenas: destino, primera edición, doce sectores, paquetes, dossier y consulta.", "The page works on its own, for people who have never heard of Las Terrenas: destination, first edition, twelve sectors, packages, prospectus and enquiry."))}
         <ol className={s.path}>
           {list("Entiende la oportunidad|Reconoce al público|Compara opciones|Se ve en el festival|Confía|Habla con ustedes", "Understands the opportunity|Recognises the audience|Compares options|Sees itself there|Trusts|Talks to you").map((x) => <li key={x}>{x}</li>)}
         </ol>
         <div className={s.assets}>
           {([
-            [`${ASSETS}/web4-sponsor-${lang}.webp`, site(lang, "sponsor"), t("Página para patrocinadores", "Sponsor landing page")],
-            [`${ASSETS}/packages-${lang}.webp`, site(lang, "sponsor", "packages"), t("Los 7 paquetes, comparados", "All 7 packages compared")],
-            [`${ASSETS}/cover-prospectus-${lang}.webp`, `${ASSETS}/prospectus-${lang}.pdf`, t("Dossier de patrocinio", "Sponsorship prospectus")],
+            [`${ASSETS}/web6-sponsor-${lang}.webp`, site(lang, "sponsor"), t("Página para patrocinadores", "Sponsor landing page")],
+            [`${ASSETS}/packages3-${lang}.webp`, site(lang, "sponsor", "packages"), t("Los 7 paquetes, comparados", "All 7 packages compared")],
+            [`${ASSETS}/cover3-prospectus-${lang}.webp`, `${ASSETS}/prospectus-${lang}.pdf`, t("Dossier de patrocinio", "Sponsorship prospectus")],
           ] as const).map(([img, to, name]) => (
             <a key={name} href={to} target="_blank" rel="noopener">
               <img src={img} alt="" loading="lazy" />
@@ -216,19 +229,26 @@ export default function Proposal({ lang }: { lang: Lang }) {
             <div key={scene}><Placements lang={lang} brand={brand} only={[scene]} /></div>
           ))}
         </div>
+        <div className={s.case}>
+          <strong>US$12,000</strong>
+          <div>
+            <p>{t("Eso aporta un solo Aliado Plata adicional. Un Aliado Presentador, US$38,000.", "That is what a single additional Silver Partner brings. A Presenting Partner, US$38,000.")}</p>
+            <small>{t("Precios publicados, sin ITBIS. Son ingresos, no ganancia, y ninguna venta está garantizada. La web no financia el festival por sí sola: hace más fácil el trabajo comercial que ya hacen.", "Published prices, excluding ITBIS. This is revenue, not profit, and no sale is guaranteed. A website does not fund the festival on its own: it makes your sales work easier.")}</small>
+          </div>
+        </div>
       </section>
 
-      {/* 6 · Identity and materials */}
+      {/* 6 · One coherent system */}
       <section className={s.system}>
-        {head(t("Una sola marca, en cada pieza", "One brand in every piece"), t("Ya en borrador: web, patrocinio, expositores, visitantes, identidad, dossier, resumen, folleto y conceptos de ubicación. Por hacer, si colaboramos: conceptos por empresa, seguimiento de contactos y publicación oficial.", "Already drafted: website, sponsorship, exhibitor and visitor pages, identity, prospectus, summary, brochure and placement concepts. Still to do if we work together: concepts per company, lead follow-up and the official launch."))}
+        {head(t("Todo conectado", "All connected"), t("Una sola marca, en cada pieza", "One brand in every piece"))}
         <div className={s.tiles}>
           {([
-            [`${ASSETS}/home-${lang}.webp`, site(lang), t("Web del festival", "Festival website")],
-            [`${ASSETS}/identity-${lang}.webp`, href(lang, "identity"), t("Identidad visual", "Visual identity")],
-            [`${ASSETS}/web4-exhibit-${lang}.webp`, site(lang, "exhibit"), t("Expositores", "Exhibitor experience")],
-            [`${ASSETS}/web4-visit-${lang}.webp`, site(lang, "visit"), t("Visitantes", "Visitor experience")],
-            [`${ASSETS}/cover-summary-${lang}.webp`, `${ASSETS}/summary-${lang}.pdf`, t("Resumen de 2 páginas", "2 page summary")],
-            [`${ASSETS}/cover-brochure-${lang}.webp`, `${ASSETS}/brochure-${lang}.pdf`, t("Folleto de expositores", "Exhibitor brochure")],
+            [`${ASSETS}/home3-${lang}.webp`, site(lang), t("Web del festival", "Festival website"), true],
+            [`${ASSETS}/web6-exhibit-${lang}.webp`, site(lang, "exhibit"), t("Expositores", "Exhibitor experience"), true],
+            [`${ASSETS}/web6-visit-${lang}.webp`, site(lang, "visit"), t("Visitantes", "Visitor experience"), true],
+            [`${ASSETS}/identity3-${lang}.webp`, href(lang, "identity"), t("Identidad visual", "Visual identity"), true],
+            [`${ASSETS}/cover3-summary-${lang}.webp`, `${ASSETS}/summary-${lang}.pdf`, t("Resumen de 2 páginas", "2 page summary"), true],
+            [`${ASSETS}/cover3-brochure-${lang}.webp`, `${ASSETS}/brochure-${lang}.pdf`, t("Folleto de expositores", "Exhibitor brochure"), true],
           ] as const).map(([img, to, name]) => (
             <a key={name} href={to} target="_blank" rel="noopener">
               <img src={img} alt="" loading="lazy" />
@@ -236,19 +256,24 @@ export default function Proposal({ lang }: { lang: Lang }) {
             </a>
           ))}
         </div>
+        <p className={s.kitLink}><a className={s.button} href={href(lang, "kit")} target="_blank" rel="noopener">{t("Abrir el kit de ventas: mensajes y gráficas listas", "Open the sales kit: ready messages and graphics")}</a></p>
+        <div className={s.status}>
+          <p><b>{t("Ya está en borrador:", "Already drafted:")}</b> {t("web, página de patrocinio, expositores, visitantes, identidad, dossier, resumen, folleto y conceptos de ubicación.", "website, sponsor page, exhibitor and visitor pages, identity, prospectus, summary, brochure and placement concepts.")}</p>
+          <p><b>{t("Propuesto:", "Proposed:")}</b> {t("conceptos personalizados por empresa, seguimiento de contactos y la publicación oficial.", "mockups tailored per company, lead management and the official launch.")}</p>
+        </div>
       </section>
 
       {/* 7 · Six weeks */}
       <section className={s.plan} id="plan">
-        {head(t("Seis semanas. El contacto empieza ya.", "Six weeks. Outreach starts now."))}
+        {head(t("Seis semanas", "Six weeks"), t("Primero se publica y se envía", "Publish and send first"))}
         <ol className={s.timeline}>
           {([
-            [t("7 – 13 dic", "Dec 7 – 13"), t("Preparar y activar sus contactos", "Prepare and activate your contacts")],
-            [t("14 – 20 dic", "Dec 14 – 20"), t("Aliados principales", "Premium partners")],
-            [t("21 – 27 dic", "Dec 21 – 27"), t("Empresas de la región", "Regional and local businesses")],
-            [t("28 dic – 3 ene", "Dec 28 – Jan 3"), t("Negociar y comprometer", "Negotiate and commit")],
-            [t("4 – 10 ene", "Jan 4 – 10"), t("Cierre de patrocinios y stands", "Final sponsors and exhibitors")],
-            [t("11 – 20 ene", "Jan 11 – 20"), t("Activar y estar listos", "Activate and get ready")],
+            [t("7 – 13 dic", "Dec 7 – 13"), t("Aprobar, publicar y enviar a su red", "Approve, publish and send to your network")],
+            [t("14 – 20 dic", "Dec 14 – 20"), t("Socios, asociaciones y primeras conversaciones", "Partners, associations and first conversations")],
+            [t("21 – 27 dic", "Dec 21 – 27"), t("Feriados: seguimiento ligero y empresas locales", "Holidays: light follow-up and local businesses")],
+            [t("28 dic – 3 ene", "Dec 28 – Jan 3"), t("Preparar decisiones: las empresas aprueban despacio", "Prepare decisions: companies approve slowly")],
+            [t("4 – 10 ene", "Jan 4 – 10"), t("Acuerdos y pagos antes de producir", "Agreements and payments before production")],
+            [t("11 – 20 ene", "Jan 11 – 20"), t("Activar lo vendido y preparar el evento", "Activate what was sold and prepare the event")],
           ] as const).map(([when, what]) => (
             <li key={when}><span>{when}</span><strong>{what}</strong></li>
           ))}
@@ -261,38 +286,19 @@ export default function Proposal({ lang }: { lang: Lang }) {
       </section>
 
       {/* 8 · The partnership */}
-      <section className={s.partnership} id="colaboracion">
-        {head(t("Su red y su visión, con una venta mejor armada", "Your network and vision, with a sharper way to sell"))}
+      <section className={s.partnership} id="inversion">
+        {head(t("Colaboración e inversión", "Partnership and investment"), t("Su red y su visión, con una venta mejor armada", "Your network and vision, with a sharper way to sell"))}
         <div className={s.pairing}>
-          <div>
-            <h3>{t("Usted aporta", "You bring")}</h3>
-            <p>{t("La red de negocios, la experiencia, las relaciones del sector, el conocimiento local y la visión del festival. Las conversaciones y los acuerdos son suyos.", "The business network, experience, industry relationships, local knowledge and the vision for the festival. The conversations and agreements are yours.")}</p>
-          </div>
-          <div>
-            <h3>{t("Well Edge Creative aporta", "Well Edge Creative brings")}</h3>
-            <p>{t("Como socio estratégico: posicionamiento, dirección creativa, marca, la nueva web, comunicación comercial, materiales de venta, conversión y orientación de campaña.", "As a strategic partner: positioning, creative direction, brand, the new website, commercial communication, sales enablement, conversion and campaign guidance.")}</p>
-          </div>
+          <p><b>{t("Usted aporta", "You bring")}</b>{t("La visión, su red de negocios, las relaciones del sector y el conocimiento local. Las conversaciones y los acuerdos son suyos.", "The vision, your business network, industry relationships and local knowledge. The conversations and agreements are yours.")}</p>
+          <p><b>{t("Well Edge Creative aporta", "Well Edge Creative brings")}</b>{t("Estructura, marca, experiencia digital, comunicación comercial y materiales de venta.", "Structure, branding, digital experience, commercial communication and sales material.")}</p>
         </div>
-      </section>
-
-      {/* 9 · Investment */}
-      <section className={s.investment} id="inversion">
-        {head(t("La inversión", "The investment"))}
-        <div className={s.logic}>
-          <strong>US$12,000</strong>
-          <div>
-            <p>{t("Eso aporta un solo Aliado Plata adicional, más que cualquiera de las dos inversiones iniciales. Una plataforma comercial profesional puede reforzar la eficacia de las relaciones de venta que ustedes ya tienen y ayudar a cada posible aliado a decidir bien informado.", "That is what one additional Silver Partner brings, more than either initial investment. A professional commercial platform can strengthen the effectiveness of your existing sales relationships and help potential partners make informed decisions.")}</p>
-            <small>{t("Precio publicado, sin ITBIS. Son ingresos, no ganancia, y ninguna venta está garantizada.", "Published price, excluding ITBIS. This is revenue, not profit, and no sale is guaranteed.")}</small>
-          </div>
-        </div>
-
         <div className={s.options}>
           <article>
             <p className={s.mark}>{t("Opción A", "Option A")}</p>
             <h3>{t("Relanzamiento digital y comercial", "Digital & Commercial Relaunch")}</h3>
             <p className={s.price}>US$5,500</p>
             <p className={s.terms}>{t("Precio fijo del proyecto. Sin comisión.", "Fixed project fee. No performance fee.")}</p>
-            <ul>{items("Reestructuración y rediseño de la web, en español e inglés|Refinamiento de la identidad de marca|Experiencia dedicada al patrocinio|Recorridos para expositores y visitantes|Presentación de los paquetes|Materiales de venta|Mejoras para captar consultas|Preparación del lanzamiento y control de calidad", "Website restructuring and redesign, in Spanish and English|Brand identity refinement|Dedicated sponsorship experience|Exhibitor and visitor journeys|Sponsorship package presentation|Sales materials|Lead generation improvements|Launch preparation and quality assurance")}</ul>
+            <ul>{items("Reestructuración y rediseño de la web, en español e inglés|Refinamiento de la identidad de marca|Experiencia dedicada al patrocinio|Recorridos para expositores y visitantes|Presentación de los paquetes|Kit de ventas: mensajes, gráficas y dossiers|Mejoras para captar consultas|Preparación del lanzamiento y control de calidad", "Website restructuring and redesign, in Spanish and English|Brand identity refinement|Dedicated sponsorship experience|Exhibitor and visitor journeys|Sponsorship package presentation|Sales kit: messages, graphics and prospectuses|Lead generation improvements|Launch preparation and quality assurance")}</ul>
             <p className={s.fit}>{t("Para quien prefiere un costo totalmente previsible. El proyecto termina con el lanzamiento.", "For full cost predictability. The project ends with the launch.")}</p>
           </article>
           <article className={s.preferred}>
@@ -301,7 +307,7 @@ export default function Proposal({ lang }: { lang: Lang }) {
             <p className={s.price}>US$2,500 <span>+ 3 %</span></p>
             <p className={s.terms}>{t("Inversión inicial, más 3 % sobre ingresos nuevos elegibles y efectivamente cobrados.", "Initial investment, plus 3% on eligible new revenue actually received.")}</p>
             <h4>{t("Entregas iniciales", "Initial deliverables")}</h4>
-            <ul>{items("Optimización digital y de la marca|Experiencias para patrocinadores y expositores|Estrategia de captación de patrocinadores|Plan de acción de seis semanas|Materiales de presentación|Conceptos reutilizables para visualizar a cada patrocinador", "Digital and visual brand optimisation|Sponsorship and exhibitor experiences|Sponsorship acquisition strategy|Six week commercial action plan|Presentation materials|Reusable concepts to visualise each sponsor")}</ul>
+            <ul>{items("Optimización digital y de la marca|Experiencias para patrocinadores y expositores|Estrategia de captación de patrocinadores|Plan de acción de seis semanas|Kit de ventas y materiales de presentación|Conceptos reutilizables para visualizar a cada patrocinador", "Digital and visual brand optimisation|Sponsorship and exhibitor experiences|Sponsorship acquisition strategy|Six week commercial action plan|Sales kit and presentation materials|Reusable concepts to visualise each sponsor")}</ul>
             <h4>{t("Acompañamiento durante seis semanas", "Six weeks of ongoing support")}</h4>
             <ul>{items("Una sesión de revisión estratégica por semana|Apoyo creativo y de comunicación comercial, con alcance limitado", "One strategic review session a week|Creative and commercial communication support, limited in scope")}</ul>
             <p className={s.fit}>{t("Menor compromiso inicial, y una parte de nuestra remuneración depende de resultados cobrados.", "A lower initial commitment, with part of our fee tied to revenue received.")}</p>
@@ -315,18 +321,19 @@ export default function Proposal({ lang }: { lang: Lang }) {
           </div>
           <div>
             <h3>{t("En ambas opciones", "In both options")}</h3>
-            <ul>{items("Dos rondas de cambios por entrega.|No incluyen publicidad pagada, impresión, video ni producción en el evento.|La negociación, los contratos y el cobro siguen en sus manos.|Alcance y condiciones finales sujetos a acuerdo por escrito.", "Two rounds of changes per deliverable.|Paid advertising, printing, video and on site production are not included.|Negotiation, contracts and collection stay with you.|Final scope and terms are subject to written agreement.")}</ul>
+            <ul>{items("Dos rondas de cambios por entrega.|Publicidad, costos de terceros, impresión, video y producción van aparte.|Enviar, calificar, negociar, contratar y cobrar siguen en sus manos.|Prospección adicional, investigación de empresas, gestión de campañas o presentaciones individuales solo si se definen por escrito.|Alcance y condiciones finales sujetos a acuerdo por escrito.", "Two rounds of changes per deliverable.|Advertising, third party costs, print, video and production are separate.|Sending, qualifying, negotiating, contracting and collecting stay with you.|Extra outreach, prospect research, campaign management or individual presentations only if defined in writing.|Final scope and terms are subject to written agreement.")}</ul>
           </div>
         </div>
       </section>
 
-      {/* 10 · The personal next step */}
+      {/* 9 · The personal next step */}
       <section className={s.invite}>
         <h2>{t("Construyamos juntos la próxima etapa del festival.", "Let’s build the next chapter of the festival together.")}</h2>
+        <img className={s.signLogo} src="/proposals/festival-las-terrenas/welledge-light.webp" alt="Well Edge Creative" width={900} height={326} />
         <div className={s.letter}>
           <div>
             <p>{t("Fede, usted ya reunió a un sector entero en una playa. Nuestra ambición compartida puede ser que la segunda edición se venda con la misma fuerza con la que se vive. Confío en este concepto y me gustaría desarrollarlo con usted como su socio creativo y comercial, con la opción B.", "Fede, you have already brought a whole sector together on a beach. Our shared ambition can be that the second edition sells as strongly as it feels. I believe in this concept and would like to develop it with you as your creative and commercial partner, through option B.")}</p>
-            <p className={s.sign}>Jan Brunnenkant<br />Well Edge Creative</p>
+            <p className={s.sign}>Jan Brunnenkant</p>
           </div>
           <div>
             <h3>{t("Esta semana", "This week")}</h3>
@@ -341,7 +348,16 @@ export default function Proposal({ lang }: { lang: Lang }) {
 
       {/* 10 · Optional detail */}
       <section className={s.appendix} id="anexo">
-        {head(t("El detalle, cuando lo necesite", "The detail, when you need it"))}
+        {head(t("Para profundizar", "If you want more"), t("El detalle, cuando lo necesite", "The detail, when you need it"))}
+        {chapter("roles", t("Quién hace qué", "Who does what"), t("Estrategia, materiales, envío, consultas, negociación y cobro", "Strategy, materials, sending, enquiries, negotiation and payment"),
+          table([t("Actividad", "Activity"), "Well Edge Creative", t("Equipo del festival", "Festival team"), t("Aparte", "Separate")], [
+          [t("Estrategia comercial", "Commercial strategy"), t("Propone", "Proposes"), t("Decide y aprueba", "Decides and approves"), "–"],
+          [t("Materiales de venta", "Sales materials"), t("Prepara", "Prepares"), t("Aporta datos y aprueba", "Provides data and approves"), t("Impresión y video", "Print and video")],
+          [t("Distribución", "Distribution"), t("Prepara mensajes y plan", "Prepares messages and plan"), t("Envía a su red, socios y prensa", "Sends to network, partners and press"), t("Publicidad B2B, con presupuesto propio", "B2B ads, own budget")],
+          [t("Calificar consultas", "Qualifying enquiries"), t("Formulario y guía de preguntas", "Form and question guide"), t("Responde y califica", "Replies and qualifies"), "–"],
+          [t("Negociación", "Negotiation"), "–", t("Fede o quien designe", "Fede or a delegate"), "–"],
+          [t("Contrato y cobro", "Contract and payment"), "–", t("Organización", "Organiser"), t("Asesoría legal", "Legal advice")],
+        ]))}
         {chapter("diagnostico", t("Diagnóstico completo de la web", "Full website audit"), t("Revisado el 7 de diciembre de 2026", "Reviewed December 7, 2026"),
           table([t("Tema", "Topic"), t("Observación", "Observation"), t("Efecto en el negocio", "Business impact"), t("Mejora propuesta", "Proposed improvement")], audit.map((row) => [...row])))}
         {chapter("captacion", t("Captación de patrocinadores", "Sponsor acquisition"), t("A quién, en qué orden y cada paso de la venta", "Who, in what order and every step of the sale"), <>

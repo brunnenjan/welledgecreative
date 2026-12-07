@@ -1,0 +1,20 @@
+.page { --ocean: #073f43; --line: #d8cfbd; max-width: 60rem; margin: 0 auto !important; padding: 1.5rem 1.2rem 6rem !important; color: var(--ocean); line-height: 1.6; }
+.page h1, .page h2, .page h3, .page p, .page ul, .page figure { margin: 0; padding: 0; }
+.page h1, .page h2, .page h3 { font-family: inherit; font-weight: 800; color: inherit; letter-spacing: -0.02em; line-height: 1.1; }
+.page h1 { margin-top: 3rem; font-size: clamp(2.6rem, 7vw, 4.4rem); }
+.page h2 { margin: 4rem 0 1rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--ocean); font-size: 2rem; }
+.page h3 { font-size: 1.2rem; }
+.page ul { list-style: none; }
+.top { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.9rem; }
+.top a { color: inherit; }
+.page .lead { margin-top: 1rem; max-width: 36rem; font-size: 1.1rem; }
+.message { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1rem 2rem; padding: 1.6rem 0; border-bottom: 1px solid var(--line); }
+.message header p { margin: 0.4rem 0 0.9rem; font-size: 0.88rem; color: #4a5f61; }
+.page .message button { padding: 0.6rem 1.1rem; border: 0; background: #ff7820; color: #052d30; font: 700 0.9rem var(--sans), sans-serif; cursor: pointer; }
+.page .message pre { margin: 0; padding: 1.2rem; background: #f6f2e9; white-space: pre-wrap; overflow-wrap: anywhere; font: 0.95rem/1.6 var(--sans), sans-serif; color: inherit; border: 0; border-radius: 0; }
+.graphics { display: grid; grid-template-columns: 1fr 1.9fr; gap: 1.2rem; align-items: start; }
+.page .graphics img { display: block; width: 100%; height: auto; }
+.graphics a, .files a { color: inherit; font-weight: 700; }
+.files li { padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 700px) { .message, .graphics { grid-template-columns: 1fr; } }
+.page .brand { display: block; width: 190px; height: auto; margin: 2.5rem 0 -1.5rem; }

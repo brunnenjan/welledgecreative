@@ -47,7 +47,7 @@ export default function Placements({ lang, limit, only, brand: name }: { lang: L
     )],
     ["stage", t("Escenario y pantalla LED", "Main stage and LED screen"), (
       <>
-        <Photo name="ed1-img_4053-1600" dim={0.55} />
+        <Photo name="hero-aerea-1-1600" dim={0.55} />
         <rect x="150" y="70" width="500" height="270" fill="#021f22" stroke="#999" strokeWidth="10" />
         <rect x="168" y="88" width="464" height="234" fill={TURQ} />
         <Label x={400} y={180} size={22} fill="#fff" text={t("PRESENTADO POR", "PRESENTED BY")} />
@@ -95,7 +95,7 @@ export default function Placements({ lang, limit, only, brand: name }: { lang: L
       <>
         <rect width="800" height="500" fill={OCEAN} />
         <rect x="240" y="30" width="320" height="440" rx="28" fill="#fff" />
-        <image href={photo("ed1-img_3626-1600")} x="256" y="90" width="288" height="288" preserveAspectRatio="xMidYMid slice" />
+        <image href={photo("beach-bay")} x="256" y="90" width="288" height="288" preserveAspectRatio="xMidYMid slice" />
         <Label x={400} y={70} size={18} text="@festivaldelasterrenas" />
         <rect x="256" y="318" width="288" height="60" fill={ORANGE} />
         <Label x={400} y={357} size={24} text={`+ ${brand}`} />
@@ -117,7 +117,7 @@ export default function Placements({ lang, limit, only, brand: name }: { lang: L
     )],
     ["sign", t("Señalización y registro", "Signage and registration"), (
       <>
-        <Photo name="ed1-img_4387-1600" dim={0.45} />
+        <Photo name="hero-punta-popy-1600" dim={0.45} />
         <rect x="250" y="130" width="300" height="250" fill={SAND} />
         <rect x="250" y="130" width="300" height="60" fill={TURQ} />
         <Label x={400} y={171} size={26} fill="#fff" text={t("REGISTRO", "REGISTRATION")} />

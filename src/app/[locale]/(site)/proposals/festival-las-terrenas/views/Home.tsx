@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { CONTACT, PARTNERS, PRESS, STANDS, shot, wa } from "../data";
 import { ASSETS, photo, pick, site, type Lang } from "../i18n";
-import Gallery from "./Gallery";
+import Benefits from "./Benefits";
 import Levels from "./Levels";
 import President from "./President";
 import { Wave } from "./ui";
@@ -10,18 +10,31 @@ import s from "./site.module.css";
 export default function Home({ lang }: { lang: Lang }) {
   const t = pick(lang);
   const register = { href: CONTACT.eventbrite, target: "_blank", rel: "noopener noreferrer", "data-event": "register_cta" } as const;
+  const list = (es: string, en: string) => t(es, en).split("|");
 
-  const journeys = [
-    { img: shot("img_3626"), name: t("Patrocina", "Sponsor"), text: t("Pon tu marca ante compradores, inversionistas y medios, en el escenario, la playa y las pantallas.", "Put your brand in front of buyers, investors and media, on stage, on the beach and on screen."), to: site(lang, "sponsor"), cta: t("Ver el patrocinio", "Explore sponsorship"), event: "sponsor_cta" },
-    { img: shot("img_4357"), name: t("Expón", "Exhibit"), text: t("Presenta tus proyectos cara a cara en un stand montado frente al mar.", "Present your projects face to face at a built stand by the sea."), to: site(lang, "exhibit"), cta: t("Ver los stands", "See the stands"), event: "exhibit_cta" },
-    { img: photo("hero-punta-popy-1600"), name: t("Visita", "Visit"), text: t("Propiedades, música, sabor y deporte durante cinco días. Entrada gratis.", "Property, music, food and sport for five days. Free entry."), to: site(lang, "visit"), cta: t("Planear la visita", "Plan your visit"), event: "visit_cta" },
+  const ribbon = list(
+    "Conciertos|Voleibol de playa|Preventas|Food court|Kitesurf|10 países invitados|Mercadillo hippie|Miss Festival|Conferencias|Catamarán|Exhibición de vehículos|Zona infantil",
+    "Concerts|Beach volleyball|Pre-sales|Food court|Kitesurf|10 guest countries|Hippie market|Miss Festival|Talks|Catamaran|Vehicle show|Kids’ zone",
+  );
+
+  const worlds = [
+    { img: "dest-real-estate-aerial", tone: "ocean", name: t("Invertir y hacer negocios", "Invest and do business"), items: list("Proyectos y preventas|Open house privado|Conferencias y paneles|Encuentros con inversionistas", "Projects and pre-sales|Private open house|Talks and panels|Meetings with investors") },
+    { img: "ev-img_3966", tone: "coral", name: t("Música y fiesta", "Music and nights"), items: list("Conciertos y música en vivo|DJ y bailes|Reina y Miss Festival|Escenario frente al mar", "Concerts and live music|DJs and dancing|Festival Queen and Miss Festival|Seafront stage") },
+    { img: "dest-catamaran", tone: "turq", name: t("Playa y deporte", "Beach and sport"), items: list("Voleibol de playa|Carreras running y bici|Exhibición de kitesurf|Excursiones y catamarán", "Beach volleyball|Running and bike races|Kitesurf show|Excursions and catamaran") },
+    { img: "dest-beach-palms", tone: "orange", name: t("Sabor y cultura", "Food and culture"), items: list("Food court|Mercadillo hippie|10 países invitados, 2 por día|Concentración de vehículos", "Food court|Hippie market|10 guest countries, 2 a day|Vehicle meet-up") },
   ];
 
-  const worlds: [string, string][] = [
-    [t("Invertir y hacer negocios", "Invest and do business"), t("Proyectos y preventas, open house privado, conferencias y paneles.", "Projects and pre-sales, private open house, talks and panels.")],
-    [t("Música y fiesta", "Music and nights"), t("Conciertos en vivo, DJ y bailes, Reina y Miss Festival.", "Live concerts, DJs and dancing, Festival Queen and Miss Festival.")],
-    [t("Playa y deporte", "Beach and sport"), t("Voleibol de playa, carreras, kitesurf, excursiones y catamarán.", "Beach volleyball, races, kitesurf, excursions and catamaran.")],
-    [t("Sabor y cultura", "Food and culture"), t("Food court, mercadillo hippie y 10 países invitados, dos por día.", "Food court, hippie market and 10 guest countries, two a day.")],
+  const story = [
+    ["ed1-img_3626-1600", t("Entrega de reconocimientos", "Award ceremony")],
+    ["ed1-img_4313-1600", t("Panel de expertos", "Expert panel")],
+    ["ed1-img_4075-1600", t("Estudio de entrevistas", "Interview studio")],
+    ["ed1-img_4366-1600", t("Presentación de proyectos", "Project presentations")],
+  ];
+
+  const ways = [
+    { img: "ed1-img_4357-1600", name: t("Patrocina", "Sponsor"), text: t("Visibilidad, relaciones y presencia de marca ante compradores, inversionistas y medios.", "Visibility, relationships and brand presence with buyers, investors and media."), to: site(lang, "sponsor"), cta: t("Ver el patrocinio", "Explore sponsorship"), event: "sponsor_cta" },
+    { img: "ed1-img_4116-1600", name: t("Expón", "Exhibit"), text: t("Conversaciones cara a cara en un stand montado frente al mar.", "Face to face conversations at a built stand by the sea."), to: site(lang, "exhibit"), cta: t("Ver los stands", "See the stands"), event: "exhibit_cta" },
+    { img: "dest-coast-palms", name: t("Visita", "Visit"), text: t("Propiedades, música, sabor y deporte durante cinco días. Entrada gratis.", "Property, music, food and sport for five days. Free entry."), to: site(lang, "visit"), cta: t("Planear la visita", "Plan your visit"), event: "visit_cta" },
   ];
 
   return (
@@ -31,19 +44,37 @@ export default function Home({ lang }: { lang: Lang }) {
           <h1>
             <img src={`${ASSETS}/logo.webp`} alt={t("2.º Festival Internacional Inmobiliario de Las Terrenas, Samaná", "2nd Las Terrenas International Real Estate Festival, Samaná")} width={1321} height={917} />
           </h1>
-          <p className={s.when}>{t("21 – 25 de enero 2027", "January 21 – 25, 2027")}<span>{t("Playa Punta Popy, Las Terrenas · Entrada gratis", "Playa Punta Popy, Las Terrenas · Free entry")}</span></p>
+          <p className={s.hello}>{t("¡Te esperamos en la playa!", "Meet us on the beach!")}</p>
+          <p className={s.when}>{t("21 – 25 de enero 2027 · Playa Punta Popy", "January 21 – 25, 2027 · Playa Punta Popy")}</p>
           <p className={s.claim}>{t("Donde la inversión se encuentra con el paraíso.", "Where real estate meets paradise.")}</p>
+          <p>{t("Propiedades internacionales, negocios, música y playa durante cinco días frente al mar. La entrada es gratis.", "International property, business, music and beach for five days by the sea. Entry is free.")}</p>
           <div className={s.actions}>
             <a className={`${s.btn} ${s.primary}`} {...register}>{t("Registro gratis", "Register for free")}</a>
-            <a className={`${s.btn} ${s.ghost}`} href={site(lang, "sponsor")} data-event="sponsor_cta">{t("Patrocinar", "Sponsor")}</a>
-            <a className={s.textLink} href={site(lang, "exhibit")} data-event="exhibit_cta">{t("Exponer", "Exhibit")}</a>
+            <a className={`${s.btn} ${s.dim}`} href={site(lang, "sponsor")} data-event="sponsor_cta">{t("Patrocinar", "Sponsor")}</a>
+            <a className={`${s.btn} ${s.ghost}`} href={site(lang, "exhibit")} data-event="exhibit_cta">{t("Exponer", "Exhibit")}</a>
           </div>
         </div>
-        <figure className={s.welcomePhoto}>
+        <div className={s.collage}>
           <img src={photo("beach-bay")} alt={t("Playa Bonita, Las Terrenas, desde el aire", "Playa Bonita, Las Terrenas, from above")} />
-          <figcaption>Playa Bonita, Las Terrenas</figcaption>
-        </figure>
+          <img src={shot("img_3780")} alt={t("Premiados en la primera edición", "Award winners at the first edition")} />
+          <img src={shot("img_4387")} alt={t("Invitados en el festival", "Guests at the festival")} />
+          <span className={s.badge}><strong>{t("Gratis", "Free")}</strong>{t("entrada general", "general entry")}</span>
+        </div>
       </section>
+
+      <div className={s.ribbon} aria-hidden="true">
+        <div>
+          {[0, 1].map((n) => (
+            <ul key={n}>
+              {ribbon.map((word) => (
+                <li key={word}>{word}</li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+
+      <Benefits lang={lang} />
 
       <div className={s.trust}>
         <p>{t("Ya nos acompañan", "Already on board")}</p>
@@ -52,50 +83,55 @@ export default function Home({ lang }: { lang: Lang }) {
             <li key={p.name}><img src={p.src} alt={p.name} loading="lazy" /></li>
           ))}
         </ul>
+        <a href={site(lang, "about", "press")}>{t("La 1.ª edición en la prensa →", "The 1st edition in the press →")}</a>
       </div>
 
-      <section className={`${s.section} ${s.statement}`}>
-        <h2>{t("Cinco días en los que la inversión, los negocios y el Caribe se encuentran en la misma playa.", "Five days when investment, business and the Caribbean meet on the same beach.")}</h2>
-        <dl className={s.ledger}>
-          <div><dt>5</dt><dd>{t("días frente al mar, 60 horas de actividades", "days by the sea, 60 hours of activities")}</dd></div>
-          <div><dt>3,000</dt><dd>{t("visitantes al día, proyección (conservador: 2,000)", "visitors a day, projected (conservative: 2,000)")}</dd></div>
-          <div><dt>61</dt><dd>{t("países en la convocatoria internacional", "countries in the international call")}</dd></div>
-        </dl>
-      </section>
-
       <section className={s.section} id="participate">
-        <div className={s.journeys}>
-          {journeys.map((j) => (
-            <article key={j.name}>
-              <img src={j.img} alt="" loading="lazy" />
-              <div>
-                <h2>{j.name}</h2>
-                <p>{j.text}</p>
-                <a className={s.textLink} href={j.to} data-event={j.event}>{j.cta} →</a>
-              </div>
+        <header className={s.center}>
+          <p className={s.kicker}>{t("Participa", "Take part")}</p>
+          <h2>{t("Tres formas de ser parte", "Three ways to take part")}</h2>
+        </header>
+        <div className={s.ways}>
+          {ways.map((w) => (
+            <article key={w.name}>
+              <img src={photo(w.img)} alt="" loading="lazy" />
+              <h3>{w.name}</h3>
+              <p>{w.text}</p>
+              <a className={`${s.btn} ${s.dim}`} href={w.to} data-event={w.event}>{w.cta}</a>
             </article>
           ))}
         </div>
       </section>
 
       <section className={s.section} id="sponsor">
-        <header className={s.head}>
-          <h2>{t("Tres formas de poner tu marca en el festival", "Three ways to put your brand at the festival")}</h2>
-          <p className={s.headText}>{t("Stands desde", "Stands from")} <a href={site(lang, "exhibit")}>{STANDS[0].price}</a>. {t("Precios en USD, sin ITBIS (18 %).", "Prices in USD, ITBIS (18%) not included.")}</p>
+        <header className={s.center}>
+          <p className={s.kicker}>{t("Patrocinio y stands 2027", "Sponsorship and stands 2027")}</p>
+          <h2>{t("Pon tu marca en el centro del festival", "Put your brand at the heart of the festival")}</h2>
         </header>
         <Levels lang={lang} />
+        <div className={s.centerActions}>
+          <a className={`${s.btn} ${s.primary}`} href={site(lang, "sponsor")} data-event="sponsor_cta">{t("Ver la página de patrocinio", "See the sponsorship page")}</a>
+          <a className={s.textLink} href={site(lang, "exhibit")}>{t("Stands desde", "Stands from")} {STANDS[0].price} →</a>
+        </div>
       </section>
 
-      <section className={s.story} id="story">
-        <figure>
-          <img src={shot("img_3780")} alt={t("Premiados de la primera edición", "Award winners at the first edition")} loading="lazy" />
-        </figure>
-        <header className={s.head}>
+      <section className={s.section} id="story">
+        <header className={s.center}>
+          <p className={s.kicker}>{t("1.ª edición · 9 y 10 de mayo 2026", "1st edition · May 9 and 10, 2026")}</p>
           <h2>{t("Así empezó", "This is how it started")}</h2>
-          <p className={s.headText}>{t("El 9 y 10 de mayo de 2026, desarrolladores, agentes, inversionistas e instituciones se reunieron en Las Terrenas. Nueve medios lo contaron.", "On May 9 and 10, 2026 developers, agents, investors and institutions met in Las Terrenas. Nine media outlets reported it.")}</p>
-          <a className={s.textLink} href={site(lang, "about", "gallery")}>{t("Ver las 17 fotos →", "See all 17 photos →")}</a>
+          <p className={s.headText}>{t("Desarrolladores, agentes, inversionistas e instituciones, con conferencias, paneles y reconocimientos. Nueve medios lo contaron.", "Developers, agents, investors and institutions, with talks, panels and awards. Nine media outlets reported it.")}</p>
         </header>
-        <Gallery lang={lang} className={s.strip} pick={["img_4297", "img_4071", "img_3485", "img_4217"]} />
+        <div className={s.album}>
+          {story.map(([img, caption]) => (
+            <figure key={img}>
+              <img src={photo(img)} alt={caption} loading="lazy" />
+              <figcaption>{caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className={s.centerActions}>
+          <a className={s.textLink} href={site(lang, "about", "gallery")}>{t("Ver las 18 fotos de la 1.ª edición →", "See all 18 photos of the 1st edition →")}</a>
+        </div>
         <p className={s.pressWord}>
           {t("En la prensa:", "In the press:")}
           {PRESS.map((p) => (
@@ -104,18 +140,31 @@ export default function Home({ lang }: { lang: Lang }) {
         </p>
       </section>
 
-      <section className={`${s.section} ${s.experience}`} id="experience">
-        <div className={s.experienceText}>
-          <h2>{t("Ven por las propiedades. Quédate por el Caribe.", "Come for the property. Stay for the Caribbean.")}</h2>
-          <dl>
-            {worlds.map(([name, text]) => (
-              <div key={name}><dt>{name}</dt><dd>{text}</dd></div>
+      <section className={s.lagoon} id="experience">
+        <Wave top />
+        <div className={s.inner}>
+          <header className={s.center}>
+            <p className={s.kicker}>{t("Para visitantes", "For visitors")}</p>
+            <h2>{t("Ven por las propiedades. Quédate por el Caribe.", "Come for the property. Stay for the Caribbean.")}</h2>
+          </header>
+          <div className={s.worlds}>
+            {worlds.map((w) => (
+              <article key={w.name} data-tone={w.tone}>
+                <img src={photo(w.img)} alt="" loading="lazy" />
+                <h3>{w.name}</h3>
+                <ul>
+                  {w.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </article>
             ))}
-          </dl>
-          <a className={s.textLink} href={site(lang, "programme")}>{t("Ver todo el programa →", "See the full programme →")}</a>
+          </div>
+          <div className={s.centerActions}>
+            <a className={`${s.btn} ${s.primary}`} {...register}>{t("Registro gratis", "Register for free")}</a>
+            <a className={`${s.btn} ${s.ghost}`} href={site(lang, "programme")}>{t("Ver todo el programa", "See the full programme")}</a>
+          </div>
         </div>
-        <figure><img src={shot("img_4053")} alt={t("Escenario de noche en la primera edición", "Night stage at the first edition")} loading="lazy" /></figure>
-        <figure><img src={photo("beach-sail")} alt={t("Palmeras y agua turquesa en Samaná", "Palms and turquoise water in Samaná")} loading="lazy" /></figure>
       </section>
 
       <President lang={lang} />
@@ -123,10 +172,11 @@ export default function Home({ lang }: { lang: Lang }) {
       <section className={s.invite}>
         <Wave top />
         <h2>{t("Nos vemos en la playa.", "See you on the beach.")}</h2>
-        <div className={s.actions}>
+        <p>{t("Visita, expón o patrocina. Si tienes otra idea, escríbenos.", "Visit, exhibit or sponsor. If you have another idea, write to us.")}</p>
+        <div className={s.centerActions}>
           <a className={`${s.btn} ${s.primary}`} {...register}>{t("Registro gratis", "Register for free")}</a>
           <a className={`${s.btn} ${s.light}`} href={wa(t("Hola, tengo una propuesta para el 2.º Festival.", "Hello, I have a proposal for the 2nd Festival."))} data-event="whatsapp_click">WhatsApp</a>
-          <a className={s.textLink} href={`mailto:${CONTACT.email}`} data-event="email_click">{CONTACT.email}</a>
+          <a className={`${s.btn} ${s.light}`} href={`mailto:${CONTACT.email}`} data-event="email_click">{CONTACT.email}</a>
         </div>
       </section>
     </>
