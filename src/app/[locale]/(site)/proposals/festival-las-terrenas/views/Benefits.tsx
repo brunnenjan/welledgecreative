@@ -31,7 +31,7 @@ export default function Benefits({ lang, proof }: { lang: Lang; proof?: boolean 
       {proof && (
         <div className={s.proof}>
           {([
-            [shot("img_4313"), t("Tu marca detrás del panel", "Your brand behind the panel")],
+            [shot("img_4313"), t("Panel con pared de marcas", "Panel with a brand backdrop")],
             [photo("ev-img_3966"), t("Escenario con marcas, de noche", "Branded stage at night")],
             [shot("img_4075"), t("Entrevistas grabadas", "Recorded interviews")],
           ] as const).map(([src, caption]) => (

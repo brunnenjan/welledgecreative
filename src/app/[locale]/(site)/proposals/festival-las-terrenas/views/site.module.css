@@ -616,3 +616,8 @@
   .proof { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; gap: 0.7rem; overflow-x: auto; scroll-snap-type: x mandatory; }
   .proof figure { scroll-snap-align: start; }
 }
+
+/* "Who you will meet": the figures sit in the middle. */
+.dark .inner { text-align: center; }
+.dark .inner > header, .dark .inner > header p, .dark .inner > p { margin-left: auto; margin-right: auto; }
+.site .dark .facts li { align-items: center; padding-left: 0.7rem; padding-right: 0.7rem; }

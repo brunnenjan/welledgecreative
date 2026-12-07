@@ -68,7 +68,7 @@ export function Visit({ lang }: { lang: Lang }) {
         </div>
       </section>
       <section className={s.section}>
-        <Gallery lang={lang} className={s.strip} pick={["img_3485", "img_3626", "img_3780", "img_4075"]} />
+        <Gallery lang={lang} className={s.strip} pick={["img_4053", "img_4163", "img_4392", "img_4217"]} />
       </section>
       <section className={s.section}>
         <Head kicker={t("En familia y VIP", "Family and VIP")} title={t("Para disfrutarlo a tu manera", "Enjoy it your way")} />

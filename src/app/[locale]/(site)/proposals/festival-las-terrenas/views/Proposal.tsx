@@ -117,7 +117,7 @@ export default function Proposal({ lang }: { lang: Lang }) {
         <div className={s.heroText}>
           <p className={s.kicker}>{t("Estimado Fede:", "Dear Fede,")}</p>
           <h1>{t("Más alianzas. Más oportunidades. Un festival más fuerte.", "More partnerships. More opportunity. A stronger festival.")}</h1>
-          <p>{t("Una nueva web que vende con usted: envía un mensaje corto y un enlace, y la página presenta el festival, el patrocinio y los precios en cualquier país.", "A new website that sells alongside you: send a short message and one link, and the page presents the festival, the sponsorship and the prices in any country.")}</p>
+          <p>{t("Un solo enlace en lugar de explicar cada patrocinio: usted lo envía con un mensaje corto, y la nueva web presenta el festival, los paquetes y los precios en cualquier país.", "One link instead of explaining every sponsorship: you send it with a short message, and the new website presents the festival, the packages and the prices in any country.")}</p>
           <div className={s.actions}>
             <a className={s.button} href="#web">{t("Descubra la nueva web", "Discover the new website")}</a>
             <a className={`${s.button} ${s.ghost}`} href="#estrategia">{t("Explore la estrategia", "Explore the strategy")}</a>
@@ -179,9 +179,9 @@ export default function Proposal({ lang }: { lang: Lang }) {
         {head(t("La estrategia", "The strategy"), t("Un festival. Tres públicos. Tres caminos claros.", "One festival. Three audiences. Three clear journeys."))}
         <div className={s.trio}>
           {([
-            ["ed1-img_4357-1600", "sponsor", t("Patrocinadores", "Sponsors"), t("Descubren la oportunidad y piden una propuesta.", "Discover the opportunity and request a partnership proposal.")],
+            ["ed1-img_4163-1600", "sponsor", t("Patrocinadores", "Sponsors"), t("Descubren la oportunidad y piden una propuesta.", "Discover the opportunity and request a partnership proposal.")],
             ["ed1-img_4116-1600", "exhibit", t("Expositores", "Exhibitors"), t("Entienden el valor y solicitan su espacio.", "Understand the value and request exhibition space.")],
-            ["dest-coast-palms", "visit", t("Visitantes", "Visitors"), t("Exploran el festival y se registran en un paso.", "Explore the festival and register easily.")],
+            ["dest-beach-aerial", "visit", t("Visitantes", "Visitors"), t("Exploran el festival y se registran en un paso.", "Explore the festival and register easily.")],
           ] as const).map(([img, page, who, what]) => (
             <a key={page} href={site(lang, page)} target="_blank" rel="noopener">
               <img src={photo(img)} alt="" loading="lazy" />
@@ -202,7 +202,7 @@ export default function Proposal({ lang }: { lang: Lang }) {
 
       {/* 5 · Sponsorship, the central argument */}
       <section className={s.sponsor} id="patrocinio">
-        {head(t("El corazón comercial", "The commercial core"), t("Que un patrocinador entienda, confíe y dé el paso", "So a sponsor understands, trusts and takes the step"), t("La página funciona sola, para quien nunca ha oído de Las Terrenas: destino, primera edición, doce sectores, paquetes, dossier y consulta.", "The page works on its own, for people who have never heard of Las Terrenas: destination, first edition, twelve sectors, packages, prospectus and enquiry."))}
+        {head(t("El corazón comercial", "The commercial core"), t("Que un patrocinador entienda, confíe y dé el paso", "So a sponsor understands, trusts and takes the step"), t("Usted comparte la página y ella explica, incluso a quien nunca ha oído de Las Terrenas: destino, primera edición, doce sectores, paquetes, dossier y consulta. La consulta llega con el paquete elegido.", "You share the page and it does the explaining, even to someone who has never heard of Las Terrenas: destination, first edition, twelve sectors, packages, prospectus and enquiry. The enquiry arrives with the chosen package."))}
         <ol className={s.path}>
           {list("Entiende la oportunidad|Reconoce al público|Compara opciones|Se ve en el festival|Confía|Habla con ustedes", "Understands the opportunity|Recognises the audience|Compares options|Sees itself there|Trusts|Talks to you").map((x) => <li key={x}>{x}</li>)}
         </ol>
@@ -321,7 +321,7 @@ export default function Proposal({ lang }: { lang: Lang }) {
           </div>
           <div>
             <h3>{t("En ambas opciones", "In both options")}</h3>
-            <ul>{items("Dos rondas de cambios por entrega.|Publicidad, costos de terceros, impresión, video y producción van aparte.|Enviar, calificar, negociar, contratar y cobrar siguen en sus manos.|Prospección adicional, investigación de empresas, gestión de campañas o presentaciones individuales solo si se definen por escrito.|Alcance y condiciones finales sujetos a acuerdo por escrito.", "Two rounds of changes per deliverable.|Advertising, third party costs, print, video and production are separate.|Sending, qualifying, negotiating, contracting and collecting stay with you.|Extra outreach, prospect research, campaign management or individual presentations only if defined in writing.|Final scope and terms are subject to written agreement.")}</ul>
+            <ul>{items("Dos rondas de cambios por entrega.|Publicidad, costos de terceros, impresión, video y producción van aparte.|Enviar, calificar, negociar, contratar y cobrar siguen en sus manos.|Prospección adicional, investigación de empresas, gestión de campañas o presentaciones individuales solo si se definen por escrito.|Francés, alemán, italiano y portugués se muestran como borrador sin revisar; su alcance se acuerda por escrito.|Alcance y condiciones finales sujetos a acuerdo por escrito.", "Two rounds of changes per deliverable.|Advertising, third party costs, print, video and production are separate.|Sending, qualifying, negotiating, contracting and collecting stay with you.|Extra outreach, prospect research, campaign management or individual presentations only if defined in writing.|French, German, Italian and Portuguese are shown as an unproofread draft; their scope is agreed in writing.|Final scope and terms are subject to written agreement.")}</ul>
           </div>
         </div>
       </section>

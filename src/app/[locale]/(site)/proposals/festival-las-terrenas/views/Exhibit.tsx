@@ -37,7 +37,7 @@ export default function Exhibit({ lang }: { lang: Lang }) {
       </section>
 
       <section className={s.section}>
-        <Gallery lang={lang} className={s.strip} pick={["img_4366", "img_3780", "img_4313", "img_4387"]} />
+        <Gallery lang={lang} className={s.strip} pick={["img_4357", "img_4071", "img_4297", "img_4217"]} />
       </section>
 
       <section className={s.section} id="stands">
