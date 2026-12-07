@@ -113,7 +113,7 @@ export default function Proposal({ lang }: { lang: Lang }) {
 
       {/* 1 · A short, personal opening */}
       <section className={s.hero}>
-        <img className={s.heroPhoto} src={photo("beach-bay")} alt={t("Playa Bonita, Las Terrenas", "Playa Bonita, Las Terrenas")} />
+        <img className={s.heroPhoto} src={photo("beach-bay-s")} alt={t("Playa Bonita, Las Terrenas", "Playa Bonita, Las Terrenas")} />
         <div className={s.heroText}>
           <p className={s.kicker}>{t("Estimado Fede:", "Dear Fede,")}</p>
           <h1>{t("Más alianzas. Más oportunidades. Un festival más fuerte.", "More partnerships. More opportunity. A stronger festival.")}</h1>
@@ -147,7 +147,7 @@ export default function Proposal({ lang }: { lang: Lang }) {
           <figure className={s.after}>
             <figcaption><b>{t("Propuesta", "Proposed")}</b>{t("La nueva portada", "The new homepage")}</figcaption>
             <a href={site(lang)} target="_blank" rel="noopener">
-              <img src={`${ASSETS}/home3-${lang}.webp`} alt={t("Portada propuesta en computadora", "Proposed homepage on desktop")} width={1600} height={1100} loading="lazy" />
+              <img src={`${ASSETS}/home4-${lang}.webp`} alt={t("Portada propuesta en computadora", "Proposed homepage on desktop")} width={1600} height={1100} loading="lazy" />
             </a>
           </figure>
         </div>
@@ -157,7 +157,7 @@ export default function Proposal({ lang }: { lang: Lang }) {
             <figcaption>{t("Hoy", "Today")}</figcaption>
           </figure>
           <figure className={s.after}>
-            <img src={`${ASSETS}/draft6-${lang}.webp`} alt={t("Primera pantalla propuesta en el celular", "Proposed first screen on a phone")} width={1170} height={2532} />
+            <img src={`${ASSETS}/draft7-${lang}.webp`} alt={t("Primera pantalla propuesta en el celular", "Proposed first screen on a phone")} width={1170} height={2532} />
             <figcaption>{t("Propuesta", "Proposed")}</figcaption>
           </figure>
           <ol className={s.shifts}>
@@ -181,7 +181,7 @@ export default function Proposal({ lang }: { lang: Lang }) {
           {([
             ["ed1-img_4163-1600", "sponsor", t("Patrocinadores", "Sponsors"), t("Descubren la oportunidad y piden una propuesta.", "Discover the opportunity and request a partnership proposal.")],
             ["ed1-img_4116-1600", "exhibit", t("Expositores", "Exhibitors"), t("Entienden el valor y solicitan su espacio.", "Understand the value and request exhibition space.")],
-            ["dest-beach-aerial", "visit", t("Visitantes", "Visitors"), t("Exploran el festival y se registran en un paso.", "Explore the festival and register easily.")],
+            ["dest-beach-aerial-s", "visit", t("Visitantes", "Visitors"), t("Exploran el festival y se registran en un paso.", "Explore the festival and register easily.")],
           ] as const).map(([img, page, who, what]) => (
             <a key={page} href={site(lang, page)} target="_blank" rel="noopener">
               <img src={photo(img)} alt="" loading="lazy" />
@@ -208,7 +208,7 @@ export default function Proposal({ lang }: { lang: Lang }) {
         </ol>
         <div className={s.assets}>
           {([
-            [`${ASSETS}/web6-sponsor-${lang}.webp`, site(lang, "sponsor"), t("Página para patrocinadores", "Sponsor landing page")],
+            [`${ASSETS}/web7-sponsor-${lang}.webp`, site(lang, "sponsor"), t("Página para patrocinadores", "Sponsor landing page")],
             [`${ASSETS}/packages3-${lang}.webp`, site(lang, "sponsor", "packages"), t("Los 7 paquetes, comparados", "All 7 packages compared")],
             [`${ASSETS}/cover3-prospectus-${lang}.webp`, `${ASSETS}/prospectus-${lang}.pdf`, t("Dossier de patrocinio", "Sponsorship prospectus")],
           ] as const).map(([img, to, name]) => (
@@ -243,9 +243,11 @@ export default function Proposal({ lang }: { lang: Lang }) {
         {head(t("Todo conectado", "All connected"), t("Una sola marca, en cada pieza", "One brand in every piece"))}
         <div className={s.tiles}>
           {([
-            [`${ASSETS}/home3-${lang}.webp`, site(lang), t("Web del festival", "Festival website"), true],
-            [`${ASSETS}/web6-exhibit-${lang}.webp`, site(lang, "exhibit"), t("Expositores", "Exhibitor experience"), true],
-            [`${ASSETS}/web6-visit-${lang}.webp`, site(lang, "visit"), t("Visitantes", "Visitor experience"), true],
+            [`${ASSETS}/home4-${lang}.webp`, site(lang), t("Web del festival", "Festival website"), true],
+            [`${ASSETS}/web7-exhibit-${lang}.webp`, site(lang, "exhibit"), t("Expositores", "Exhibitor experience"), true],
+            [`${ASSETS}/web7-visit-${lang}.webp`, site(lang, "visit"), t("Visitantes", "Visitor experience"), true],
+            [`${ASSETS}/web8-queen-${lang}.webp`, site(lang, "queen"), t("Casting de la Reina", "Queen casting"), true],
+            [`${ASSETS}/web8-programme-${lang}.webp`, site(lang, "programme"), t("Programa", "Programme"), true],
             [`${ASSETS}/identity3-${lang}.webp`, href(lang, "identity"), t("Identidad visual", "Visual identity"), true],
             [`${ASSETS}/cover3-summary-${lang}.webp`, `${ASSETS}/summary-${lang}.pdf`, t("Resumen de 2 páginas", "2 page summary"), true],
             [`${ASSETS}/cover3-brochure-${lang}.webp`, `${ASSETS}/brochure-${lang}.pdf`, t("Folleto de expositores", "Exhibitor brochure"), true],
@@ -256,9 +258,22 @@ export default function Proposal({ lang }: { lang: Lang }) {
             </a>
           ))}
         </div>
+        <h3 className={s.sub}>{t("Lo que la nueva web ya hace", "What the new website already does")}</h3>
+        <ul className={s.functions}>
+          {([
+            [t("Consultas con paquete elegido", "Enquiries with the chosen package"), t("El mensaje se abre escrito en WhatsApp o correo.", "The message opens ready written in WhatsApp or email.")],
+            [t("Registro de visitantes", "Visitor registration"), t("Directo a su Eventbrite y su formulario.", "Straight to your Eventbrite and your form.")],
+            [t("Casting de la Reina", "Queen casting"), t("Requisitos, fechas y acceso a la inscripción oficial.", "Requirements, dates and a way into the official application.")],
+            [t("Una página por público", "A page for each audience"), t("Patrocinadores, expositores y visitantes, cada una con su enlace y vista previa.", "Sponsors, exhibitors and visitors, each with its own link and preview.")],
+            [t("Pensada para el celular", "Built for the phone"), t("Un botón fijo con la acción de cada página.", "A fixed button with the action of each page.")],
+            [t("Seis idiomas", "Six languages"), t("Español e inglés incluidos; los demás son un borrador sin revisar.", "Spanish and English included; the others are an unproofread draft.")],
+          ] as const).map(([name, text]) => (
+            <li key={name}><strong>{name}</strong><span>{text}</span></li>
+          ))}
+        </ul>
         <p className={s.kitLink}><a className={s.button} href={href(lang, "kit")} target="_blank" rel="noopener">{t("Abrir el kit de ventas: mensajes y gráficas listas", "Open the sales kit: ready messages and graphics")}</a></p>
         <div className={s.status}>
-          <p><b>{t("Ya está en borrador:", "Already drafted:")}</b> {t("web, página de patrocinio, expositores, visitantes, identidad, dossier, resumen, folleto y conceptos de ubicación.", "website, sponsor page, exhibitor and visitor pages, identity, prospectus, summary, brochure and placement concepts.")}</p>
+          <p><b>{t("Ya está en borrador:", "Already drafted:")}</b> {t("web, página de patrocinio, expositores, visitantes, casting de la Reina, identidad, dossier, resumen, folleto y conceptos de ubicación.", "website, sponsor page, exhibitor and visitor pages, Queen casting, identity, prospectus, summary, brochure and placement concepts.")}</p>
           <p><b>{t("Propuesto:", "Proposed:")}</b> {t("conceptos personalizados por empresa, seguimiento de contactos y la publicación oficial.", "mockups tailored per company, lead management and the official launch.")}</p>
         </div>
       </section>

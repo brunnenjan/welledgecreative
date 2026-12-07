@@ -28,7 +28,7 @@ export default function Home({ lang }: { lang: Lang }) {
   const ways = [
     { img: "ed1-img_4357-1600", name: t("Patrocina", "Sponsor"), text: t("Visibilidad, relaciones y presencia de marca ante compradores, inversionistas y medios.", "Visibility, relationships and brand presence with buyers, investors and media."), to: site(lang, "sponsor"), cta: t("Ver el patrocinio", "Explore sponsorship"), event: "sponsor_cta" },
     { img: "ed1-img_4116-1600", name: t("Expón", "Exhibit"), text: t("Conversaciones cara a cara en un stand montado frente al mar.", "Face to face conversations at a built stand by the sea."), to: site(lang, "exhibit"), cta: t("Ver los stands", "See the stands"), event: "exhibit_cta" },
-    { img: "dest-coast-palms", name: t("Visita", "Visit"), text: t("Propiedades, música, sabor y deporte durante cinco días. Entrada gratis.", "Property, music, food and sport for five days. Free entry."), to: site(lang, "visit"), cta: t("Planear la visita", "Plan your visit"), event: "visit_cta" },
+    { img: "dest-coast-palms-s", name: t("Visita", "Visit"), text: t("Propiedades, música, sabor y deporte durante cinco días. Entrada gratis.", "Property, music, food and sport for five days. Free entry."), to: site(lang, "visit"), cta: t("Planear la visita", "Plan your visit"), event: "visit_cta" },
   ];
 
   return (
@@ -49,7 +49,7 @@ export default function Home({ lang }: { lang: Lang }) {
           </div>
         </div>
         <div className={s.collage}>
-          <img src={photo("beach-bay")} alt={t("Playa Bonita, Las Terrenas, desde el aire", "Playa Bonita, Las Terrenas, from above")} />
+          <img src={photo("beach-bay-s")} alt={t("Playa Bonita, Las Terrenas, desde el aire", "Playa Bonita, Las Terrenas, from above")} />
           <img src={shot("img_3780")} alt={t("Premiados en la primera edición", "Award winners at the first edition")} />
           <img src={shot("img_4387")} alt={t("Invitados en el festival", "Guests at the festival")} />
           <span className={s.badge}><strong>{t("Gratis", "Free")}</strong>{t("entrada general", "general entry")}</span>
@@ -142,6 +142,7 @@ export default function Home({ lang }: { lang: Lang }) {
             <h2>{t("Ven por las propiedades. Quédate por el Caribe.", "Come for the property. Stay for the Caribbean.")}</h2>
           </header>
           <Worlds lang={lang} />
+          <p className={s.queenLine}><a href={site(lang, "queen")}>{t("¿Naciste en Samaná y tienes de 17 a 25 años? Postúlate a Reina →", "Born in Samaná and aged 17 to 25? Apply to be Festival Queen →")}</a></p>
           <div className={s.centerActions}>
             <a className={`${s.btn} ${s.primary}`} {...register}>{t("Registro gratis", "Register for free")}</a>
             <a className={`${s.btn} ${s.ghost}`} href={site(lang, "programme")}>{t("Ver todo el programa", "See the full programme")}</a>

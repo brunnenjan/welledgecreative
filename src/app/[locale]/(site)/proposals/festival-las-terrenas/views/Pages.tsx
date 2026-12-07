@@ -53,7 +53,7 @@ export function Visit({ lang }: { lang: Lang }) {
         eyebrow={t("Visítanos", "Visit")}
         title={t("Entrada gratis. Cinco días de Caribe.", "Free entry. Five days of Caribbean.")}
         text={t("Descubre propiedades, disfruta conciertos, sabores y deporte con tu familia. 21 al 25 de enero de 2027 en Playa Punta Popy, Las Terrenas.", "Discover properties, enjoy concerts, food and sport with your family. January 21–25, 2027 at Playa Punta Popy, Las Terrenas.")}
-        img={photo("beach-sail")}
+        img={photo("beach-sail-s")}
         alt={t("Costa de Samaná desde el aire", "Samaná coast from above")}
       >
         <div className={s.actions}>
@@ -83,7 +83,7 @@ export function Visit({ lang }: { lang: Lang }) {
           <div><h3>{t("Pase VIP de un día · US$500", "One-day VIP pass · US$500")}</h3><p>{t("VIP Lounge, comida principal, snack, aperitivos y 4 bebidas alcohólicas seleccionadas. Acceso al área infantil.", "VIP Lounge, main meal, snack, appetisers and 4 selected alcoholic drinks. Kids’ area included.")}</p></div>
           <div><h3>{t("Palco VIP · US$10,000", "VIP box · US$10,000")}</h3><p>{t("Para 10 personas, frente al escenario, con baños privados y servicio. 12 palcos en total.", "For 10 people, in front of the stage, with private restrooms and service. 12 boxes in total.")}</p></div>
           <div><h3>{t("Sabores", "Food")}</h3><p>{t("Food court, mercadillo hippie y la cultura de 10 países invitados.", "Food court, hippie market and the culture of 10 guest countries.")}</p></div>
-          <div><h3>{t("¿La próxima Reina?", "The next Queen?")}</h3><p>{t("Casting virtual para jóvenes de 17 a 25 años nacidas en Samaná. Cierra el 10 de enero de 2027.", "Online casting for women aged 17 to 25 born in Samaná. Closes January 10, 2027.")} <a href="https://festivaldelasterrenas.com/reina.html" target="_blank" rel="noopener noreferrer">{t("Inscribirse →", "Join →")}</a></p></div>
+          <div><h3>{t("¿La próxima Reina?", "The next Queen?")}</h3><p>{t("Casting virtual para jóvenes de 17 a 25 años nacidas en Samaná. Cierra el 10 de enero de 2027.", "Online casting for women aged 17 to 25 born in Samaná. Closes January 10, 2027.")} <a href={site(lang, "queen")}>{t("Inscribirse →", "Join →")}</a></p></div>
         </div>
       </section>
       <section className={s.section} id="travel">
@@ -95,8 +95,8 @@ export function Visit({ lang }: { lang: Lang }) {
         <div className={s.views}>
           {([
             ["dest-bay-aerial", t("Costa de Las Terrenas desde el aire", "The Las Terrenas coast from above")],
-            ["dest-beach-aerial", t("Playa desde el aire", "Beach from above")],
-            ["dest-coast-palms", t("Palmeras en la costa", "Palm trees on the coast")],
+            ["dest-beach-aerial-s", t("Playa desde el aire", "Beach from above")],
+            ["dest-coast-palms-s", t("Palmeras en la costa", "Palm trees on the coast")],
             ["dest-sunset-coast", t("Atardecer en la costa", "Sunset on the coast")],
           ] as const).map(([name, alt]) => <img key={name} src={photo(name)} alt={alt} loading="lazy" />)}
         </div>

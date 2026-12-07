@@ -19,14 +19,14 @@ export default function Identity({ lang }: { lang: Lang }) {
   // Tuples, not a list of elements: the key sits on the figure that renders each one.
   /* eslint-disable react/jsx-key */
   const assets: [string, string, React.ReactNode][] = [
-    [t("Publicación en redes", "Social post"), s.square, (<><img src={photo("beach-bay")} alt="" /><div className={s.card}>{logo}<b>{when}</b></div></>)],
-    [t("Historia", "Story"), s.story, (<><img src={photo("beach-sail")} alt="" /><div className={s.card}><b>{t("Entrada gratis", "Free entry")}</b><span>{when}</span>{logo}</div></>)],
+    [t("Publicación en redes", "Social post"), s.square, (<><img src={photo("beach-bay-s")} alt="" /><div className={s.card}>{logo}<b>{when}</b></div></>)],
+    [t("Historia", "Story"), s.story, (<><img src={photo("beach-sail-s")} alt="" /><div className={s.card}><b>{t("Entrada gratis", "Free entry")}</b><span>{when}</span>{logo}</div></>)],
     [t("Anuncio de patrocinador", "Sponsor announcement"), s.square, (<div className={s.ocean}><span>{t("Nuevo aliado", "New partner")}</span><b>{t("TU MARCA", "YOUR BRAND")}</b><span>{when}</span></div>)],
     [t("Anuncio de expositor", "Exhibitor announcement"), s.square, (<div className={s.orange}><span>{t("Nos vemos en el stand", "Meet us at stand")}</span><b>{t("TU EMPRESA", "YOUR COMPANY")}</b><span>Playa Punta Popy</span></div>)],
     [t("Cabecera de correo", "Email header"), s.wide, (<div className={s.mail}>{logo}<b>{t("Donde la inversión se encuentra con el paraíso.", "Where real estate meets paradise.")}</b></div>)],
-    [t("Banner digital", "Digital ad"), s.wide, (<><img src={photo("beach-sail")} alt="" /><div className={s.ribbon}><b>{t("Invierte frente al mar", "Invest by the sea")}</b><span>{t("Regístrate gratis →", "Register free →")}</span></div></>)],
+    [t("Banner digital", "Digital ad"), s.wide, (<><img src={photo("beach-sail-s")} alt="" /><div className={s.ribbon}><b>{t("Invierte frente al mar", "Invest by the sea")}</b><span>{t("Regístrate gratis →", "Register free →")}</span></div></>)],
     [t("Señalética del evento", "On-site signage"), s.wide, (<div className={s.sign}><b>← {t("Conferencias", "Talks")}</b><b>{t("Stands inmobiliarios", "Property stands")} →</b><b>↑ VIP Lounge</b></div>)],
-    [t("Portada del programa", "Programme cover"), s.story, (<div className={s.cover}>{logo}<img src={photo("beach-bay")} alt="" /><b>{t("Programa oficial", "Official programme")}</b></div>)],
+    [t("Portada del programa", "Programme cover"), s.story, (<div className={s.cover}>{logo}<img src={photo("beach-bay-s")} alt="" /><b>{t("Programa oficial", "Official programme")}</b></div>)],
   ];
   /* eslint-enable react/jsx-key */
 

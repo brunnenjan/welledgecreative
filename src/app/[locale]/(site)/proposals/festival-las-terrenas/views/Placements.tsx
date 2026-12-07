@@ -57,7 +57,7 @@ export default function Placements({ lang, limit, only, brand: name }: { lang: L
     )],
     ["flags", t("Velas de playa", "Beach flags"), (
       <>
-        <Photo name="beach-bay" />
+        <Photo name="beach-bay-s" />
         <Wave y={430} color="#e9d9b8" />
         {[150, 400, 650].map((x, i) => (
           <g key={x}>
@@ -95,7 +95,7 @@ export default function Placements({ lang, limit, only, brand: name }: { lang: L
       <>
         <rect width="800" height="500" fill={OCEAN} />
         <rect x="240" y="30" width="320" height="440" rx="28" fill="#fff" />
-        <image href={photo("beach-bay")} x="256" y="90" width="288" height="288" preserveAspectRatio="xMidYMid slice" />
+        <image href={photo("beach-bay-s")} x="256" y="90" width="288" height="288" preserveAspectRatio="xMidYMid slice" />
         <Label x={400} y={70} size={18} text="@festivaldelasterrenas" />
         <rect x="256" y="318" width="288" height="60" fill={ORANGE} />
         <Label x={400} y={357} size={24} text={`+ ${brand}`} />
@@ -107,7 +107,7 @@ export default function Placements({ lang, limit, only, brand: name }: { lang: L
         <rect width="800" height="500" fill="#d9cfbb" />
         <g transform="rotate(-6 400 250)">
           <rect x="240" y="40" width="320" height="420" fill="#fff" />
-          <image href={photo("beach-sail")} x="240" y="40" width="320" height="220" preserveAspectRatio="xMidYMid slice" />
+          <image href={photo("beach-sail-s")} x="240" y="40" width="320" height="220" preserveAspectRatio="xMidYMid slice" />
           <Label x={400} y={310} size={30} text={t("PROGRAMA", "PROGRAMME")} />
           <Label x={400} y={342} size={17} fill={TURQ} text="21–25 · 01 · 2027" />
           <rect x="280" y="375" width="240" height="56" fill={SAND} />

@@ -13,6 +13,7 @@ import Documents from "../views/Documents";
 import Proposal from "../views/Proposal";
 import Identity from "../views/Identity";
 import Kit from "../views/Kit";
+import Queen from "../views/Queen";
 
 const font = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap", variable: "--sans" });
 
@@ -22,6 +23,7 @@ const SITE_PAGES = {
   visit: { title: ["Visítanos", "Visit"], view: Visit },
   exhibit: { title: ["Expón", "Exhibit"], view: Exhibit },
   sponsor: { title: ["Patrocina", "Sponsor"], view: Sponsor },
+  queen: { title: ["Reina del Festival", "Festival Queen"], view: Queen },
   about: { title: ["Nosotros y prensa", "About and press"], view: About },
 } as const;
 
@@ -57,6 +59,10 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     exhibit: [
       t("Expón en el Festival Inmobiliario de Las Terrenas · 21–25 enero 2027 (borrador)", "Exhibit at the Las Terrenas Real Estate Festival · January 21–25, 2027 (draft)"),
       t("Stands montados desde US$5,000 en Playa Punta Popy. Tamaños, precios y solicitud.", "Ready-built stands from US$5,000 at Playa Punta Popy. Sizes, prices and enquiry."),
+    ],
+    queen: [
+      t("Casting de la Reina del Festival 2027 · Las Terrenas (borrador)", "Festival Queen casting 2027 · Las Terrenas (draft)"),
+      t("De 17 a 25 años, nacidas en Samaná. Inscripción gratis hasta el 10 de enero.", "Aged 17 to 25, born in Samaná. Free applications until January 10."),
     ],
     visit: [
       t("Visita el Festival Inmobiliario de Las Terrenas · 21–25 enero 2027 (borrador)", "Visit the Las Terrenas Real Estate Festival · January 21–25, 2027 (draft)"),

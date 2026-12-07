@@ -57,7 +57,7 @@ export default function Sponsor({ lang }: { lang: Lang }) {
       </nav>
 
       <section className={s.place} id="destination">
-        <img src={photo("dest-coast-town")} alt={t("Costa de Las Terrenas desde el aire", "The Las Terrenas coast from above")} loading="lazy" />
+        <img src={photo("dest-coast-town-s")} alt={t("Costa de Las Terrenas desde el aire", "The Las Terrenas coast from above")} loading="lazy" />
         <div>
           <h2>{t("Un destino que ya mira al mundo", "A destination already facing the world")}</h2>
           <p>{t("Las Terrenas combina playas abiertas, construcción de baja densidad y una comunidad internacional establecida. A una hora del aeropuerto El Catey y a unas dos horas y media de Santo Domingo.", "Las Terrenas combines open beaches, low-density building and an established international community. One hour from El Catey airport and about two and a half hours from Santo Domingo.")}</p>

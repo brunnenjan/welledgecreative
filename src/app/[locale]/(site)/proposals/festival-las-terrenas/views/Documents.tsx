@@ -75,7 +75,7 @@ export default function Documents({ lang, kind }: { lang: Lang; kind: "prospectu
         </ul>
       </div>
       <footer><span>{draft}</span><span>{CONTACT.email}</span></footer>
-      <img className={s.side} src={photo("beach-sail")} alt="" />
+      <img className={s.side} src={photo("beach-sail-s")} alt="" />
     </section>,
     sheet(
       t("Tres formas de participar", "Three ways to take part"),
@@ -98,7 +98,7 @@ export default function Documents({ lang, kind }: { lang: Lang; kind: "prospectu
       ? [
           cover(t("Dossier de patrocinio", "Sponsorship prospectus"), "hero-aerea-1-1600"),
           sheet(t("La oportunidad", "The opportunity"), <ul className={s.lines}><li>{t("Visibilidad en entrada, escenario, pantallas y playa", "Visibility at the entrance, stage, screens and beach")}</li><li>{t("Contacto directo con compradores e inversionistas", "Direct contact with buyers and investors")}</li><li>{t("Contenido, medios y redes", "Content, media and social")}</li><li>{t("Relaciones con desarrolladores e instituciones", "Relationships with developers and institutions")}</li></ul>, { img: "ed1-img_4075-1600", tone: s.sand }),
-          sheet("Las Terrenas, Samaná", <p className={s.big}>{t("Playas abiertas, construcción de baja densidad y una comunidad internacional establecida. A unas 2 h 30 de Santo Domingo y 1 h del aeropuerto El Catey.", "Open beaches, low-density building and an established international community. About 2 h 30 from Santo Domingo and 1 h from El Catey airport.")}</p>, { img: "beach-bay" }),
+          sheet("Las Terrenas, Samaná", <p className={s.big}>{t("Playas abiertas, construcción de baja densidad y una comunidad internacional establecida. A unas 2 h 30 de Santo Domingo y 1 h del aeropuerto El Catey.", "Open beaches, low-density building and an established international community. About 2 h 30 from Santo Domingo and 1 h from El Catey airport.")}</p>, { img: "beach-bay-s" }),
           sheet(t("La visión del festival", "The festival’s vision"), <><p className={s.big}>{t("Donde la inversión se encuentra con el paraíso.", "Where real estate meets paradise.")}</p><p>{t("Cinco días de propiedades internacionales, negocios, cultura y vida caribeña frente al mar, con entrada general gratis.", "Five days of international property, business, culture and Caribbean life by the sea, with free general admission.")}</p></>, { img: "ed1-img_4313-1600" }),
           sheet(t("Primera edición, mayo 2026", "Previous edition, May 2026"), <><p>{t("9 y 10 de mayo: desarrolladores, agentes, inversionistas e instituciones, con conferencias, paneles, entrevistas y reconocimientos. 9 medios publicaron noticias.", "May 9 and 10: developers, agents, investors and institutions, with talks, panels, interviews and awards. 9 media outlets published stories.")}</p><ul className={s.lines}>{PRESS.slice(2).map((p) => <li key={p.url}>{p.outlet} · {l(p.date)}</li>)}</ul></>, { img: "ed1-img_3780-1600", tone: s.sand }),
           sheet(t("La primera edición en imágenes", "The first edition in pictures"), <div className={s.photos}>{["img_3626", "img_4299", "img_3485", "img_4075", "img_4387", "img_4313"].map((id) => <img key={id} src={shot(id)} alt="" />)}</div>),

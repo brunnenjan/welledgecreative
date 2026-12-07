@@ -13,6 +13,7 @@ export default function SiteShell({ lang, page, children }: { lang: Lang; page: 
     ["exhibit", t("Expón", "Exhibit")],
     ["visit", t("Visítanos", "Visit")],
     ["programme", t("Programa", "Programme")],
+    ["queen", t("Reina", "Queen")],
     ["about", t("Prensa", "Press")],
   ];
   // The two campaign priorities. Swap them here as the event gets closer.
@@ -24,7 +25,9 @@ export default function SiteShell({ lang, page, children }: { lang: Lang; page: 
   const ghost = { to: secondary.to, label: secondary.short, event: secondary.event, look: s.ghost };
   const main = { to: primary.to, label: primary.short, event: primary.event, look: s.primary };
   const dock =
-    page === "sponsor"
+    page === "queen"
+      ? [{ to: CONTACT.queenWhatsapp, label: "WhatsApp", event: "queen_whatsapp", look: s.ghost }, { to: CONTACT.queenApply, label: t("Inscribirme", "Apply now"), event: "queen_apply", look: s.primary }]
+      : page === "sponsor"
       ? [chat(t("Hola, quiero información sobre el patrocinio del 2.º Festival.", "Hello, I would like information about sponsoring the 2nd Festival.")), main]
       : page === "exhibit"
         ? [chat(t("Hola, quiero información sobre los stands.", "Hello, I would like information about the stands.")), { to: "#enquiry", label: t("Solicitar un stand", "Request a stand"), event: "exhibit_cta", look: s.primary }]

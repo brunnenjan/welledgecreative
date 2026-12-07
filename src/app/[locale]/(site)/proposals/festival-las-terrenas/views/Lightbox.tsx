@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { pick, type Lang } from "../i18n";
 import s from "./site.module.css";
 
-const PHOTOS = ["ed1-img_", "/pack/", "/w/hero-", "beach-"].map((part) => `main section img[src*="${part}"]`).join(",");
+const PHOTOS = ["ed1-img_", "/pack/", "/w/hero-", "beach-", "/reina/"].map((part) => `main section img[src*="${part}"]`).join(",");
 
 type Shot = { src: string; alt: string };
 

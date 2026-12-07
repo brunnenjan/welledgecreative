@@ -28,7 +28,7 @@ export const ASSETS = "/proposals/festival-las-terrenas";
 const THEIRS = "https://festivaldelasterrenas.com/assets/v2";
 /**
  * A photo from the festival's own website. The two "beach-" ones are our own copies of Unsplash photos
- * of Las Terrenas (Unsplash License): beach-bay by Victor Rosario, beach-sail by Ruddy Corporan.
+ * of Las Terrenas (Unsplash License): beach-bay-s by Victor Rosario, beach-sail-s by Ruddy Corporan.
  */
 /** "ev-" (event) and "dest-" (stills from the promo video) come from the photo pack supplied to Well Edge. */
 export const photo = (name: string) =>

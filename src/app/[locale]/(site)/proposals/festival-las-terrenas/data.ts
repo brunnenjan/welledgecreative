@@ -5,6 +5,9 @@
 import { photo, sponsorLogo, type Pair } from "./i18n";
 
 export const CONTACT = {
+  queenApply: "https://festivaldelasterrenas.com/reina.html#inscripcion",
+  queenCandidates: "https://festivaldelasterrenas.com/reina.html#candidatas",
+  queenWhatsapp: "https://wa.me/18299770305?text=REINA",
   whatsapp: "18299081444",
   phone: "+1 (829) 908-1444",
   phone2: "+1 (849) 258-2837",
