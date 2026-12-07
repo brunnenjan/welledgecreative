@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Newsreader, Plus_Jakarta_Sans } from "next/font/google";
 import { SITE_URL } from "@/lib/site";
 import ProposalScroll from "../../ProposalScroll";
 import { href, pick, type Lang } from "../i18n";
@@ -13,7 +13,8 @@ import Documents from "../views/Documents";
 import Proposal from "../views/Proposal";
 import Identity from "../views/Identity";
 
-const font = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap" });
+const font = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap", variable: "--sans" });
+const serif = Newsreader({ subsets: ["latin"], display: "swap", variable: "--serif", axes: ["opsz"], style: ["normal", "italic"] });
 
 const SITE_PAGES = {
   "": { title: ["Inicio", "Home"], view: Home },
@@ -87,7 +88,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   } else notFound();
 
   return (
-    <div className={font.className} lang={lang}>
+    <div className={`${font.className} ${font.variable} ${serif.variable}`} lang={lang}>
       <ProposalScroll />
       {/* The agency site's cookie banner, rotate notice and skip link are English only: off here, so
           both languages stay complete. Without the banner nothing is tracked for new visitors. */}

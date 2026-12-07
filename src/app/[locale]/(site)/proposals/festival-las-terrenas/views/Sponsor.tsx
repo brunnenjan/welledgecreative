@@ -1,6 +1,8 @@
-import { CONTACT, EXPERIENCE_SPONSORSHIPS, PACKAGES, PRESS, wa } from "../data";
+/* eslint-disable @next/next/no-img-element */
+import { CONTACT, EXPERIENCE_SPONSORSHIPS, PACKAGES, PRESS, shot, wa } from "../data";
 import { ASSETS, from, photo, pick, type Lang } from "../i18n";
 import Compare from "./Compare";
+import Gallery from "./Gallery";
 import Levels, { levelOption } from "./Levels";
 import Lead, { Choose } from "./Lead";
 import Placements from "./Placements";
@@ -27,8 +29,8 @@ export default function Sponsor({ lang }: { lang: Lang }) {
         eyebrow={t("Patrocinios 2027", "Sponsorship 2027")}
         title={t("Pon tu marca donde se decide invertir en Samaná.", "Put your brand where Samaná investment decisions are made.")}
         text={t("5 días en la playa de Las Terrenas, del 21 al 25 de enero de 2027. Tres niveles, desde US$1,000.", "5 days on the beach in Las Terrenas, January 21–25, 2027. Three levels, from US$1,000.")}
-        img={photo("hero-img_3780-1600")}
-        alt={t("Entrega de reconocimientos en la primera edición", "Award ceremony at the first edition")}
+        img={shot("img_4217")}
+        alt={t("Conferencia en la primera edición", "A talk at the first edition")}
       >
         <div className={s.actions}>
           <a className={`${s.btn} ${s.primary}`} href="#enquiry" data-event="sponsor_cta">{t("Pedir una propuesta", "Request a Sponsorship Proposal")}</a>
@@ -39,18 +41,6 @@ export default function Sponsor({ lang }: { lang: Lang }) {
       <section className={s.section}>
         <Head kicker={t("La oportunidad", "The opportunity")} title={t("Cinco días de presencia ante un público que invierte, construye y vive el destino", "Five days in front of people who invest in, build and live the destination")} text={t("Un encuentro inmobiliario internacional en la playa, con entrada gratis, escenario, conferencias, stands y experiencias.", "An international real estate gathering on the beach, with free entry, a stage, talks, stands and experiences.")} />
       </section>
-
-      <section className={s.section}>
-        <Head kicker={t("Con historia", "With a track record")} title={t("La 1.ª edición ya se celebró", "The 1st edition has taken place")} text={t("El 9 y 10 de mayo de 2026 reunió a desarrolladores, agentes, inversionistas e instituciones.", "On May 9 and 10, 2026 it brought together developers, agents, investors and institutions.")} />
-        <p className={s.pressWord}>
-          {t("En la prensa:", "In the press:")}
-          {PRESS.map((p) => (
-            <a key={p.url} href={p.url} target="_blank" rel="noopener noreferrer">{p.outlet}</a>
-          ))}
-        </p>
-      </section>
-
-      <Partners lang={lang} />
 
       <section className={s.dark}>
         <div className={s.inner}>
@@ -63,6 +53,15 @@ export default function Sponsor({ lang }: { lang: Lang }) {
           </ul>
           <p>{t("Esperados: inversionistas y compradores, desarrolladores y agencias, profesionales (legal, finanzas, arquitectura), prensa, residentes y turistas.", "Expected: investors and buyers, developers and agencies, professionals (legal, finance, architecture), press, residents and tourists.")}</p>
           <a className={s.textLink} href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(t("Informe de la 1.ª edición", "1st edition report"))}`} data-event="email_click">{t("Pedir el informe de asistencia y difusión de la 1.ª edición →", "Request the 1st edition attendance and reach report →")}</a>
+        </div>
+      </section>
+
+      <section className={s.place}>
+        <img src={photo("hero-aerea-1-1600")} alt={t("Costa de Las Terrenas desde el aire", "The Las Terrenas coast from above")} loading="lazy" />
+        <div>
+          <h2>{t("Por qué Las Terrenas", "Why Las Terrenas")}</h2>
+          <p>{t("Playas abiertas, construcción de baja densidad y una comunidad internacional establecida, en la península de Samaná.", "Open beaches, low-density building and an established international community on the Samaná peninsula.")}</p>
+          <p>{t("A una hora del aeropuerto El Catey y a unas dos horas y media de Santo Domingo.", "One hour from El Catey airport and about two and a half hours from Santo Domingo.")}</p>
         </div>
       </section>
 
@@ -81,7 +80,7 @@ export default function Sponsor({ lang }: { lang: Lang }) {
 
       <section className={s.section}>
         <Head kicker={t("Dónde se ve tu marca", "Where your brand appears")} title={t("Imagínalo en el festival", "Picture it at the festival")} text={t("Visualizaciones conceptuales. No son entregables confirmados: lo incluido depende del paquete.", "Concept visuals. They are not confirmed deliverables: what is included depends on the package.")} />
-        <Placements lang={lang} limit={4} />
+        <div className={s.showcase}><Placements lang={lang} limit={5} /></div>
       </section>
 
       <section className={s.section} id="levels">
@@ -118,6 +117,21 @@ export default function Sponsor({ lang }: { lang: Lang }) {
       </section>
 
       <section className={s.section}>
+        <Head kicker={t("Con historia", "With a track record")} title={t("La 1.ª edición ya se celebró", "The 1st edition has taken place")} text={t("El 9 y 10 de mayo de 2026 reunió a desarrolladores, agentes, inversionistas e instituciones.", "On May 9 and 10, 2026 it brought together developers, agents, investors and institutions.")} />
+        <p className={s.pressWord}>
+          {t("En la prensa:", "In the press:")}
+          {PRESS.map((p) => (
+            <a key={p.url} href={p.url} target="_blank" rel="noopener noreferrer">{p.outlet}</a>
+          ))}
+        </p>
+        <Gallery lang={lang} className={s.strip} pick={["img_4313", "img_4116", "img_4075", "img_4163"]} />
+      </section>
+
+      <Partners lang={lang} />
+
+      <President lang={lang} />
+
+      <section className={s.section}>
         <Faq
           items={[
             [t("¿Qué incluyen todos los paquetes?", "What does every package include?"), t("Logo y página propia en la web, presencia en las redes del festival y en Google Maps.", "Logo and your own page on the website, presence on the festival’s social media and on Google Maps.")],
@@ -126,7 +140,6 @@ export default function Sponsor({ lang }: { lang: Lang }) {
           ]}
         />
       </section>
-      <President lang={lang} />
 
       <section className={s.section} id="enquiry">
         <div className={s.split}>

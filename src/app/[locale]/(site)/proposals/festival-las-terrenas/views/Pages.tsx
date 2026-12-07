@@ -1,6 +1,8 @@
-import { CONTACT, PRESS } from "../data";
+/* eslint-disable @next/next/no-img-element */
+import { CONTACT, PRESS, shot } from "../data";
 import { ASSETS, from, photo, pick, site, type Lang } from "../i18n";
 import Activities from "./Activities";
+import Gallery from "./Gallery";
 import Lead from "./Lead";
 import President from "./President";
 import { Faq, Head, Hero, Partners } from "./ui";
@@ -15,7 +17,7 @@ export function Programme({ lang }: { lang: Lang }) {
         eyebrow={t("Programa y experiencias", "Programme and experiences")}
         title={t("Sesenta horas frente al mar.", "Sixty hours by the sea.")}
         text={t("Conferencias, negocios, música, sabor, deporte y familia del 21 al 25 de enero de 2027.", "Talks, business, music, food, sport and family from January 21 to 25, 2027.")}
-        img={photo("hero-img_4366-1600")}
+        img={shot("img_4366")}
         alt={t("Escenario del festival", "Festival stage")}
       >
         <div className={s.actions}>
@@ -50,8 +52,8 @@ export function Visit({ lang }: { lang: Lang }) {
         eyebrow={t("Visítanos", "Visit")}
         title={t("Entrada gratis. Cinco días de Caribe.", "Free entry. Five days of Caribbean.")}
         text={t("Descubre propiedades, disfruta conciertos, sabores y deporte con tu familia. 21 al 25 de enero de 2027.", "Discover properties, enjoy concerts, food and sport with your family. January 21–25, 2027.")}
-        img={photo("beach-sail")}
-        alt={t("Playa en Samaná", "Beach in Samaná")}
+        img={shot("img_4053")}
+        alt={t("Escenario de noche en la primera edición", "Night stage at the first edition")}
       >
         <div className={s.actions}>
           <a className={`${s.btn} ${s.primary}`} href="#register">{t("Registrarme gratis", "Register for free")}</a>
@@ -64,6 +66,9 @@ export function Visit({ lang }: { lang: Lang }) {
           <a className={`${s.btn} ${s.primary}`} href={CONTACT.eventbrite} target="_blank" rel="noopener noreferrer" data-event="register_cta">{t("Registro rápido en Eventbrite", "Quick registration on Eventbrite")}</a>
           <a className={`${s.btn} ${s.ghost}`} href={t(CONTACT.registerEs, CONTACT.registerEn)} target="_blank" rel="noopener noreferrer" data-event="register_cta">{t("Formulario del festival", "Festival form")}</a>
         </div>
+      </section>
+      <section className={s.section}>
+        <Gallery lang={lang} className={s.strip} pick={["img_3485", "img_4392", "img_3780", "img_4075"]} />
       </section>
       <section className={s.section}>
         <Head kicker={t("En familia y VIP", "Family and VIP")} title={t("Para disfrutarlo a tu manera", "Enjoy it your way")} />
@@ -80,6 +85,10 @@ export function Visit({ lang }: { lang: Lang }) {
         <div className={s.pair}>
           <div><h3>≈ 2 h 30</h3><p>{t("Desde Santo Domingo o el aeropuerto Las Américas (SDQ), por la Autopista del Nordeste.", "From Santo Domingo or Las Américas airport (SDQ), via the Autopista del Nordeste.")}</p></div>
           <div><h3>≈ 1 h</h3><p>{t("Desde el aeropuerto El Catey (AZS), el más cercano.", "From El Catey airport (AZS), the closest.")}</p></div>
+        </div>
+        <div className={s.views}>
+          <img src={photo("hero-punta-popy-1600")} alt="Playa Punta Popy" loading="lazy" />
+          <img src={photo("beach-sail")} alt={t("Costa de Samaná desde el aire", "Samaná coast from above")} loading="lazy" />
         </div>
         <a className={s.textLink} href={CONTACT.map} target="_blank" rel="noopener noreferrer">{t("Abrir el mapa →", "Open the map →")}</a>
       </section>
@@ -102,6 +111,10 @@ export function About({ lang }: { lang: Lang }) {
   return (
     <>
       <President lang={lang} main />
+      <section className={s.section} id="gallery">
+        <Head kicker={t("1.ª edición", "1st edition")} title={t("La primera edición en imágenes", "The first edition in pictures")} text={t("Fotografías reales del 9 y 10 de mayo de 2026.", "Real photographs from May 9 and 10, 2026.")} />
+        <Gallery lang={lang} />
+      </section>
       <Partners lang={lang} />
       <section className={s.section} id="press">
         <Head kicker={t("Prensa", "Press")} title={t("Lo que se ha publicado", "What has been published")} />

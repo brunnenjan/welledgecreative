@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
-import { CONTACT, OTHER_SPACES, STANDS, wa } from "../data";
+import { CONTACT, OTHER_SPACES, STANDS, shot, wa } from "../data";
 import { ASSETS, from, photo, pick, type Lang } from "../i18n";
+import Gallery from "./Gallery";
 import Lead, { Choose } from "./Lead";
 import { Faq, Head, Hero, Terms } from "./ui";
 import s from "./site.module.css";
@@ -16,8 +17,8 @@ export default function Exhibit({ lang }: { lang: Lang }) {
         eyebrow={t("Expositores 2027", "Exhibitors 2027")}
         title={t("Presenta tus proyectos frente al mar.", "Present your projects facing the sea.")}
         text={t("Stands montados desde US$5,000 para presentar tu empresa a compradores e inversionistas durante cinco días.", "Ready-built stands from US$5,000 to put your company in front of buyers and investors for five days.")}
-        img={photo("stand-4-900")}
-        alt={t("Ilustración de un stand de 6 × 2 m", "Illustration of a 6 × 2 m stand")}
+        img={shot("img_4357")}
+        alt={t("Empresarios en un stand de la primera edición", "Business leaders at a stand at the first edition")}
       >
         <div className={s.actions}>
           <a className={`${s.btn} ${s.primary}`} href="#enquiry" data-event="exhibit_cta">{t("Solicitar un stand", "Request a stand")}</a>
@@ -33,6 +34,10 @@ export default function Exhibit({ lang }: { lang: Lang }) {
           <li><h3>{t("Visibilidad", "Visibility")}</h3><p>{t("Frente al mar, en el recorrido principal del festival.", "Facing the sea, on the festival’s main route.")}</p></li>
           <li><h3>{t("Público", "Audience")}</h3><p>{t("Proyección de 3,000 visitantes al día, con entrada gratis.", "A projected 3,000 visitors a day, with free entry.")}</p></li>
         </ol>
+      </section>
+
+      <section className={s.section}>
+        <Gallery lang={lang} className={s.strip} pick={["img_4366", "img_4299", "img_4116", "img_4387"]} />
       </section>
 
       <section className={s.section} id="stands">

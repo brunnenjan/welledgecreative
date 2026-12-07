@@ -261,3 +261,28 @@ export const LEVELS: { id: string; name: Pair; range: string; from: string; pack
     ],
   },
 ];
+
+/** Every photo of the 1st edition on the festival's website, with the organiser's own captions. */
+export const EDITION: { id: string; caption: Pair }[] = (
+  [
+    ["img_4366", "Presentación de proyectos", "Project presentations"],
+    ["img_3780", "Premiados", "Award winners"],
+    ["img_4071", "Entrevistas a patrocinadores", "Sponsor interviews"],
+    ["img_4217", "Conferencias", "Talks"],
+    ["img_3626", "Reconocimientos", "Awards"],
+    ["img_4313", "Panel de expertos", "Expert panel"],
+    ["img_4053", "Escenario", "Stage"],
+    ["img_4392", "Palabras del presidente", "President’s speech"],
+    ["img_4116", "Zona de stands", "Stand area"],
+    ["img_4075", "Set de entrevistas", "Interview set"],
+    ["img_4357", "Empresarios y autoridades", "Business leaders and authorities"],
+    ["img_4163", "Reconocimientos", "Awards"],
+    ["img_4297", "Panel de expertos", "Expert panel"],
+    ["img_3485", "Merch oficial", "Official merch"],
+    ["img_4387", "Invitados", "Guests"],
+    ["p1048263", "Conferencias", "Talks"],
+    ["img_4299", "Mesa de expertos", "Expert table"],
+  ] as const
+).map(([id, es, en]) => ({ id, caption: [es, en] as const }));
+
+export const shot = (id: string) => photo(`ed1-${id}-1600`);

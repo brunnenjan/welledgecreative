@@ -12,7 +12,7 @@ export default function Levels({ lang, onPage }: { lang: Lang; onPage?: boolean 
   return (
     <ul className={s.levels}>
       {LEVELS.map((level, i) => {
-        const label = t("Me interesa", "I’m interested");
+        const label = i === 2 ? t("Conversemos en persona", "Talk to us in person") : t("Me interesa", "I’m interested");
         return (
           <li key={level.id} data-level={i}>
             <p className={s.levelName}>{l(level.name)}</p>
