@@ -1,0 +1,75 @@
+/* A4 landscape sheets. */
+@page { size: A4 landscape; margin: 0; }
+.doc { background: #888; color: #073f43; padding: 8mm 0; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.doc h1, .doc h2, .doc h3, .doc p, .doc ul, .doc ol { margin: 0; }
+.doc h1, .doc h2, .doc h3 { font-family: inherit; color: inherit; font-weight: 800; letter-spacing: -0.03em; line-height: 1.06; }
+.doc h1 { font-size: 44pt; margin: 10mm 0 6mm; }
+.doc h2 { font-size: 34pt; }
+.doc h2::after { content: ""; display: block; width: 22mm; height: 1.6mm; margin-top: 5mm; background: #ff7820; }
+.doc h3 { font-size: 16pt; margin-bottom: 2mm; }
+
+.sheet { width: 297mm; height: 209.6mm; margin: 0 auto 8mm; padding: 16mm 18mm 9mm; box-sizing: border-box; display: flex; flex-direction: column; background: #fcfaf6; overflow: hidden; break-after: page; font-size: 15pt; position: relative; }
+.sheet:last-child { break-after: auto; margin-bottom: 0; }
+.body { flex: 1; min-height: 0; padding-top: 8mm; }
+.body > * + * { margin-top: 6mm !important; }
+.sheet footer { display: flex; justify-content: space-between; gap: 6mm; font-size: 8pt; opacity: 0.7; border-top: 0.3mm solid currentColor; padding-top: 3mm; }
+.sand { background: #f6f2e9; }
+.deep { background: #073f43; color: #fcfaf6; }
+
+/* Text on the left, a full-height photo on the right. */
+.withPhoto { padding-right: 148mm; }
+.side { position: absolute; top: 0; right: 0; width: 132mm; height: 100%; object-fit: cover; }
+
+.cover { padding: 0; flex-direction: row; }
+.cover > div { width: 148mm; padding: 18mm; display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; }
+.logo { width: 108mm; }
+.coverPhoto { width: 149mm; height: 100%; object-fit: cover; }
+
+.doc .big { font-size: 24pt; font-weight: 800; line-height: 1.18; letter-spacing: -0.02em; }
+.doc .small { font-size: 9pt; opacity: 0.75; margin-top: 4mm; }
+.doc .lines { list-style: none; padding: 0; }
+.doc .lines li { padding: 3.6mm 0; border-top: 0.3mm solid #d8d0bd; font-weight: 600; }
+.doc .deep .lines li { border-color: rgba(255, 255, 255, 0.25); }
+
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12mm 14mm; list-style: none; padding: 0; }
+.facts li { border-top: 0.8mm solid #ff7820; padding-top: 4mm; font-size: 13pt; }
+.facts strong { display: block; font-size: 66pt; line-height: 1; letter-spacing: -0.05em; margin-bottom: 2mm; }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+.cards > div { background: #fcfaf6; color: #073f43; padding: 7mm; border-top: 1.4mm solid #009d9a; font-size: 12.5pt; }
+.cards strong { display: block; font-size: 30pt; letter-spacing: -0.04em; line-height: 1.1; margin: 2mm 0 3mm; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 3mm; list-style: none; padding: 0; }
+.chips li { border: 0.4mm solid #009d9a; border-radius: 10mm; padding: 1.8mm 5mm; font-size: 12pt; font-weight: 700; }
+
+.doc table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+.doc th, .doc td { border-bottom: 0.3mm solid #d8d0bd; padding: 1.55mm; text-align: center; vertical-align: middle; line-height: 1.25; }
+.doc tbody th { text-align: left; }
+.doc thead th { vertical-align: bottom; background: #073f43; color: #fcfaf6; padding: 2.5mm 1.5mm; }
+.matrix .body { padding-top: 4mm; }
+.doc .matrix table { font-size: 9.4pt; }
+.doc .matrix th, .doc .matrix td { padding-top: 0.95mm; padding-bottom: 0.95mm; line-height: 1.15; }
+.doc .matrix .small { margin-top: 2mm !important; }
+.matrix { padding-top: 12mm !important; }
+.doc .matrix h2 { font-size: 26pt; }
+.doc .matrix h2::after { display: none; }
+
+.doc table.prices { font-size: 12.5pt; }
+.doc .prices th, .doc .prices td { text-align: left; padding: 3.2mm 3mm; }
+.doc .prices td:nth-child(3) { font-weight: 800; white-space: nowrap; font-size: 14pt; }
+.doc .prices td:last-child { font-size: 10.5pt; }
+.doc .prices th, .doc .prices td:nth-child(2) { white-space: nowrap; }
+
+.placements > div { grid-template-columns: repeat(4, 1fr); gap: 5mm; }
+.placements figcaption { font-size: 10pt; flex-direction: column; gap: 0; }
+.placements svg { height: 48mm; }
+.placeholder { height: 122mm; display: flex; align-items: center; justify-content: center; border: 0.8mm dashed #c9c0aa; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14mm; font-size: 11.5pt; }
+.cols li { margin-bottom: 2.5mm; }
+.contact { font-size: 15pt; font-weight: 700; }
+.fede { position: absolute; top: 14mm; right: 18mm; height: 84mm; width: auto; }
+
+@media print {
+  .doc { padding: 0; background: none; }
+  .sheet { margin: 0; }
+}

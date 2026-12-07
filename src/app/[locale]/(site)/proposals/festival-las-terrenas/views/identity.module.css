@@ -1,0 +1,53 @@
+.page { max-width: 1160px; margin: 0 auto; padding: 0 clamp(1.15rem, 5vw, 3rem) 6rem; color: #073f43; line-height: 1.6; }
+.page h1, .page h2 { font-family: inherit; color: inherit; font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; }
+.page h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); margin: 3rem 0 0; }
+.page h2 { font-size: 1.8rem; margin: 4.5rem 0 1.2rem; padding-top: 1.2rem; border-top: 2px solid #073f43; }
+.page p { margin: 1rem 0 0; max-width: 44rem; }
+.page ul { list-style: none; margin: 0; padding: 0; }
+.page figure { margin: 0; }
+.page a { color: inherit; }
+.top { display: flex; justify-content: space-between; gap: 1rem; padding: 1.2rem 0; font-weight: 800; font-size: 0.9rem; }
+.logos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.logos > div { padding: 3rem; background: #fff; border: 1px solid #ddd5c4; }
+.logos .sand { background: #f6f2e9; }
+.logos img { display: block; width: 100%; max-width: 380px; margin: 0 auto; height: auto; }
+.page .colors { display: grid; grid-template-columns: repeat(6, 1fr); }
+.colors li { display: flex; flex-direction: column; justify-content: flex-end; height: 180px; padding: 0.8rem; font-size: 0.82rem; border-bottom: 1px solid #ddd5c4; }
+.page .display { font-size: clamp(2rem, 6vw, 4rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
+.buttons { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.5rem; font-weight: 800; }
+.buttons span { padding: 0.8rem 1.3rem; border-radius: 3px; border: 2px solid transparent; }
+.primary { background: #ff7820; color: #052d30; }
+.secondary { border-color: #073f43 !important; }
+.noteChip { background: #fdeef1; border-left: 4px solid #ef3158 !important; }
+
+.assets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2rem; align-items: start; }
+.span { grid-column: span 2; }
+.assets figcaption { margin-top: 0.6rem; font-weight: 700; font-size: 0.9rem; }
+.frame { position: relative; overflow: hidden; background: #f6f2e9; container-type: inline-size; line-height: 1.15; }
+.square { aspect-ratio: 1; }
+.story { aspect-ratio: 9 / 16; }
+.wide { aspect-ratio: 16 / 7; }
+.frame > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.card { position: absolute; left: 7cqw; right: 7cqw; bottom: 7cqw; display: flex; flex-direction: column; align-items: center; gap: 3cqw; padding: 6cqw; background: #fcfaf6; font-size: 8cqw; text-align: center; }
+.card .mark { width: 70%; }
+.ocean, .orange { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 9cqw; background: #073f43; color: #fcfaf6; font-size: 7cqw; }
+.orange { background: #ff7820; color: #052d30; }
+.ocean b, .orange b { font-size: 17cqw; letter-spacing: -0.03em; }
+.mail { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1.3fr; gap: 4cqw; align-items: center; padding: 4cqw; font-size: 5cqw; border-bottom: 2cqw solid #009d9a; }
+.mail .mark { width: 100%; }
+.ribbon { position: absolute; left: 0; top: 0; bottom: 0; width: 55%; display: flex; flex-direction: column; justify-content: center; gap: 3cqw; padding: 5cqw; background: #073f43; color: #fcfaf6; font-size: 3.5cqw; }
+.ribbon b { font-size: 6cqw; }
+.ribbon span { align-self: flex-start; padding: 1.5cqw 2.5cqw; background: #ff7820; color: #052d30; font-weight: 800; }
+.sign { position: absolute; inset: 0; display: grid; grid-template-rows: repeat(3, 1fr); background: #073f43; color: #fcfaf6; font-size: 5.5cqw; }
+.sign b { display: flex; align-items: center; padding: 0 5cqw; border-bottom: 0.8cqw solid #009d9a; }
+.cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 4cqw; padding: 8cqw 0 0; background: #fcfaf6; font-size: 9cqw; }
+.cover .mark { width: 80%; }
+.cover > img:not(.mark) { width: 100%; flex: 1; min-height: 0; object-fit: cover; }
+.cover b { padding-bottom: 7cqw; }
+
+@media (max-width: 760px) {
+  .logos { grid-template-columns: 1fr; }
+  .page .colors { grid-template-columns: repeat(2, 1fr); }
+  .colors li { height: 110px; }
+  .assets { grid-template-columns: 1fr 1fr; }
+}
