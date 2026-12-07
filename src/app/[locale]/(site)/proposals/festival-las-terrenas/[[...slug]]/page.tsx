@@ -48,15 +48,31 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { lang, rest } = read(await params);
   const t = pick(lang);
   const page = rest[0] === "site" ? SITE_PAGES[(rest[1] ?? "") as SitePage] : null;
-  // The sponsor page travels on its own (WhatsApp, email, LinkedIn): its link preview has to explain itself.
-  const forSponsors = rest[1] === "sponsor";
-  const title = forSponsors
-    ? t("Patrocina el Festival Inmobiliario de Las Terrenas · 21–25 enero 2027 (borrador)", "Sponsor the Las Terrenas Real Estate Festival · January 21–25, 2027 (draft)")
+  // Each website page travels on its own (WhatsApp, email, LinkedIn): its link preview has to explain itself.
+  const preview: Partial<Record<string, [title: string, description: string]>> = {
+    sponsor: [
+      t("Patrocina el Festival Inmobiliario de Las Terrenas · 21–25 enero 2027 (borrador)", "Sponsor the Las Terrenas Real Estate Festival · January 21–25, 2027 (draft)"),
+      t("Propiedades, negocios y Caribe en una playa de Samaná. Paquetes, precios y dossier.", "Property, business and the Caribbean on a beach in Samaná. Packages, prices and prospectus."),
+    ],
+    exhibit: [
+      t("Expón en el Festival Inmobiliario de Las Terrenas · 21–25 enero 2027 (borrador)", "Exhibit at the Las Terrenas Real Estate Festival · January 21–25, 2027 (draft)"),
+      t("Stands montados desde US$5,000 en Playa Punta Popy. Tamaños, precios y solicitud.", "Ready-built stands from US$5,000 at Playa Punta Popy. Sizes, prices and enquiry."),
+    ],
+    visit: [
+      t("Visita el Festival Inmobiliario de Las Terrenas · 21–25 enero 2027 (borrador)", "Visit the Las Terrenas Real Estate Festival · January 21–25, 2027 (draft)"),
+      t("Entrada gratis. Propiedades, música, sabor y deporte en Playa Punta Popy.", "Free entry. Property, music, food and sport at Playa Punta Popy."),
+    ],
+  };
+  const own = page ? preview[rest[1] ?? ""] : undefined;
+  const title = own
+    ? own[0]
     : page
     ? `${t(...(page.title as unknown as [string, string]))} | Festival Las Terrenas (${t("borrador", "draft")})`
     : t("Festival Las Terrenas × Well Edge Creative | Propuesta", "Festival Las Terrenas × Well Edge Creative | Proposal");
-  const description = forSponsors
-    ? t("Propiedades, negocios y Caribe en una playa de Samaná. Paquetes, precios y dossier.", "Property, business and the Caribbean on a beach in Samaná. Packages, prices and prospectus.")
+  const description = own
+    ? own[1]
+    : page
+    ? t("Propiedades, negocios, música y playa. 21–25 de enero de 2027, Playa Punta Popy. Entrada gratis.", "Property, business, music and beach. January 21–25, 2027, Playa Punta Popy. Free entry.")
     : t("Más alianzas. Más oportunidades. Un festival más fuerte.", "More partnerships. More opportunity. A stronger festival.");
   const url = `${SITE_URL}${href(lang, rest.join("/"))}`;
   const image = `${SITE_URL}/proposals/festival-las-terrenas/og.jpg`;

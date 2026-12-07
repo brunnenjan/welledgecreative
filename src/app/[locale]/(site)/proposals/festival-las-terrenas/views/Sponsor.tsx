@@ -92,7 +92,7 @@ export default function Sponsor({ lang }: { lang: Lang }) {
           <Head kicker={t("Público y alcance", "Audience and reach")} title={t("A quién vas a encontrar", "Who you will meet")} />
           <ul className={s.facts}>
             <li><em>{t("Proyección", "Projection")}</em><strong>3,000</strong><span>{t("visitantes al día (conservador: 2,000)", "visitors a day (conservative: 2,000)")}</span></li>
-            <li><em>{t("Convocatoria", "Marketing reach")}</em><strong>61</strong><span>{t("países en la convocatoria internacional", "countries in the international call")}</span></li>
+            <li><em>{t("Convocatoria", "Marketing reach")}</em><strong>61</strong><span>{t("países en la convocatoria internacional", "countries in the international outreach")}</span></li>
             <li><em>{t("Programa cultural", "Cultural programme")}</em><strong>10</strong><span>{t("países invitados, 2 por día", "guest countries, 2 a day")}</span></li>
             <li><em>{t("1.ª edición", "1st edition")}</em><strong>9</strong><span>{t("medios publicaron noticias del evento", "media outlets published stories")}</span></li>
           </ul>
@@ -117,7 +117,7 @@ export default function Sponsor({ lang }: { lang: Lang }) {
       </section>
 
       <section className={s.section} id="packages">
-        <Head kicker={t("En detalle", "In detail")} title={t("Los 7 paquetes, lado a lado", "All 7 packages side by side")} text={t("Beneficios tal como están publicados.", "Benefits exactly as published.")} />
+        <Head kicker={t("En detalle", "In detail")} title={t("Los 7 paquetes, lado a lado", "All 7 packages side by side")} text={t("Beneficios tal como los publica la organización.", "Benefits as published by the organiser.")} />
         <Compare lang={lang} />
       </section>
 

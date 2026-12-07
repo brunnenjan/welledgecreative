@@ -7,16 +7,30 @@ import s from "./site.module.css";
 
 export default function SiteShell({ lang, page, children }: { lang: Lang; page: string; children: ReactNode }) {
   const t = pick(lang);
+  // Ordered by importance: the two paying audiences first, then visitors, then reference pages.
   const nav: [string, string][] = [
-    ["programme", t("Programa", "Programme")],
     ["sponsor", t("Patrocina", "Sponsor")],
     ["exhibit", t("Expón", "Exhibit")],
     ["visit", t("Visítanos", "Visit")],
+    ["programme", t("Programa", "Programme")],
     ["about", t("Prensa", "Press")],
   ];
   // The two campaign priorities. Swap them here as the event gets closer.
   const primary = { to: site(lang, "sponsor", "enquiry"), label: t("Quiero patrocinar", "Become a Sponsor"), short: t("Patrocinar", "Sponsor"), event: "sponsor_cta" };
-  const secondary = { to: CONTACT.eventbrite, label: t("Registro gratis", "Register for Free"), short: t("Registro gratis", "Register free"), event: "register_cta" };
+  const secondary = { to: CONTACT.eventbrite, label: t("Registro gratis", "Register for free"), short: t("Registro gratis", "Register free"), event: "register_cta" };
+
+  // The phone bar follows the page: a stand request on the exhibitor page, registration for visitors.
+  const chat = (text: string) => ({ to: wa(text), label: "WhatsApp", event: "whatsapp_click", look: s.ghost });
+  const ghost = { to: secondary.to, label: secondary.short, event: secondary.event, look: s.ghost };
+  const main = { to: primary.to, label: primary.short, event: primary.event, look: s.primary };
+  const dock =
+    page === "sponsor"
+      ? [chat(t("Hola, quiero información sobre el patrocinio del 2.º Festival.", "Hello, I would like information about sponsoring the 2nd Festival.")), main]
+      : page === "exhibit"
+        ? [chat(t("Hola, quiero información sobre los stands.", "Hello, I would like information about the stands.")), { to: "#enquiry", label: t("Solicitar un stand", "Request a stand"), event: "exhibit_cta", look: s.primary }]
+        : page === "visit"
+          ? [{ to: site(lang, "programme"), label: t("Programa", "Programme"), event: "visit_cta", look: s.ghost }, { ...ghost, look: s.primary }]
+          : [ghost, main];
 
   const links = nav.map(([slug, label]) => (
     <a key={slug} href={site(lang, slug)} aria-current={page === slug ? "page" : undefined}>
@@ -90,8 +104,9 @@ export default function SiteShell({ lang, page, children }: { lang: Lang; page: 
       </footer>
 
       <div className={s.dock}>
-        <a className={`${s.btn} ${s.ghost}`} href={secondary.to} data-event={secondary.event}>{secondary.short}</a>
-        <a className={`${s.btn} ${s.primary}`} href={primary.to} data-event={primary.event}>{primary.short}</a>
+        {dock.map((d) => (
+          <a key={d.label} className={`${s.btn} ${d.look}`} href={d.to} data-event={d.event}>{d.label}</a>
+        ))}
       </div>
     </div>
   );

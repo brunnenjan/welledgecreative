@@ -5,6 +5,7 @@ import Activities from "./Activities";
 import Gallery from "./Gallery";
 import Lead from "./Lead";
 import President from "./President";
+import Worlds from "./Worlds";
 import { Faq, Head, Hero, Partners } from "./ui";
 import s from "./site.module.css";
 
@@ -51,7 +52,7 @@ export function Visit({ lang }: { lang: Lang }) {
       <Hero
         eyebrow={t("Visítanos", "Visit")}
         title={t("Entrada gratis. Cinco días de Caribe.", "Free entry. Five days of Caribbean.")}
-        text={t("Descubre propiedades, disfruta conciertos, sabores y deporte con tu familia. 21 al 25 de enero de 2027.", "Discover properties, enjoy concerts, food and sport with your family. January 21–25, 2027.")}
+        text={t("Descubre propiedades, disfruta conciertos, sabores y deporte con tu familia. 21 al 25 de enero de 2027 en Playa Punta Popy, Las Terrenas.", "Discover properties, enjoy concerts, food and sport with your family. January 21–25, 2027 at Playa Punta Popy, Las Terrenas.")}
         img={photo("beach-sail")}
         alt={t("Costa de Samaná desde el aire", "Samaná coast from above")}
       >
@@ -60,8 +61,13 @@ export function Visit({ lang }: { lang: Lang }) {
           <a className={`${s.btn} ${s.light}`} href={site(lang, "programme")}>{t("Ver el programa", "See the programme")}</a>
         </div>
       </Hero>
+      <section className={s.section} id="experience">
+        <Head kicker={t("Actividades", "Activities")} title={t("Qué puedes vivir", "What you can experience")} />
+        <Worlds lang={lang} />
+        <a className={s.textLink} href={site(lang, "programme")}>{t("Ver todo el programa", "See the full programme")} →</a>
+      </section>
       <section className={s.section} id="register">
-        <Head kicker={t("Registro", "Registration")} title={t("Consigue tu acreditación", "Get your accreditation")} text={t("Dos caminos que ya funcionan hoy. Elige uno.", "Two routes that already work today. Choose one.")} />
+        <Head kicker={t("Registro", "Registration")} title={t("Consigue tu acreditación", "Get your accreditation")} text={t("La entrada es gratis. Elige una de las dos formas de registrarte.", "Entry is free. Choose one of two ways to register.")} />
         <div className={s.actions}>
           <a className={`${s.btn} ${s.primary}`} href={CONTACT.eventbrite} target="_blank" rel="noopener noreferrer" data-event="register_cta">{t("Registro rápido en Eventbrite", "Quick registration on Eventbrite")}</a>
           <a className={`${s.btn} ${s.ghost}`} href={t(CONTACT.registerEs, CONTACT.registerEn)} target="_blank" rel="noopener noreferrer" data-event="register_cta">{t("Formulario del festival", "Festival form")}</a>
@@ -90,7 +96,7 @@ export function Visit({ lang }: { lang: Lang }) {
           {([
             ["dest-bay-aerial", t("Costa de Las Terrenas desde el aire", "The Las Terrenas coast from above")],
             ["dest-beach-aerial", t("Playa desde el aire", "Beach from above")],
-            ["dest-catamaran", t("Catamarán frente a la costa", "Catamaran off the coast")],
+            ["dest-coast-palms", t("Palmeras en la costa", "Palm trees on the coast")],
             ["dest-sunset-coast", t("Atardecer en la costa", "Sunset on the coast")],
           ] as const).map(([name, alt]) => <img key={name} src={photo(name)} alt={alt} loading="lazy" />)}
         </div>

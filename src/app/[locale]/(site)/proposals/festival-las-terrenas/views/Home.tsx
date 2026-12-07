@@ -4,6 +4,7 @@ import { ASSETS, photo, pick, site, type Lang } from "../i18n";
 import Benefits from "./Benefits";
 import Levels from "./Levels";
 import President from "./President";
+import Worlds from "./Worlds";
 import { Wave } from "./ui";
 import s from "./site.module.css";
 
@@ -16,13 +17,6 @@ export default function Home({ lang }: { lang: Lang }) {
     "Conciertos|Voleibol de playa|Preventas|Food court|Kitesurf|10 países invitados|Mercadillo hippie|Miss Festival|Conferencias|Catamarán|Exhibición de vehículos|Zona infantil",
     "Concerts|Beach volleyball|Pre-sales|Food court|Kitesurf|10 guest countries|Hippie market|Miss Festival|Talks|Catamaran|Vehicle show|Kids’ zone",
   );
-
-  const worlds = [
-    { img: "dest-real-estate-aerial", tone: "ocean", name: t("Invertir y hacer negocios", "Invest and do business"), items: list("Proyectos y preventas|Open house privado|Conferencias y paneles|Encuentros con inversionistas", "Projects and pre-sales|Private open house|Talks and panels|Meetings with investors") },
-    { img: "ev-img_3966", tone: "coral", name: t("Música y fiesta", "Music and nights"), items: list("Conciertos y música en vivo|DJ y bailes|Reina y Miss Festival|Escenario frente al mar", "Concerts and live music|DJs and dancing|Festival Queen and Miss Festival|Seafront stage") },
-    { img: "dest-catamaran", tone: "turq", name: t("Playa y deporte", "Beach and sport"), items: list("Voleibol de playa|Carreras running y bici|Exhibición de kitesurf|Excursiones y catamarán", "Beach volleyball|Running and bike races|Kitesurf show|Excursions and catamaran") },
-    { img: "dest-beach-palms", tone: "orange", name: t("Sabor y cultura", "Food and culture"), items: list("Food court|Mercadillo hippie|10 países invitados, 2 por día|Concentración de vehículos", "Food court|Hippie market|10 guest countries, 2 a day|Vehicle meet-up") },
-  ];
 
   const story = [
     ["ed1-img_3626-1600", t("Entrega de reconocimientos", "Award ceremony")],
@@ -147,19 +141,7 @@ export default function Home({ lang }: { lang: Lang }) {
             <p className={s.kicker}>{t("Para visitantes", "For visitors")}</p>
             <h2>{t("Ven por las propiedades. Quédate por el Caribe.", "Come for the property. Stay for the Caribbean.")}</h2>
           </header>
-          <div className={s.worlds}>
-            {worlds.map((w) => (
-              <article key={w.name} data-tone={w.tone}>
-                <img src={photo(w.img)} alt="" loading="lazy" />
-                <h3>{w.name}</h3>
-                <ul>
-                  {w.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
+          <Worlds lang={lang} />
           <div className={s.centerActions}>
             <a className={`${s.btn} ${s.primary}`} {...register}>{t("Registro gratis", "Register for free")}</a>
             <a className={`${s.btn} ${s.ghost}`} href={site(lang, "programme")}>{t("Ver todo el programa", "See the full programme")}</a>

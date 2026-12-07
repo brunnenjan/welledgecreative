@@ -16,7 +16,7 @@ export default function Exhibit({ lang }: { lang: Lang }) {
       <Hero
         eyebrow={t("Expositores 2027", "Exhibitors 2027")}
         title={t("Presenta tus proyectos frente al mar.", "Present your projects facing the sea.")}
-        text={t("Stands montados desde US$5,000 para presentar tu empresa a compradores e inversionistas durante cinco días.", "Ready-built stands from US$5,000 to put your company in front of buyers and investors for five days.")}
+        text={t("Stands montados desde US$5,000 para presentar tu empresa a compradores e inversionistas. 21 al 25 de enero de 2027 en Playa Punta Popy, Las Terrenas.", "Ready-built stands from US$5,000 to put your company in front of buyers and investors. January 21–25, 2027 at Playa Punta Popy, Las Terrenas.")}
         img={shot("img_4116")}
         alt={t("Visitantes en un stand", "Visitors at a stand")}
       >
@@ -73,7 +73,7 @@ export default function Exhibit({ lang }: { lang: Lang }) {
 
       <section className={s.section}>
         <Head kicker={t("Plano", "Floor plan")} title={t("Dónde estará tu stand", "Where your stand will be")} />
-        <div className={s.placeholder}>{t("El plano del recinto se publicará aquí. No mostramos disponibilidad que no esté confirmada.", "The floor plan will be published here. No availability is shown that is not confirmed.")}</div>
+        <div className={s.placeholder}>{t("El plano del recinto se publicará aquí. Consulta a la organización qué espacios están disponibles.", "The floor plan will be published here. Ask the organiser which spaces are available.")}</div>
       </section>
 
       <section className={s.section} id="enquiry">

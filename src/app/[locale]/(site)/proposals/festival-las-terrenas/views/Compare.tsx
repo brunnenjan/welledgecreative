@@ -59,7 +59,7 @@ export default function Compare({ lang }: { lang: Lang }) {
         </table>
       </div>
       <p className={s.small}>
-        {t("– = la web actual no lo menciona para ese paquete. Exclusividad por categoría: por orden de confirmación. Ningún paquete incluye stand.", "– = the current website does not list it for that package. Category exclusivity: in order of confirmation. No package includes a stand.")}
+        {t("– = no figura en ese paquete. Exclusividad por categoría: por orden de confirmación. Ningún paquete incluye stand.", "– = not listed for that package. Category exclusivity: in order of confirmation. No package includes a stand.")}
       </p>
 
       <div className={s.packList}>
