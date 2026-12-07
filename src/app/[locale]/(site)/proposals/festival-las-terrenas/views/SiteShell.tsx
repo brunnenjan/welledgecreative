@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import type { ReactNode } from "react";
 import { CONTACT, wa } from "../data";
-import { ASSETS, href, pick, site, type Lang } from "../i18n";
+import { ASSETS, pick, site, type Lang } from "../i18n";
 import s from "./site.module.css";
 
 export default function SiteShell({ lang, page, children }: { lang: Lang; page: string; children: ReactNode }) {
@@ -33,7 +33,6 @@ export default function SiteShell({ lang, page, children }: { lang: Lang; page: 
     <div className={s.site}>
       <div className={s.draftBar}>
         <span>{t("Borrador de Well Edge Creative. No es la web oficial.", "Draft by Well Edge Creative. Not the official website.")}</span>
-        <a href={href(lang)} target="_top">{t("Volver a la propuesta", "Back to the proposal")}</a>
       </div>
       <header className={s.header}>
         <a href={site(lang)} className={page ? s.logo : s.wordmark}>

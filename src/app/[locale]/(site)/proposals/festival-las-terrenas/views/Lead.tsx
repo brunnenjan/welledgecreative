@@ -135,6 +135,13 @@ export default function Lead({ lang, kind, options }: { lang: Lang; kind: Kind; 
           <input name="website_url" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
+      {kind !== "press" && (
+        <ol className={s.next}>
+          <li>{t("Tu mensaje llega al equipo del festival.", "Your message reaches the festival team.")}</li>
+          <li>{t("Una persona te contacta para entender tu objetivo.", "A person contacts you to understand your goal.")}</li>
+          <li>{kind === "sponsor" ? t("Recibes una propuesta escrita con disponibilidad y condiciones.", "You receive a written proposal with availability and terms.") : t("Recibes disponibilidad e instrucciones de pago por escrito.", "You receive availability and payment instructions in writing.")}</li>
+        </ol>
+      )}
       <div className={s.send}>
         <button type="submit" value="whatsapp" className={`${s.btn} ${s.primary}`} data-event={`${kind}_enquiry`}>
           {t("Enviar por WhatsApp", "Send by WhatsApp")}

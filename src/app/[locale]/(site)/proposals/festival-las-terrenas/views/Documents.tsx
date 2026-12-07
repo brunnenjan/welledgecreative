@@ -1,12 +1,12 @@
 /* eslint-disable @next/next/no-img-element */
 import type { ReactNode } from "react";
-import { BASE_BENEFITS, CONTACT, MATRIX, OTHER_SPACES, PACKAGES, PARTNERS, PRESS, STANDS, TERMS } from "../data";
+import { BASE_BENEFITS, CONTACT, MATRIX, OTHER_SPACES, PACKAGES, LEVELS, PARTNERS, PRESS, STANDS, TERMS } from "../data";
 import { ASSETS, from, photo, pick, type Lang } from "../i18n";
 import Placements from "./Placements";
 import s from "./doc.module.css";
 
-/** The print layouts. The PDFs offered for download are printed from these two pages. */
-export default function Documents({ lang, kind }: { lang: Lang; kind: "prospectus" | "brochure" }) {
+/** The print layouts. The PDFs offered for download are printed from these three pages. */
+export default function Documents({ lang, kind }: { lang: Lang; kind: "prospectus" | "brochure" | "summary" }) {
   const t = pick(lang);
   const l = from(lang);
   const draft = t("Borrador para aprobación de la organización · Well Edge Creative", "Draft for organiser approval · Well Edge Creative");
@@ -56,16 +56,51 @@ export default function Documents({ lang, kind }: { lang: Lang; kind: "prospectu
 
   const terms = <ul className={s.cols} style={{ paddingLeft: "5mm" }}>{TERMS.map((x) => <li key={x[1]}>{l(x)}</li>)}</ul>;
 
+  const summary = [
+    <section className={`${s.sheet} ${s.withPhoto} ${s.one}`} key="one">
+      <img className={s.logoSmall} src={`${ASSETS}/logo.webp`} alt="" />
+      <div className={s.body}>
+        <p className={s.big}>{t("Pon tu marca donde se decide invertir en Samaná.", "Put your brand where Samaná investment decisions are made.")}</p>
+        <p>{when}. {t("Entrada general gratis.", "Free general entry.")}</p>
+        <ul className={s.lines}>
+          <li>{t("3,000 visitantes al día, proyección (conservador: 2,000)", "3,000 visitors a day, projected (conservative: 2,000)")}</li>
+          <li>{t("Convocatoria internacional en 61 países", "International call across 61 countries")}</li>
+          <li>{t("1.ª edición en mayo de 2026, 9 medios publicaron noticias", "1st edition in May 2026, 9 media outlets published stories")}</li>
+          <li>{t("Inversionistas, compradores, desarrolladores, profesionales y residentes", "Investors, buyers, developers, professionals and residents")}</li>
+        </ul>
+      </div>
+      <footer><span>{draft}</span><span>{CONTACT.email}</span></footer>
+      <img className={s.side} src={photo("beach-bay")} alt="" />
+    </section>,
+    sheet(
+      t("Tres formas de participar", "Three ways to take part"),
+      <>
+        <div className={s.cards}>
+          {LEVELS.map((x) => <div key={x.id}>{l(x.name)}<strong>{x.range}</strong>{l(x.promise)}<ul>{x.points.map((p) => <li key={p[1]}>{l(p)}</li>)}</ul></div>)}
+        </div>
+        <p className={s.small}>{t("USD, sin ITBIS (18 %). Niveles y nombres propuestos sobre los 7 paquetes publicados. Cupos sujetos a disponibilidad.", "USD, excluding ITBIS (18%). Proposed levels and names over the 7 published packages. Subject to availability.")}</p>
+        <h3>{t("Siguiente paso: una conversación corta sobre tu objetivo.", "Next step: a short conversation about your goal.")}</h3>
+        {contact}
+      </>,
+      { tone: s.sand },
+    ),
+  ];
+
   const pages =
-    kind === "prospectus"
+    kind === "summary"
+      ? summary
+      : kind === "prospectus"
       ? [
           cover(t("Dossier de patrocinio", "Sponsorship prospectus"), "beach-bay"),
-          sheet(t("El festival", "The festival"), <><p className={s.big}>{t("Donde la inversión se encuentra con el paraíso.", "Where real estate meets paradise.")}</p><p>{t("Cinco días de propiedades internacionales, negocios, cultura y vida caribeña frente al mar, con entrada general gratis.", "Five days of international property, business, culture and Caribbean life by the sea, with free general admission.")}</p></>, { img: "hero-img_4313-1600" }),
-          sheet(t("La oportunidad comercial", "The commercial opportunity"), <ul className={s.lines}><li>{t("Visibilidad en entrada, escenario, pantallas y playa", "Visibility at the entrance, stage, screens and beach")}</li><li>{t("Contacto directo con compradores e inversionistas", "Direct contact with buyers and investors")}</li><li>{t("Contenido, medios y redes", "Content, media and social")}</li><li>{t("Relaciones con desarrolladores e instituciones", "Relationships with developers and institutions")}</li></ul>, { img: "hero-img_4075-1600", tone: s.sand }),
+          sheet(t("La oportunidad", "The opportunity"), <ul className={s.lines}><li>{t("Visibilidad en entrada, escenario, pantallas y playa", "Visibility at the entrance, stage, screens and beach")}</li><li>{t("Contacto directo con compradores e inversionistas", "Direct contact with buyers and investors")}</li><li>{t("Contenido, medios y redes", "Content, media and social")}</li><li>{t("Relaciones con desarrolladores e instituciones", "Relationships with developers and institutions")}</li></ul>, { img: "hero-img_4075-1600", tone: s.sand }),
           sheet("Las Terrenas, Samaná", <p className={s.big}>{t("Playas abiertas, construcción de baja densidad y una comunidad internacional establecida. A unas 2 h 30 de Santo Domingo y 1 h del aeropuerto El Catey.", "Open beaches, low-density building and an established international community. About 2 h 30 from Santo Domingo and 1 h from El Catey airport.")}</p>, { img: "beach-sail" }),
+          sheet(t("La visión del festival", "The festival’s vision"), <><p className={s.big}>{t("Donde la inversión se encuentra con el paraíso.", "Where real estate meets paradise.")}</p><p>{t("Cinco días de propiedades internacionales, negocios, cultura y vida caribeña frente al mar, con entrada general gratis.", "Five days of international property, business, culture and Caribbean life by the sea, with free general admission.")}</p></>, { img: "hero-img_4313-1600" }),
           sheet(t("Primera edición, mayo 2026", "Previous edition, May 2026"), <><p>{t("9 y 10 de mayo: desarrolladores, agentes, inversionistas e instituciones, con conferencias, paneles, entrevistas y reconocimientos. 9 medios publicaron noticias.", "May 9 and 10: developers, agents, investors and institutions, with talks, panels, interviews and awards. 9 media outlets published stories.")}</p><ul className={s.lines}>{PRESS.slice(2).map((p) => <li key={p.url}>{p.outlet} · {l(p.date)}</li>)}</ul></>, { img: "hero-img_3780-1600", tone: s.sand }),
+          sheet(t("La edición 2027", "The 2027 edition"), <><p className={s.big}>{when}</p><ul className={s.lines}><li>{t("5 días y 60 horas de actividades, entrada general gratis", "5 days and 60 hours of activities, free general entry")}</li><li>{t("Stands inmobiliarios, conferencias, escenario y VIP Lounge", "Property stands, talks, stage and VIP lounge")}</li><li>{t("Música, gastronomía, deporte de playa y 10 países invitados", "Music, food, beach sport and 10 guest countries")}</li></ul></>, { img: "ed1-img_4053-1600" }),
           sheet(t("Público esperado en 2027", "Expected audience in 2027"), audience, { tone: s.deep }),
           sheet(t("Marketing y medios", "Marketing and media reach"), <><p>{t("Canales del festival y convocatoria en 61 países. Todos los paquetes incluyen:", "Festival channels and a call across 61 countries. Every package includes:")}</p><ul className={s.chips}>{["Web", "Instagram", "Facebook", "TikTok", "YouTube", "WhatsApp", "Google Maps", t("Escenario", "Stage"), t("Pantallas", "Screens")].map((x) => <li key={x}>{x}</li>)}</ul><ul className={s.lines}>{BASE_BENEFITS.map((x) => <li key={x[1]}>{l(x)}</li>)}</ul></>, { img: "hero-img_4366-1600" }),
+          sheet(t("Alianzas con nombre propio", "Named partnerships"), <><p>{t("Categorías propuestas, sujetas a aprobación y disponibilidad. Los beneficios se definen con cada empresa.", "Proposed categories, subject to approval and availability. Benefits are defined with each company.")}</p><ul className={s.chips}>{t("Financiero|Inmobiliario|Movilidad|Hospitalidad|Tecnología|Conectividad|Escenario principal|Experiencia VIP|Familia|Turismo|Sostenibilidad|Construcción y desarrollo", "Financial|Real estate|Mobility|Hospitality|Technology|Connectivity|Main stage|VIP experience|Family|Tourism|Sustainability|Construction and development").split("|").map((x) => <li key={x}>{x}</li>)}</ul></>, { tone: s.sand }),
+          sheet(t("Tu marca en el festival", "Your brand at the festival"), <><p>{t("Conceptos ilustrativos de ubicación, no son fotos de una instalación real.", "Illustrative placement concepts, not photos of a real installation.")}</p><div className={s.placements}><Placements lang={lang} /></div></>, { tone: s.sand }),
           sheet(
             t("Comparación de paquetes", "Package comparison"),
             <>
@@ -89,9 +124,9 @@ export default function Documents({ lang, kind }: { lang: Lang; kind: "prospectu
             </>,
             { tone: s.matrix },
           ),
-          sheet(t("Tu marca en el festival", "Your brand at the festival"), <><p>{t("Conceptos ilustrativos de ubicación, no son fotos de una instalación real.", "Illustrative placement concepts, not photos of a real installation.")}</p><div className={s.placements}><Placements lang={lang} /></div></>, { tone: s.sand }),
           sheet(t("Alianzas a medida", "Custom partnerships"), <><div className={s.cards}><div>{t("Reconocimientos", "Awards")}<strong>US$6,000</strong>{t("Patrocinio de reconocimientos.", "Awards sponsorship.")}</div><div>{t("Palco VIP", "VIP box")}<strong>US$10,000</strong>{t("Para 10 personas.", "For 10 people.")}</div><div>{t("A medida", "Tailored")}<strong>{t("A convenir", "To be agreed")}</strong>{t("Según tus objetivos.", "Built around your goals.")}</div></div><h3>{t("Experiencias que puedes patrocinar", "Experiences you can sponsor")}</h3><ul className={s.chips}>{t("Carrera|Voleibol|Deportes acuáticos|Miss Festival|VIP Lounge|Área infantil|Food court|Vehículos|Escenario|Área inmobiliaria", "Race|Volleyball|Water sports|Miss Festival|VIP Lounge|Kids’ area|Food court|Vehicles|Stage|Real estate area").split("|").map((x) => <li key={x}>{x}</li>)}</ul><p>{t("Nos acompañan: ", "Already on board: ")}{PARTNERS.map((p) => p.name).join(", ")}.</p></>, { tone: s.sand }),
-          sheet(t("Hablemos de tu marca.", "Let’s talk about your brand."), <><img className={s.fede} src={`${ASSETS}/fede.webp`} alt="Fede Busquets" />{contact}<h3>{t("Condiciones", "Terms")}</h3>{terms}</>, { tone: s.deep }),
+          sheet(t("Fundador y equipo", "Founder and team"), <div className={s.founder}><p className={s.big}>{t("Fede Busquets preside FEDE Real Estate, la inmobiliaria de Las Terrenas que organiza el festival.", "Fede Busquets leads FEDE Real Estate, the Las Terrenas agency that organises the festival.")}</p><p>{t("Contacto del equipo: Fede Busquets y Digna Pimentel.", "Team contacts: Fede Busquets and Digna Pimentel.")}</p><img className={s.fede} src={`${ASSETS}/fede.webp`} alt="Fede Busquets" /></div>),
+          sheet(t("Siguiente paso: hablemos.", "Next step: let’s talk."), <><ol><li>{t("Escríbenos con tu objetivo.", "Write to us with your goal.")}</li><li>{t("Conversamos y recibes una propuesta escrita.", "We talk and you receive a written proposal.")}</li><li>{t("Con el 50 % queda reservado.", "A 50% deposit books it.")}</li></ol>{contact}<h3>{t("Condiciones", "Terms")}</h3>{terms}</>, { tone: s.deep }),
         ]
       : [
           cover(t("Folleto de expositores", "Exhibitor brochure"), "stand-4-900"),

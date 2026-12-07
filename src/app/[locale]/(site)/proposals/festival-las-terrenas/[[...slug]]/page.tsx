@@ -40,6 +40,7 @@ export function generateStaticParams() {
     ["identity"],
     ["prospectus"],
     ["brochure"],
+    ["summary"],
     ...Object.keys(SITE_PAGES).map((p) => (p ? ["site", p] : ["site"])),
   ];
   return paths.flatMap((slug) => [{ slug }, { slug: ["es", ...slug] }]);
@@ -53,7 +54,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const title = page
     ? `${t(...(page.title as unknown as [string, string]))} | Festival Las Terrenas (${t("borrador", "draft")})`
     : t("Festival Las Terrenas × Well Edge Creative | Propuesta", "Festival Las Terrenas × Well Edge Creative | Proposal");
-  const description = t("Patrocinadores ahora. Visitantes después.", "Sponsors now. Visitors next.");
+  const description = t("Más alianzas. Más oportunidades. Un festival más fuerte.", "More partnerships. More opportunity. A stronger festival.");
   const url = `${SITE_URL}${href(lang, rest.join("/"))}`;
   const image = `${SITE_URL}/proposals/festival-las-terrenas/og.jpg`;
   return {
@@ -72,7 +73,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   let content: React.ReactNode;
   if (rest.length === 0) content = <Proposal lang={lang} />;
   else if (rest[0] === "identity") content = <Identity lang={lang} />;
-  else if (rest[0] === "prospectus" || rest[0] === "brochure") content = <Documents lang={lang} kind={rest[0]} />;
+  else if (rest[0] === "prospectus" || rest[0] === "brochure" || rest[0] === "summary") content = <Documents lang={lang} kind={rest[0]} />;
   else if (rest[0] === "site") {
     const key = (rest[1] ?? "") as SitePage;
     const page = SITE_PAGES[key];

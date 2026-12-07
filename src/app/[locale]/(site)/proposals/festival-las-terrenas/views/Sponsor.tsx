@@ -1,4 +1,4 @@
-import { CONTACT, EXPERIENCE_SPONSORSHIPS, PACKAGES, wa } from "../data";
+import { CONTACT, EXPERIENCE_SPONSORSHIPS, PACKAGES, PRESS, wa } from "../data";
 import { ASSETS, from, photo, pick, type Lang } from "../i18n";
 import Compare from "./Compare";
 import Levels, { levelOption } from "./Levels";
@@ -25,7 +25,7 @@ export default function Sponsor({ lang }: { lang: Lang }) {
     <>
       <Hero
         eyebrow={t("Patrocinios 2027", "Sponsorship 2027")}
-        title={t("Tu marca frente a compradores e inversionistas.", "Your brand in front of buyers and investors.")}
+        title={t("Pon tu marca donde se decide invertir en Samaná.", "Put your brand where Samaná investment decisions are made.")}
         text={t("5 días en la playa de Las Terrenas, del 21 al 25 de enero de 2027. Tres niveles, desde US$1,000.", "5 days on the beach in Las Terrenas, January 21–25, 2027. Three levels, from US$1,000.")}
         img={photo("hero-img_3780-1600")}
         alt={t("Entrega de reconocimientos en la primera edición", "Award ceremony at the first edition")}
@@ -36,10 +36,21 @@ export default function Sponsor({ lang }: { lang: Lang }) {
         </div>
       </Hero>
 
-      <section className={s.section} id="levels">
-        <Head kicker={t("La oferta", "The offer")} title={t("Elige tu nivel", "Choose your level")} text={t("Precios en USD, sin ITBIS (18 %).", "Prices in USD, ITBIS (18%) not included.")} />
-        <Levels lang={lang} onPage />
+      <section className={s.section}>
+        <Head kicker={t("La oportunidad", "The opportunity")} title={t("Cinco días de presencia ante un público que invierte, construye y vive el destino", "Five days in front of people who invest in, build and live the destination")} text={t("Un encuentro inmobiliario internacional en la playa, con entrada gratis, escenario, conferencias, stands y experiencias.", "An international real estate gathering on the beach, with free entry, a stage, talks, stands and experiences.")} />
       </section>
+
+      <section className={s.section}>
+        <Head kicker={t("Con historia", "With a track record")} title={t("La 1.ª edición ya se celebró", "The 1st edition has taken place")} text={t("El 9 y 10 de mayo de 2026 reunió a desarrolladores, agentes, inversionistas e instituciones.", "On May 9 and 10, 2026 it brought together developers, agents, investors and institutions.")} />
+        <p className={s.pressWord}>
+          {t("En la prensa:", "In the press:")}
+          {PRESS.map((p) => (
+            <a key={p.url} href={p.url} target="_blank" rel="noopener noreferrer">{p.outlet}</a>
+          ))}
+        </p>
+      </section>
+
+      <Partners lang={lang} />
 
       <section className={s.dark}>
         <div className={s.inner}>
@@ -55,14 +66,32 @@ export default function Sponsor({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section className={s.section} id="packages">
-        <Head kicker={t("En detalle", "In detail")} title={t("Los 7 paquetes, lado a lado", "All 7 packages side by side")} text={t("Beneficios tal como están publicados.", "Benefits exactly as published.")} />
-        <Compare lang={lang} />
+      <section className={s.section}>
+        <Head kicker={t("Para tu empresa", "For your company")} title={t("Lo que un patrocinio puede hacer por ti", "What a sponsorship can do for you")} />
+        <ul className={s.value}>
+          {([
+            [t("Visibilidad estratégica", "Strategic visibility"), t("Entrada, escenario, pantallas, playa y canales digitales.", "Entrance, stage, screens, beach and digital channels.")],
+            [t("Conversaciones directas", "Direct conversations"), t("Stands y encuentros con compradores e inversionistas.", "Stands and meetings with buyers and investors.")],
+            [t("Autoridad", "Authority"), t("Presentaciones y conferencias, según el nivel.", "Stage slots and talks, depending on the level.")],
+            [t("Relaciones", "Relationships"), t("Pases, palco y atención a tus clientes.", "Passes, box seats and client hospitality.")],
+          ] as const).map(([title, text]) => <li key={title}><strong>{title}</strong><span>{text}</span></li>)}
+        </ul>
+        <p className={s.small}>{t("El festival no garantiza ventas, contactos ni alcance.", "The festival does not guarantee sales, leads or reach.")}</p>
       </section>
 
       <section className={s.section}>
         <Head kicker={t("Dónde se ve tu marca", "Where your brand appears")} title={t("Imagínalo en el festival", "Picture it at the festival")} text={t("Visualizaciones conceptuales. No son entregables confirmados: lo incluido depende del paquete.", "Concept visuals. They are not confirmed deliverables: what is included depends on the package.")} />
         <Placements lang={lang} limit={4} />
+      </section>
+
+      <section className={s.section} id="levels">
+        <Head kicker={t("La oferta", "The offer")} title={t("Elige tu nivel", "Choose your level")} text={t("Precios en USD, sin ITBIS (18 %).", "Prices in USD, ITBIS (18%) not included.")} />
+        <Levels lang={lang} onPage />
+      </section>
+
+      <section className={s.section} id="packages">
+        <Head kicker={t("En detalle", "In detail")} title={t("Los 7 paquetes, lado a lado", "All 7 packages side by side")} text={t("Beneficios tal como están publicados.", "Benefits exactly as published.")} />
+        <Compare lang={lang} />
       </section>
 
       <section className={s.section} id="experiences">
@@ -88,9 +117,16 @@ export default function Sponsor({ lang }: { lang: Lang }) {
         </div>
       </section>
 
+      <section className={s.section}>
+        <Faq
+          items={[
+            [t("¿Qué incluyen todos los paquetes?", "What does every package include?"), t("Logo y página propia en la web, presencia en las redes del festival y en Google Maps.", "Logo and your own page on the website, presence on the festival’s social media and on Google Maps.")],
+            [t("¿Puedo adaptar un paquete?", "Can a package be adapted?"), t("Los beneficios y acciones se ajustan según la categoría de cada marca, sujeto a acuerdo.", "Benefits and brand actions are adjusted to each brand’s category, subject to agreement.")],
+            [t("¿Cuándo se celebra?", "When is the festival?"), t("Del 21 al 25 de enero de 2027 en Playa Punta Popy.", "January 21–25, 2027 at Playa Punta Popy.")],
+          ]}
+        />
+      </section>
       <President lang={lang} />
-
-      <Partners lang={lang} />
 
       <section className={s.section} id="enquiry">
         <div className={s.split}>
@@ -107,15 +143,6 @@ export default function Sponsor({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section className={s.section}>
-        <Faq
-          items={[
-            [t("¿Qué incluyen todos los paquetes?", "What does every package include?"), t("Logo y página propia en la web, presencia en las redes del festival y en Google Maps.", "Logo and your own page on the website, presence on the festival’s social media and on Google Maps.")],
-            [t("¿Puedo adaptar un paquete?", "Can a package be adapted?"), t("Los beneficios y acciones se ajustan según la categoría de cada marca, sujeto a acuerdo.", "Benefits and brand actions are adjusted to each brand’s category, subject to agreement.")],
-            [t("¿Cuándo se celebra?", "When is the festival?"), t("Del 21 al 25 de enero de 2027 en Playa Punta Popy.", "January 21–25, 2027 at Playa Punta Popy.")],
-          ]}
-        />
-      </section>
     </>
   );
 }

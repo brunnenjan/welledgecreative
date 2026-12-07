@@ -20,6 +20,9 @@
 .withPhoto { padding-right: 148mm; }
 .side { position: absolute; top: 0; right: 0; width: 132mm; height: 100%; object-fit: cover; }
 
+.logoSmall { width: 62mm; }
+.cards ul { list-style: disc; padding-left: 5mm; margin-top: 3mm !important; font-size: 11pt; }
+.sheet ol { padding-left: 6mm; }
 .cover { padding: 0; flex-direction: row; }
 .cover > div { width: 148mm; padding: 18mm; display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; }
 .logo { width: 108mm; }
@@ -68,6 +71,13 @@
 .cols li { margin-bottom: 2.5mm; }
 .contact { font-size: 15pt; font-weight: 700; }
 .fede { position: absolute; top: 14mm; right: 18mm; height: 84mm; width: auto; }
+
+.founder { padding-right: 90mm; }
+.founder > p + p { margin-top: 6mm; }
+.one .body { padding-top: 5mm; font-size: 13pt; }
+.doc .one .big { font-size: 21pt; }
+.doc .one .lines li { padding: 2.4mm 0; }
+.one .body > * + * { margin-top: 4mm !important; }
 
 @media print {
   .doc { padding: 0; background: none; }

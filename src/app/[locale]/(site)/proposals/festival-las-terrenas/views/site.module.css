@@ -467,3 +467,21 @@
   .badge { top: auto; bottom: -22px; }
   .site .welcomeText h1 { width: min(68%, 250px); margin-top: 0.8rem; }
 }
+
+/* Home: trust strip and the three ways to take part. */
+.trust { padding: 2.2rem var(--gut); text-align: center; }
+.site .trust p { margin-bottom: 1rem; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--soft); }
+.site .trust ul { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.2rem 3rem; }
+.site .trust img { max-height: 56px; max-width: 140px; object-fit: contain; mix-blend-mode: multiply; }
+.trust a { display: inline-block; margin-top: 1.2rem; font-weight: 800; font-size: 0.9rem; }
+.site section.section > .numbers { border-radius: 22px; }
+.ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+.ways article { display: flex; flex-direction: column; align-items: flex-start; gap: 0.7rem; }
+.site .ways img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 22px; }
+.ways .btn { margin-top: auto; }
+.value { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
+.value li { display: flex; flex-direction: column; gap: 0.5rem; padding-top: 1rem; border-top: 3px solid var(--ocean); }
+.value strong { font-size: 1.15rem; line-height: 1.25; }
+.next { margin: 1.4rem 0 0.4rem !important; padding: 0 0 0 1.2rem !important; list-style: decimal !important; font-size: 0.86rem; color: var(--soft); }
+@media (max-width: 900px) { .value { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px) { .ways, .value { grid-template-columns: 1fr; } .site .ways img { aspect-ratio: 4 / 3; } }

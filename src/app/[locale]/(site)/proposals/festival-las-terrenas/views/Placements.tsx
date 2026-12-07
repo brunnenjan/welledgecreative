@@ -29,9 +29,9 @@ const Wave = ({ y, color }: { y: number; color: string }) => (
 );
 
 /** Concept scenes of where a sponsor's brand could appear. Drawn illustrations over festival photos. */
-export default function Placements({ lang, limit }: { lang: Lang; limit?: number }) {
+export default function Placements({ lang, limit, only, brand: name }: { lang: Lang; limit?: number; only?: string[]; brand?: string }) {
   const t = pick(lang);
-  const brand = t("TU MARCA", "YOUR BRAND");
+  const brand = name ?? t("TU MARCA", "YOUR BRAND");
 
   const scenes: [string, string, React.ReactNode][] = [
     ["entrance", t("Entrada principal", "Main entrance"), (
@@ -130,7 +130,7 @@ export default function Placements({ lang, limit }: { lang: Lang; limit?: number
 
   return (
     <div className={s.placements}>
-      {scenes.slice(0, limit).map(([id, name, art]) => (
+      {scenes.filter(([id]) => !only || only.includes(id)).slice(0, limit).map(([id, name, art]) => (
         <figure key={id}>
           <svg viewBox="0 0 800 500" role="img" aria-label={`${name}: ${t("concepto", "concept")}`}>{art}</svg>
           <figcaption>
