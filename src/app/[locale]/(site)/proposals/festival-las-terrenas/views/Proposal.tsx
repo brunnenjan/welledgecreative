@@ -1,8 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 import type { ReactNode } from "react";
 import { ASSETS, href, photo, pick, site, type Lang } from "../i18n";
-import Placements from "./Placements";
 import Showcase, { Unfold } from "./Showcase";
+import Visuals from "./Visuals";
 import s from "./proposal.module.css";
 
 // Discover, experience, understand, trust, decide. Link-only page, but the repository is public: the two
@@ -116,10 +116,10 @@ export default function Proposal({ lang }: { lang: Lang }) {
         <div className={s.heroText}>
           <p className={s.kicker}>{t("Estimado Fede:", "Dear Fede,")}</p>
           <h1>{t("Más alianzas. Más oportunidades. Un festival más fuerte.", "More partnerships. More opportunity. A stronger festival.")}</h1>
-          <p>{t("Un solo enlace en lugar de explicar cada patrocinio: usted lo envía con un mensaje corto, y la nueva web presenta el festival, los paquetes y los precios en cualquier país.", "One link instead of explaining every sponsorship: you send it with a short message, and the new website presents the festival, the packages and the prices in any country.")}</p>
+          <p>{t("Un enlace que presenta su festival por usted, en cualquier país.", "One link that presents your festival for you, in any country.")}</p>
         </div>
         <div className={s.heroLogo}>
-          <img src={`${ASSETS}/logo.webp`} alt={t("Logo del festival", "Festival logo")} width={1321} height={917} />
+          <img src={`${ASSETS}/logo2.webp`} alt={t("Logo del festival", "Festival logo")} width={1400} height={896} />
         </div>
       </section>
 
@@ -134,7 +134,7 @@ export default function Proposal({ lang }: { lang: Lang }) {
           <figure className={s.after}>
             <figcaption><b>{t("Propuesta", "Proposed")}</b>{t("La nueva portada", "The new homepage")}</figcaption>
             <a href={site(lang)} target="_blank" rel="noopener">
-              <img src={`${ASSETS}/home4-${lang}.webp`} alt={t("Portada propuesta en computadora", "Proposed homepage on desktop")} width={1600} height={1100} loading="lazy" />
+              <img src={`${ASSETS}/home5-${lang}.webp`} alt={t("Portada propuesta en computadora", "Proposed homepage on desktop")} width={1600} height={1100} loading="lazy" />
             </a>
           </figure>
         </div>
@@ -144,7 +144,7 @@ export default function Proposal({ lang }: { lang: Lang }) {
             <figcaption>{t("Hoy", "Today")}</figcaption>
           </figure>
           <figure className={s.after}>
-            <img src={`${ASSETS}/draft7-${lang}.webp`} alt={t("Primera pantalla propuesta en el celular", "Proposed first screen on a phone")} width={1170} height={2532} />
+            <img src={`${ASSETS}/draft8-${lang}.webp`} alt={t("Primera pantalla propuesta en el celular", "Proposed first screen on a phone")} width={1170} height={2532} />
             <figcaption>{t("Propuesta", "Proposed")}</figcaption>
           </figure>
           <ol className={s.shifts}>
@@ -163,34 +163,22 @@ export default function Proposal({ lang }: { lang: Lang }) {
       {/* 3 · The website itself */}
       <section className={s.stage} id="web">
         <h2>{t("Un festival. Tres formas de participar.", "One festival. Three ways to take part.")}</h2>
-        <p>{t("Es interactiva: desplácese, haga clic, cambie de público.", "It is interactive: scroll, click, switch audience.")}</p>
+        <p>{t("Haga clic y explore.", "Click and explore.")}</p>
         <Showcase lang={lang} />
         <p className={s.concept}>{t("Concepto creativo avanzado y no oficial de Well Edge Creative, desarrollado para su evaluación.", "Advanced, unofficial creative concept by Well Edge Creative, developed for your evaluation.")}</p>
       </section>
 
       {/* 4 · What a sponsor gets to see */}
       <section className={s.sponsor} id="patrocinio">
-        {head(t("Para vender", "Made to sell"), t("Cada empresa se ve dentro antes de decidir", "Each company sees itself inside before deciding"))}
-        <div className={s.mocks}>
-          {([
-            [t("TU BANCO", "YOUR BANK"), "stage"],
-            [t("TU MARCA AUTO", "YOUR CAR BRAND"), "flags"],
-            [t("TU HOTEL", "YOUR HOTEL"), "lounge"],
-            [t("TU PROYECTO", "YOUR PROJECT"), "entrance"],
-          ] as const).map(([brand, scene]) => (
-            <div key={scene}><Placements lang={lang} brand={brand} only={[scene]} /></div>
-          ))}
-        </div>
+        {head(t("Para vender", "Made to sell"), t("Su patrocinador se ve dentro", "Your sponsor sees itself inside"))}
+        <Visuals lang={lang} />
+        <p className={s.status}>{t("Visualizaciones conceptuales.", "Concept visuals.")}</p>
         <div className={s.tiles}>
           {([
-            [`${ASSETS}/web7-sponsor-${lang}.webp`, site(lang, "sponsor"), t("Página para patrocinadores", "Sponsor page")],
-            [`${ASSETS}/packages3-${lang}.webp`, site(lang, "sponsor", "packages"), t("Los 7 paquetes, comparados", "All 7 packages compared")],
-            [`${ASSETS}/web8-queen-${lang}.webp`, site(lang, "queen"), t("Casting de la Reina", "Queen casting")],
-            [`${ASSETS}/web8-programme-${lang}.webp`, site(lang, "programme"), t("Programa", "Programme")],
-            [`${ASSETS}/cover3-prospectus-${lang}.webp`, `${ASSETS}/prospectus-${lang}.pdf`, t("Dossier de patrocinio", "Sponsorship prospectus")],
-            [`${ASSETS}/cover3-summary-${lang}.webp`, `${ASSETS}/summary-${lang}.pdf`, t("Resumen de 2 páginas", "2 page summary")],
-            [`${ASSETS}/cover3-brochure-${lang}.webp`, `${ASSETS}/brochure-${lang}.pdf`, t("Folleto de expositores", "Exhibitor brochure")],
-            [`${ASSETS}/identity3-${lang}.webp`, href(lang, "identity"), t("Identidad visual", "Visual identity")],
+            [`${ASSETS}/web9-sponsor-${lang}.webp`, site(lang, "sponsor"), t("Página para patrocinadores", "Sponsor page")],
+            [`${ASSETS}/cover4-prospectus-${lang}.webp`, `${ASSETS}/prospectus-${lang}.pdf`, t("Dossier de patrocinio", "Sponsorship prospectus")],
+            [`${ASSETS}/cover4-brochure-${lang}.webp`, `${ASSETS}/brochure-${lang}.pdf`, t("Folleto de expositores", "Exhibitor brochure")],
+            [`${ASSETS}/identity4-${lang}.webp`, href(lang, "identity"), t("Identidad visual", "Visual identity")],
           ] as const).map(([img, to, name]) => (
             <a key={name} href={to} target="_blank" rel="noopener">
               <img src={img} alt="" loading="lazy" />
@@ -198,8 +186,7 @@ export default function Proposal({ lang }: { lang: Lang }) {
             </a>
           ))}
         </div>
-        <p className={s.kitLink}><a className={s.button} href={href(lang, "kit")} target="_blank" rel="noopener">{t("Abrir el kit de ventas: mensajes y gráficas listas", "Open the sales kit: ready messages and graphics")}</a></p>
-        <p className={s.status}>{t("Todo lo anterior ya está en borrador. Los conceptos por empresa, el seguimiento de contactos y la publicación oficial son propuestos.", "Everything above is already drafted. Company mockups, lead management and the official launch are proposed.")}</p>
+        <p className={s.links}><a href={href(lang, "kit")} target="_blank" rel="noopener">{t("Abrir el kit de ventas: mensajes y gráficas listas", "Open the sales kit: ready messages and graphics")}</a></p>
       </section>
 
       {/* 5 · The partnership */}
@@ -212,7 +199,7 @@ export default function Proposal({ lang }: { lang: Lang }) {
             <p className={s.price}>US$5,500</p>
             <p className={s.terms}>{t("Precio fijo del proyecto. Sin comisión.", "Fixed project fee. No performance fee.")}</p>
             <ul>{items("Reestructuración y rediseño de la web, en español e inglés|Refinamiento de la identidad de marca|Experiencia dedicada al patrocinio|Recorridos para expositores y visitantes|Presentación de los paquetes|Kit de ventas: mensajes, gráficas y dossiers|Mejoras para captar consultas|Preparación del lanzamiento y control de calidad", "Website restructuring and redesign, in Spanish and English|Brand identity refinement|Dedicated sponsorship experience|Exhibitor and visitor journeys|Sponsorship package presentation|Sales kit: messages, graphics and prospectuses|Lead generation improvements|Launch preparation and quality assurance")}</ul>
-            <p className={s.fit}>{t("Para quien prefiere un costo totalmente previsible. El proyecto termina con el lanzamiento.", "For full cost predictability. The project ends with the launch.")}</p>
+            <p className={s.fit}>{t("Costo fijo. Termina con el lanzamiento.", "Fixed cost. Ends with the launch.")}</p>
           </article>
           <article className={s.preferred}>
             <p className={s.mark}>{t("Opción B · Nuestra recomendación", "Option B · Our recommendation")}</p>
@@ -223,7 +210,7 @@ export default function Proposal({ lang }: { lang: Lang }) {
             <ul>{items("Optimización digital y de la marca|Experiencias para patrocinadores y expositores|Estrategia de captación de patrocinadores|Plan de acción de seis semanas|Kit de ventas y materiales de presentación|Conceptos reutilizables para visualizar a cada patrocinador", "Digital and visual brand optimisation|Sponsorship and exhibitor experiences|Sponsorship acquisition strategy|Six week commercial action plan|Sales kit and presentation materials|Reusable concepts to visualise each sponsor")}</ul>
             <h4>{t("Acompañamiento durante seis semanas", "Six weeks of ongoing support")}</h4>
             <ul>{items("Una sesión de revisión estratégica por semana, hasta 60 minutos (máximo seis)|Apoyo creativo y de comunicación comercial: hasta 2 horas por semana, sin acumular", "One strategic review session a week, up to 60 minutes (six at most)|Creative and commercial communication support: up to 2 hours a week, no carry-over")}</ul>
-            <p className={s.fit}>{t("Menor compromiso inicial, y una parte de nuestra remuneración depende de resultados cobrados.", "A lower initial commitment, with part of our fee tied to revenue received.")}</p>
+            <p className={s.fit}>{t("Menos al inicio. Parte depende de lo cobrado.", "Less up front. Part depends on money received.")}</p>
           </article>
         </div>
 
@@ -245,7 +232,7 @@ export default function Proposal({ lang }: { lang: Lang }) {
         <img className={s.signLogo} src="/proposals/festival-las-terrenas/welledge-light.webp" alt="Well Edge Creative" width={900} height={326} />
         <div className={s.letter}>
           <div>
-            <p>{t("Fede, usted ya reunió a un sector entero en una playa. Confío en este concepto y me gustaría desarrollarlo con usted como su socio creativo y comercial, con la opción B.", "Fede, you have already brought a whole sector together on a beach. I believe in this concept and would like to develop it with you as your creative and commercial partner, through option B.")}</p>
+            <p>{t("Fede, usted ya reunió a un sector entero en una playa. Me gustaría desarrollar esto con usted, con la opción B.", "Fede, you have already brought a whole sector together on a beach. I would like to build this with you, through option B.")}</p>
             <p className={s.sign}>Jan Brunnenkant</p>
           </div>
           <div>

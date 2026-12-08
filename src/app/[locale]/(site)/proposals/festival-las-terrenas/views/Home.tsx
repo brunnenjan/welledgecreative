@@ -34,7 +34,7 @@ export default function Home({ lang }: { lang: Lang }) {
       <section className={s.welcome}>
         <div className={s.welcomeText}>
           <h1>
-            <img src={`${ASSETS}/logo.webp`} alt={t("2.º Festival Internacional Inmobiliario de Las Terrenas, Samaná", "2nd Las Terrenas International Real Estate Festival, Samaná")} width={1321} height={917} />
+            <img src={`${ASSETS}/logo2.webp`} alt={t("2.º Festival Internacional Inmobiliario de Las Terrenas, Samaná", "2nd Las Terrenas International Real Estate Festival, Samaná")} width={1400} height={896} />
           </h1>
           <p className={s.hello}>{t("¡Te esperamos en la playa!", "Meet us on the beach!")}</p>
           <p className={s.when}>{t("21 – 25 de enero 2027 · Playa Punta Popy", "January 21 – 25, 2027 · Playa Punta Popy")}</p>

@@ -18,7 +18,7 @@ export default function Benefits({ lang, proof }: { lang: Lang; proof?: boolean 
 
   return (
     <section className={s.section} id="benefits">
-      <Head kicker={t("Patrocinio", "Sponsorship")} title={t("Qué recibes como patrocinador", "What you get as a sponsor")} text={t("Tu marca ante compradores, inversionistas y visitantes, en internet y en la playa.", "Your brand in front of buyers, investors and visitors, online and on the beach.")} />
+      <Head kicker={t("Patrocinio", "Sponsorship")} title={t("Qué recibes como patrocinador", "What you get as a sponsor")} />
       <ol className={s.benefits}>
         {items.map(([title, text, price]) => (
           <li key={title}>

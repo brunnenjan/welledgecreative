@@ -10,10 +10,10 @@ export default function Showcase({ lang }: { lang: Lang }) {
   const t = pick(lang);
   const [page, setPage] = useState("");
   const pages: [string, string, string][] = [
-    ["", t("Inicio", "Homepage"), t("El festival completo y sus tres entradas.", "The whole festival and its three ways in.")],
-    ["visit", t("Visita", "Visit"), t("El visitante descubre el programa y se registra.", "Visitors discover the programme and register.")],
-    ["exhibit", t("Expón", "Exhibit"), t("El expositor ve tamaños y precios y pide su stand.", "Exhibitors see sizes and prices and request a stand.")],
-    ["sponsor", t("Patrocina", "Sponsor"), t("El patrocinador compara paquetes y pide una propuesta.", "Sponsors compare packages and request a proposal.")],
+    ["", t("Inicio", "Homepage"), t("El festival completo.", "The whole festival.")],
+    ["visit", t("Visita", "Visit"), t("Programa y registro.", "Programme and registration.")],
+    ["exhibit", t("Expón", "Exhibit"), t("Stands, precios y solicitud.", "Stands, prices and request.")],
+    ["sponsor", t("Patrocina", "Sponsor"), t("Paquetes y propuesta.", "Packages and proposal.")],
   ];
   const src = site(lang, page);
   const [, name, note] = pages.find(([id]) => id === page)!;

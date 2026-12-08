@@ -81,7 +81,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     ? t("Propiedades, negocios, música y playa. 21–25 de enero de 2027, Playa Punta Popy. Entrada gratis.", "Property, business, music and beach. January 21–25, 2027, Playa Punta Popy. Free entry.")
     : t("Más alianzas. Más oportunidades. Un festival más fuerte.", "More partnerships. More opportunity. A stronger festival.");
   const url = `${SITE_URL}${href(lang, rest.join("/"))}`;
-  const image = `${SITE_URL}/proposals/festival-las-terrenas/og.jpg`;
+  const image = `${SITE_URL}/proposals/festival-las-terrenas/og2.jpg`;
   return {
     title,
     description,

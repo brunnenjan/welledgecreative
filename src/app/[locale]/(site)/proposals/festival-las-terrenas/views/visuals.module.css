@@ -1,0 +1,4 @@
+.visuals { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+.visuals img { display: block; width: 100%; height: auto; border-radius: 18px; }
+.visuals img:first-child { grid-column: 1 / -1; }
+@media (max-width: 600px) { .visuals { gap: 0.5rem; } .visuals img { border-radius: 10px; } }

@@ -6,10 +6,10 @@ import Compare from "./Compare";
 import Gallery from "./Gallery";
 import Levels, { levelOption } from "./Levels";
 import Lead, { Choose } from "./Lead";
-import Placements from "./Placements";
 import Sectors from "./Sectors";
 import Share from "./Share";
 import President from "./President";
+import Visuals from "./Visuals";
 import { Faq, Head, Hero, Partners, Terms } from "./ui";
 import s from "./site.module.css";
 
@@ -99,11 +99,11 @@ export default function Sponsor({ lang }: { lang: Lang }) {
 
       <section className={s.section}>
         <Head kicker={t("Dónde se ve tu marca", "Where your brand appears")} title={t("Imagínalo en el festival", "Picture it at the festival")} text={t("Visualizaciones conceptuales. Lo incluido depende del paquete.", "Concept visuals. What is included depends on the package.")} />
-        <div className={s.three}><Placements lang={lang} only={["entrance", "flags", "lounge"]} /></div>
+        <Visuals lang={lang} />
       </section>
 
       <section className={s.section} id="sector">
-        <Head kicker={t("Tu sector", "Your sector")} title={t("Encuentra tu lugar en el festival", "Find your place at the festival")} text={t("Elige tu tipo de empresa. Visualizaciones conceptuales, no entregables confirmados.", "Choose your kind of business. Concept visuals, not confirmed deliverables.")} />
+        <Head kicker={t("Tu sector", "Your sector")} title={t("Encuentra tu lugar en el festival", "Find your place at the festival")} />
         <Sectors lang={lang} />
       </section>
 
@@ -145,7 +145,7 @@ export default function Sponsor({ lang }: { lang: Lang }) {
       <President lang={lang} />
 
       <section className={s.section} id="documents">
-        <Head kicker={t("Para decidir en equipo", "To decide as a team")} title={t("Llévalo a tu equipo", "Take it to your team")} text={t("Todo lo necesario para dirección, marketing o finanzas, sin tener que explicarlo.", "Everything management, marketing or finance need, with no explaining required.")} />
+        <Head kicker={t("Para decidir en equipo", "To decide as a team")} title={t("Llévalo a tu equipo", "Take it to your team")} />
         <ul className={s.docs}>
           {([
             [`${ASSETS}/summary-${doc}.pdf`, t("Resumen ejecutivo", "Executive overview"), english ? t("2 páginas, en inglés", "2 pages, in English") : t("2 páginas", "2 pages")],

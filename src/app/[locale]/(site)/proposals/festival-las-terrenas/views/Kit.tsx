@@ -54,8 +54,8 @@ export default function Kit({ lang }: { lang: Lang }) {
       <h2>{t("Gráficas para compartir", "Shareable graphics")}</h2>
       <div className={s.graphics}>
         {([
-          [`share-square-${lang}.jpg`, t("Cuadrada · WhatsApp e Instagram", "Square · WhatsApp and Instagram")],
-          [`share-wide-${lang}.jpg`, t("Horizontal · LinkedIn y correo", "Wide · LinkedIn and email")],
+          [`share3-square-${lang}.jpg`, t("Cuadrada · WhatsApp e Instagram", "Square · WhatsApp and Instagram")],
+          [`share3-wide-${lang}.jpg`, t("Horizontal · LinkedIn y correo", "Wide · LinkedIn and email")],
         ] as const).map(([file, name]) => (
           <figure key={file}>
             <img src={`${ASSETS}/${file}`} alt={name} />

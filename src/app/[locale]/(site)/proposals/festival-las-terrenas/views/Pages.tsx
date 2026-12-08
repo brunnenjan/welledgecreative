@@ -141,7 +141,7 @@ export function About({ lang }: { lang: Lang }) {
           ))}
         </ul>
         <div className={s.actions}>
-          <a className={`${s.btn} ${s.ghost}`} href={`${ASSETS}/logo.png`} download>{t("Descargar logo (PNG)", "Download logo (PNG)")}</a>
+          <a className={`${s.btn} ${s.ghost}`} href={`${ASSETS}/logo2.png`} download>{t("Descargar logo (PNG)", "Download logo (PNG)")}</a>
           <a className={`${s.btn} ${s.ghost}`} href={CONTACT.instagram}>{t("Fotos y reels en Instagram", "Photos and reels on Instagram")}</a>
         </div>
       </section>

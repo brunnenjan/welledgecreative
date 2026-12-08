@@ -56,6 +56,16 @@ export default function Compare({ lang }: { lang: Lang }) {
               </tr>
             ))}
           </tbody>
+          <tfoot>
+            <tr>
+              <td />
+              {visible.map((p) => (
+                <td key={p.n}>
+                  <Choose className={s.textLink} value={`${word} ${p.n} (${p.price})`} label={t("Me interesa →", "I’m interested →")} />
+                </td>
+              ))}
+            </tr>
+          </tfoot>
         </table>
       </div>
       <p className={s.small}>
