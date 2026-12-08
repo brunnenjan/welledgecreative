@@ -92,13 +92,10 @@
 .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem 1.4rem; }
 .page .tiles img { display: block; width: 100%; aspect-ratio: 16 / 11; object-fit: cover; object-position: left top; border-radius: 12px; background: #fff; box-shadow: 0 10px 24px rgba(3, 40, 44, 0.14); }
 .tiles strong { display: block; margin-top: 0.7rem; font-size: 0.88rem; line-height: 1.3; }
-.status { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2.5rem; font-size: 0.92rem; color: var(--soft); }
-.status p { padding-top: 0.9rem; border-top: 3px solid var(--turq); }
-.status p:last-child { border-color: var(--orange); }
-.status b { color: var(--ocean); }
+.status { max-width: 46rem; margin-top: 2.5rem; font-size: 0.92rem; color: var(--soft); }
 
 /* 7 · Timeline */
-.timeline { display: grid; grid-template-columns: repeat(6, 1fr); }
+.timeline { display: grid; grid-template-columns: repeat(3, 1fr); }
 .timeline li { position: relative; padding: 1.8rem 1rem 0 0; border-top: 3px solid var(--ocean); }
 .timeline li::before { content: ""; position: absolute; top: -10px; left: 0; width: 17px; height: 17px; border-radius: 50%; background: var(--orange); }
 .timeline span { display: block; font-size: 0.8rem; font-weight: 800; color: #b3470a; }
@@ -168,7 +165,7 @@
   .window { display: none; }
   .compare { grid-template-columns: 1fr 1fr; }
   .shifts { grid-column: 1 / -1; }
-  .assets, .pairing, .models, .status, .columns, .weeks { grid-template-columns: 1fr; }
+  .assets, .pairing, .models, .columns, .weeks { grid-template-columns: 1fr; }
   .trio { grid-template-columns: 1fr; max-width: 26rem; margin: 0 auto; }
   .page .trio img { border-radius: 16px; }
   .case { flex-direction: column; align-items: flex-start; }
@@ -185,7 +182,8 @@
   .table td::before { content: attr(data-label) ": "; font-weight: 800; color: var(--ocean); }
 }
 @media (max-width: 560px) {
-  .path, .timeline { grid-template-columns: 1fr 1fr; }
+  .path { grid-template-columns: 1fr 1fr; }
+  .timeline { grid-template-columns: 1fr; }
   .tiles { grid-template-columns: 1fr 1fr; }
   .top span { font-size: 0.78rem; }
 }

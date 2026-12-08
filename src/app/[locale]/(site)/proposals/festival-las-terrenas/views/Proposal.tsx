@@ -89,10 +89,9 @@ export default function Proposal({ lang }: { lang: Lang }) {
 
 
   const nav: [string, string][] = [
-    ["web", t("La web", "Website")],
     ["cambio", t("Antes y después", "Before and after")],
-    ["patrocinio", t("Patrocinio", "Sponsorship")],
-    ["plan", t("Plan", "Plan")],
+    ["web", t("La web", "Website")],
+    ["patrocinio", t("Materiales", "Materials")],
     ["inversion", t("Inversión", "Investment")],
   ];
 
@@ -118,25 +117,13 @@ export default function Proposal({ lang }: { lang: Lang }) {
           <p className={s.kicker}>{t("Estimado Fede:", "Dear Fede,")}</p>
           <h1>{t("Más alianzas. Más oportunidades. Un festival más fuerte.", "More partnerships. More opportunity. A stronger festival.")}</h1>
           <p>{t("Un solo enlace en lugar de explicar cada patrocinio: usted lo envía con un mensaje corto, y la nueva web presenta el festival, los paquetes y los precios en cualquier país.", "One link instead of explaining every sponsorship: you send it with a short message, and the new website presents the festival, the packages and the prices in any country.")}</p>
-          <div className={s.actions}>
-            <a className={s.button} href="#web">{t("Descubra la nueva web", "Discover the new website")}</a>
-            <a className={`${s.button} ${s.ghost}`} href="#estrategia">{t("Explore la estrategia", "Explore the strategy")}</a>
-          </div>
         </div>
         <div className={s.heroLogo}>
           <img src={`${ASSETS}/logo.webp`} alt={t("Logo del festival", "Festival logo")} width={1321} height={917} />
         </div>
       </section>
 
-      {/* 2 · The website itself */}
-      <section className={s.stage} id="web">
-        <h2>{t("Su festival, presentado de nuevo.", "Your festival, presented anew.")}</h2>
-        <p>{t("Es interactiva: desplácese, haga clic, cambie de público.", "It is interactive: scroll, click, switch audience.")}</p>
-        <Showcase lang={lang} />
-        <p className={s.concept}>{t("Concepto creativo avanzado y no oficial de Well Edge Creative, desarrollado para su evaluación.", "Advanced, unofficial creative concept by Well Edge Creative, developed for your evaluation.")}</p>
-      </section>
-
-      {/* 3 · Before and after: the same screens, side by side */}
+      {/* 2 · Before and after: the same screens, side by side */}
       <section className={s.change} id="cambio">
         {head(t("Antes y después", "Before and after"), t("El mismo festival, mucho más claro", "The same festival, far clearer"))}
         <div className={s.pairs}>
@@ -165,7 +152,6 @@ export default function Proposal({ lang }: { lang: Lang }) {
               [t("Un mensaje para todos", "One message for everyone"), t("Un camino para cada público", "A path for each audience")],
               [t("Mucha información a la vez", "A lot of information at once"), t("Lo esencial primero, el detalle a un clic", "Essentials first, detail one click away")],
               [t("Siete paquetes difíciles de comparar", "Seven packages that are hard to compare"), t("Tres niveles y una tabla clara", "Three levels and one clear table")],
-              [t("WhatsApp para cualquier cosa", "WhatsApp for everything"), t("Una acción clara según lo que se busca", "A clear action for what you came for")],
             ] as const).map(([before, after]) => (
               <li key={before}><span>{before}</span><strong>{after}</strong></li>
             ))}
@@ -174,51 +160,17 @@ export default function Proposal({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* 4 · Three audiences */}
-      <section className={s.audiences} id="estrategia">
-        {head(t("La estrategia", "The strategy"), t("Un festival. Tres públicos. Tres caminos claros.", "One festival. Three audiences. Three clear journeys."))}
-        <div className={s.trio}>
-          {([
-            ["ed1-img_4163-1600", "sponsor", t("Patrocinadores", "Sponsors"), t("Descubren la oportunidad y piden una propuesta.", "Discover the opportunity and request a partnership proposal.")],
-            ["ed1-img_4116-1600", "exhibit", t("Expositores", "Exhibitors"), t("Entienden el valor y solicitan su espacio.", "Understand the value and request exhibition space.")],
-            ["dest-beach-aerial-s", "visit", t("Visitantes", "Visitors"), t("Exploran el festival y se registran en un paso.", "Explore the festival and register easily.")],
-          ] as const).map(([img, page, who, what]) => (
-            <a key={page} href={site(lang, page)} target="_blank" rel="noopener">
-              <img src={photo(img)} alt="" loading="lazy" />
-              <h3>{who} →</h3>
-              <p>{what}</p>
-            </a>
-          ))}
-        </div>
-        <div className={s.platform}>
-          <h3>{t("No es otra web. Es su plataforma de ventas.", "Not another website. Your sales platform.")}</h3>
-          <p>{t("Su red abre la puerta. La web presenta. Los materiales circulan. La consulta muestra quién está interesado. Usted entra cuando vale la pena.", "Your network opens the door. The website presents. The materials travel. The enquiry shows who is interested. You step in when it is worth it.")}</p>
-          <ol className={s.flow}>
-            {list("Distribución|Página comercial|Exploración propia|Consulta|Conversación|Acuerdo|Pago", "Distribution|Sales page|Self-service|Enquiry|Conversation|Agreement|Payment").map((x) => <li key={x}>{x}</li>)}
-          </ol>
-          <Unfold to="roles">{t("Ver quién hace qué →", "See who does what →")}</Unfold>
-        </div>
+      {/* 3 · The website itself */}
+      <section className={s.stage} id="web">
+        <h2>{t("Su festival, presentado de nuevo.", "Your festival, presented anew.")}</h2>
+        <p>{t("Es interactiva: desplácese, haga clic, cambie de público.", "It is interactive: scroll, click, switch audience.")}</p>
+        <Showcase lang={lang} />
+        <p className={s.concept}>{t("Concepto creativo avanzado y no oficial de Well Edge Creative, desarrollado para su evaluación.", "Advanced, unofficial creative concept by Well Edge Creative, developed for your evaluation.")}</p>
       </section>
 
-      {/* 5 · Sponsorship, the central argument */}
+      {/* 4 · What a sponsor gets to see */}
       <section className={s.sponsor} id="patrocinio">
-        {head(t("El corazón comercial", "The commercial core"), t("Que un patrocinador entienda, confíe y dé el paso", "So a sponsor understands, trusts and takes the step"), t("Usted comparte la página y ella explica, incluso a quien nunca ha oído de Las Terrenas: destino, primera edición, doce sectores, paquetes, dossier y consulta. La consulta llega con el paquete elegido.", "You share the page and it does the explaining, even to someone who has never heard of Las Terrenas: destination, first edition, twelve sectors, packages, prospectus and enquiry. The enquiry arrives with the chosen package."))}
-        <ol className={s.path}>
-          {list("Entiende la oportunidad|Reconoce al público|Compara opciones|Se ve en el festival|Confía|Habla con ustedes", "Understands the opportunity|Recognises the audience|Compares options|Sees itself there|Trusts|Talks to you").map((x) => <li key={x}>{x}</li>)}
-        </ol>
-        <div className={s.assets}>
-          {([
-            [`${ASSETS}/web7-sponsor-${lang}.webp`, site(lang, "sponsor"), t("Página para patrocinadores", "Sponsor landing page")],
-            [`${ASSETS}/packages3-${lang}.webp`, site(lang, "sponsor", "packages"), t("Los 7 paquetes, comparados", "All 7 packages compared")],
-            [`${ASSETS}/cover3-prospectus-${lang}.webp`, `${ASSETS}/prospectus-${lang}.pdf`, t("Dossier de patrocinio", "Sponsorship prospectus")],
-          ] as const).map(([img, to, name]) => (
-            <a key={name} href={to} target="_blank" rel="noopener">
-              <img src={img} alt="" loading="lazy" />
-              <strong>{name} →</strong>
-            </a>
-          ))}
-        </div>
-        <h3 className={s.sub}>{t("Cada empresa se ve dentro antes de decidir", "Each company sees itself inside before deciding")}</h3>
+        {head(t("Para vender", "Made to sell"), t("Cada empresa se ve dentro antes de decidir", "Each company sees itself inside before deciding"))}
         <div className={s.mocks}>
           {([
             [t("TU BANCO", "YOUR BANK"), "stage"],
@@ -229,28 +181,16 @@ export default function Proposal({ lang }: { lang: Lang }) {
             <div key={scene}><Placements lang={lang} brand={brand} only={[scene]} /></div>
           ))}
         </div>
-        <div className={s.case}>
-          <strong>US$12,000</strong>
-          <div>
-            <p>{t("Eso aporta un solo Aliado Plata adicional. Un Aliado Presentador, US$38,000.", "That is what a single additional Silver Partner brings. A Presenting Partner, US$38,000.")}</p>
-            <small>{t("Precios publicados, sin ITBIS. Son ingresos, no ganancia, y ninguna venta está garantizada. La web no financia el festival por sí sola: hace más fácil el trabajo comercial que ya hacen.", "Published prices, excluding ITBIS. This is revenue, not profit, and no sale is guaranteed. A website does not fund the festival on its own: it makes your sales work easier.")}</small>
-          </div>
-        </div>
-      </section>
-
-      {/* 6 · One coherent system */}
-      <section className={s.system}>
-        {head(t("Todo conectado", "All connected"), t("Una sola marca, en cada pieza", "One brand in every piece"))}
         <div className={s.tiles}>
           {([
-            [`${ASSETS}/home4-${lang}.webp`, site(lang), t("Web del festival", "Festival website"), true],
-            [`${ASSETS}/web7-exhibit-${lang}.webp`, site(lang, "exhibit"), t("Expositores", "Exhibitor experience"), true],
-            [`${ASSETS}/web7-visit-${lang}.webp`, site(lang, "visit"), t("Visitantes", "Visitor experience"), true],
-            [`${ASSETS}/web8-queen-${lang}.webp`, site(lang, "queen"), t("Casting de la Reina", "Queen casting"), true],
-            [`${ASSETS}/web8-programme-${lang}.webp`, site(lang, "programme"), t("Programa", "Programme"), true],
-            [`${ASSETS}/identity3-${lang}.webp`, href(lang, "identity"), t("Identidad visual", "Visual identity"), true],
-            [`${ASSETS}/cover3-summary-${lang}.webp`, `${ASSETS}/summary-${lang}.pdf`, t("Resumen de 2 páginas", "2 page summary"), true],
-            [`${ASSETS}/cover3-brochure-${lang}.webp`, `${ASSETS}/brochure-${lang}.pdf`, t("Folleto de expositores", "Exhibitor brochure"), true],
+            [`${ASSETS}/web7-sponsor-${lang}.webp`, site(lang, "sponsor"), t("Página para patrocinadores", "Sponsor page")],
+            [`${ASSETS}/packages3-${lang}.webp`, site(lang, "sponsor", "packages"), t("Los 7 paquetes, comparados", "All 7 packages compared")],
+            [`${ASSETS}/web8-queen-${lang}.webp`, site(lang, "queen"), t("Casting de la Reina", "Queen casting")],
+            [`${ASSETS}/web8-programme-${lang}.webp`, site(lang, "programme"), t("Programa", "Programme")],
+            [`${ASSETS}/cover3-prospectus-${lang}.webp`, `${ASSETS}/prospectus-${lang}.pdf`, t("Dossier de patrocinio", "Sponsorship prospectus")],
+            [`${ASSETS}/cover3-summary-${lang}.webp`, `${ASSETS}/summary-${lang}.pdf`, t("Resumen de 2 páginas", "2 page summary")],
+            [`${ASSETS}/cover3-brochure-${lang}.webp`, `${ASSETS}/brochure-${lang}.pdf`, t("Folleto de expositores", "Exhibitor brochure")],
+            [`${ASSETS}/identity3-${lang}.webp`, href(lang, "identity"), t("Identidad visual", "Visual identity")],
           ] as const).map(([img, to, name]) => (
             <a key={name} href={to} target="_blank" rel="noopener">
               <img src={img} alt="" loading="lazy" />
@@ -258,55 +198,13 @@ export default function Proposal({ lang }: { lang: Lang }) {
             </a>
           ))}
         </div>
-        <h3 className={s.sub}>{t("Lo que la nueva web ya hace", "What the new website already does")}</h3>
-        <ul className={s.functions}>
-          {([
-            [t("Consultas con paquete elegido", "Enquiries with the chosen package"), t("El mensaje se abre escrito en WhatsApp o correo.", "The message opens ready written in WhatsApp or email.")],
-            [t("Registro de visitantes", "Visitor registration"), t("Directo a su Eventbrite y su formulario.", "Straight to your Eventbrite and your form.")],
-            [t("Casting de la Reina", "Queen casting"), t("Requisitos, fechas y acceso a la inscripción oficial.", "Requirements, dates and a way into the official application.")],
-            [t("Una página por público", "A page for each audience"), t("Patrocinadores, expositores y visitantes, cada una con su enlace y vista previa.", "Sponsors, exhibitors and visitors, each with its own link and preview.")],
-            [t("Pensada para el celular", "Built for the phone"), t("Un botón fijo con la acción de cada página.", "A fixed button with the action of each page.")],
-            [t("Seis idiomas", "Six languages"), t("Español e inglés incluidos; los demás son un borrador sin revisar.", "Spanish and English included; the others are an unproofread draft.")],
-          ] as const).map(([name, text]) => (
-            <li key={name}><strong>{name}</strong><span>{text}</span></li>
-          ))}
-        </ul>
         <p className={s.kitLink}><a className={s.button} href={href(lang, "kit")} target="_blank" rel="noopener">{t("Abrir el kit de ventas: mensajes y gráficas listas", "Open the sales kit: ready messages and graphics")}</a></p>
-        <div className={s.status}>
-          <p><b>{t("Ya está en borrador:", "Already drafted:")}</b> {t("web, página de patrocinio, expositores, visitantes, casting de la Reina, identidad, dossier, resumen, folleto y conceptos de ubicación.", "website, sponsor page, exhibitor and visitor pages, Queen casting, identity, prospectus, summary, brochure and placement concepts.")}</p>
-          <p><b>{t("Propuesto:", "Proposed:")}</b> {t("conceptos personalizados por empresa, seguimiento de contactos y la publicación oficial.", "mockups tailored per company, lead management and the official launch.")}</p>
-        </div>
+        <p className={s.status}>{t("Todo lo anterior ya está en borrador. Los conceptos por empresa, el seguimiento de contactos y la publicación oficial son propuestos.", "Everything above is already drafted. Company mockups, lead management and the official launch are proposed.")}</p>
       </section>
 
-      {/* 7 · Six weeks */}
-      <section className={s.plan} id="plan">
-        {head(t("Seis semanas", "Six weeks"), t("Primero se publica y se envía", "Publish and send first"))}
-        <ol className={s.timeline}>
-          {([
-            [t("7 – 13 dic", "Dec 7 – 13"), t("Aprobar, publicar y enviar a su red", "Approve, publish and send to your network")],
-            [t("14 – 20 dic", "Dec 14 – 20"), t("Socios, asociaciones y primeras conversaciones", "Partners, associations and first conversations")],
-            [t("21 – 27 dic", "Dec 21 – 27"), t("Feriados: seguimiento ligero y empresas locales", "Holidays: light follow-up and local businesses")],
-            [t("28 dic – 3 ene", "Dec 28 – Jan 3"), t("Preparar decisiones: las empresas aprueban despacio", "Prepare decisions: companies approve slowly")],
-            [t("4 – 10 ene", "Jan 4 – 10"), t("Acuerdos y pagos antes de producir", "Agreements and payments before production")],
-            [t("11 – 20 ene", "Jan 11 – 20"), t("Activar lo vendido y preparar el evento", "Activate what was sold and prepare the event")],
-          ] as const).map(([when, what]) => (
-            <li key={when}><span>{when}</span><strong>{what}</strong></li>
-          ))}
-        </ol>
-        <p className={s.links}>
-          <Unfold to="plan-detalle">{t("Plan detallado →", "Detailed plan →")}</Unfold>
-          <Unfold to="captacion">{t("A quién y cómo →", "Who and how →")}</Unfold>
-          <Unfold to="alianzas">{t("Ideas de alianza →", "Partnership ideas →")}</Unfold>
-        </p>
-      </section>
-
-      {/* 8 · The partnership */}
+      {/* 5 · The partnership */}
       <section className={s.partnership} id="inversion">
-        {head(t("Colaboración e inversión", "Partnership and investment"), t("Su red y su visión, con una venta mejor armada", "Your network and vision, with a sharper way to sell"))}
-        <div className={s.pairing}>
-          <p><b>{t("Usted aporta", "You bring")}</b>{t("La visión, su red de negocios, las relaciones del sector y el conocimiento local. Las conversaciones y los acuerdos son suyos.", "The vision, your business network, industry relationships and local knowledge. The conversations and agreements are yours.")}</p>
-          <p><b>{t("Well Edge Creative aporta", "Well Edge Creative brings")}</b>{t("Estructura, marca, experiencia digital, comunicación comercial y materiales de venta.", "Structure, branding, digital experience, commercial communication and sales material.")}</p>
-        </div>
+        {head(t("Colaboración e inversión", "Partnership and investment"), t("Dos formas de trabajar juntos", "Two ways to work together"))}
         <div className={s.options}>
           <article>
             <p className={s.mark}>{t("Opción A", "Option A")}</p>
@@ -341,13 +239,13 @@ export default function Proposal({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* 9 · The personal next step */}
+      {/* 6 · The personal next step */}
       <section className={s.invite}>
         <h2>{t("Construyamos juntos la próxima etapa del festival.", "Let’s build the next chapter of the festival together.")}</h2>
         <img className={s.signLogo} src="/proposals/festival-las-terrenas/welledge-light.webp" alt="Well Edge Creative" width={900} height={326} />
         <div className={s.letter}>
           <div>
-            <p>{t("Fede, usted ya reunió a un sector entero en una playa. Nuestra ambición compartida puede ser que la segunda edición se venda con la misma fuerza con la que se vive. Confío en este concepto y me gustaría desarrollarlo con usted como su socio creativo y comercial, con la opción B.", "Fede, you have already brought a whole sector together on a beach. Our shared ambition can be that the second edition sells as strongly as it feels. I believe in this concept and would like to develop it with you as your creative and commercial partner, through option B.")}</p>
+            <p>{t("Fede, usted ya reunió a un sector entero en una playa. Confío en este concepto y me gustaría desarrollarlo con usted como su socio creativo y comercial, con la opción B.", "Fede, you have already brought a whole sector together on a beach. I believe in this concept and would like to develop it with you as your creative and commercial partner, through option B.")}</p>
             <p className={s.sign}>Jan Brunnenkant</p>
           </div>
           <div>
@@ -401,6 +299,20 @@ export default function Proposal({ lang }: { lang: Lang }) {
           </div>)}
         {chapter("alianzas", t("Alianzas con nombre propio", "Named partnerships"), t("Ideas por validar: ninguna está vendida ni reservada", "Ideas to validate: none is sold or reserved"),
           table([t("Alianza", "Partnership"), t("Sectores", "Industries"), t("Público", "Audience"), t("Activación", "Activation"), t("Valor de marca", "Brand value"), t("Objetivo", "Business goal")], concepts.map((row) => [...row])))}
+        {chapter("funciones", t("Lo que la nueva web ya hace", "What the new website already does"), t("Funciones del borrador", "Functions in the draft"), (
+        <ul className={s.functions}>
+          {([
+            [t("Consultas con paquete elegido", "Enquiries with the chosen package"), t("El mensaje se abre escrito en WhatsApp o correo.", "The message opens ready written in WhatsApp or email.")],
+            [t("Registro de visitantes", "Visitor registration"), t("Directo a su Eventbrite y su formulario.", "Straight to your Eventbrite and your form.")],
+            [t("Casting de la Reina", "Queen casting"), t("Requisitos, fechas y acceso a la inscripción oficial.", "Requirements, dates and a way into the official application.")],
+            [t("Una página por público", "A page for each audience"), t("Patrocinadores, expositores y visitantes, cada una con su enlace y vista previa.", "Sponsors, exhibitors and visitors, each with its own link and preview.")],
+            [t("Pensada para el celular", "Built for the phone"), t("Un botón fijo con la acción de cada página.", "A fixed button with the action of each page.")],
+            [t("Seis idiomas", "Six languages"), t("Español e inglés incluidos; los demás son un borrador sin revisar.", "Spanish and English included; the others are an unproofread draft.")],
+          ] as const).map(([name, text]) => (
+            <li key={name}><strong>{name}</strong><span>{text}</span></li>
+          ))}
+        </ul>
+        ))}
         {chapter("gestion", t("Seguimiento y medición", "Pipeline and measurement"), t("Un tablero simple, con datos de ejemplo", "A simple board, with example data"), <>
         <div className={s.dash}>
           <p className={s.badge}>{t("Datos de ejemplo, no son cifras reales", "Example data, not real figures")}</p>
