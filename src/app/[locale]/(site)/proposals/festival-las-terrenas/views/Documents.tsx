@@ -28,7 +28,7 @@ export default function Documents({ lang, kind }: { lang: Lang; kind: "prospectu
   const cover = (title: string, img: string) => (
     <section className={`${s.sheet} ${s.cover}`} key="cover">
       <div>
-        <img className={s.logo} src={`${ASSETS}/logo2.webp`} alt="" />
+        <img className={s.logo} src={`${ASSETS}/logo3.svg`} alt="" />
         <h1>{title}</h1>
         <p>{when}</p>
         <p className={s.small}>{draft}</p>
@@ -62,7 +62,7 @@ export default function Documents({ lang, kind }: { lang: Lang; kind: "prospectu
 
   const summary = [
     <section className={`${s.sheet} ${s.withPhoto} ${s.one}`} key="one">
-      <img className={s.logoSmall} src={`${ASSETS}/logo2.webp`} alt="" />
+      <img className={s.logoSmall} src={`${ASSETS}/logo3.svg`} alt="" />
       <div className={s.body}>
         <p className={s.big}>{t("Pon tu marca en el encuentro inmobiliario de Las Terrenas.", "Put your brand at the Las Terrenas real estate gathering.")}</p>
         <p>{when}. {t("Entrada general gratis.", "Free general entry.")}</p>
@@ -105,7 +105,7 @@ export default function Documents({ lang, kind }: { lang: Lang; kind: "prospectu
           sheet(t("Público esperado en 2027", "Expected audience in 2027"), audience, { tone: s.deep }),
           sheet(t("Marketing y medios", "Marketing and media reach"), <><p>{t("Canales del festival y convocatoria en 61 países. Todos los paquetes incluyen:", "Festival channels and a call across 61 countries. Every package includes:")}</p><ul className={s.chips}>{["Web", "Instagram", "Facebook", "TikTok", "YouTube", "WhatsApp", "Google Maps", t("Escenario", "Stage"), t("Pantallas", "Screens")].map((x) => <li key={x}>{x}</li>)}</ul><ul className={s.lines}>{BASE_BENEFITS.map((x) => <li key={x[1]}>{l(x)}</li>)}</ul></>, { img: "ed1-img_4217-1600" }),
           sheet(t("Alianzas con nombre propio", "Named partnerships"), <><p>{t("Categorías propuestas, sujetas a aprobación y disponibilidad. Los beneficios se definen con cada empresa.", "Proposed categories, subject to approval and availability. Benefits are defined with each company.")}</p><ul className={s.chips}>{t("Financiero|Inmobiliario|Movilidad|Hospitalidad|Tecnología|Conectividad|Escenario principal|Experiencia VIP|Familia|Turismo|Sostenibilidad|Construcción y desarrollo", "Financial|Real estate|Mobility|Hospitality|Technology|Connectivity|Main stage|VIP experience|Family|Tourism|Sustainability|Construction and development").split("|").map((x) => <li key={x}>{x}</li>)}</ul></>, { tone: s.sand }),
-          sheet(t("Tu marca en el festival", "Your brand at the festival"), <><p>{t("Conceptos ilustrativos de ubicación, no son fotos de una instalación real.", "Illustrative placement concepts, not photos of a real installation.")}</p><div className={s.visuals}>{["stage", "flags", "lounge", "entrance", "gate"].map((name) => <img key={name} src={`${ASSETS}/mock-${name}.webp`} alt="" />)}</div></>, { tone: s.sand }),
+          sheet(t("Tu marca en el festival", "Your brand at the festival"), <><p>{t("Conceptos ilustrativos de ubicación, no son fotos de una instalación real.", "Illustrative placement concepts, not photos of a real installation.")}</p><div className={s.visuals}>{["stage", "flags", "lounge", "entrance", "gate"].map((name) => <img key={name} src={`${ASSETS}/mock-${name}-doc.jpg`} alt="" />)}</div></>, { tone: s.sand }),
           sheet(
             t("Comparación de paquetes", "Package comparison"),
             <>

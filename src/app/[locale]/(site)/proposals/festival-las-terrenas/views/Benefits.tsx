@@ -4,26 +4,28 @@ import { photo, pick, site, type Lang } from "../i18n";
 import { Head } from "./ui";
 import s from "./site.module.css";
 
-/** The answer a sponsor looks for first: what do I get, and from which price. Published benefits only. */
+/** The answer a sponsor looks for first: what is in it for me, what is included, from which price. Published benefits only. */
 export default function Benefits({ lang, proof }: { lang: Lang; proof?: boolean }) {
   const t = pick(lang);
-  const items: [string, string, string][] = [
-    [t("Tu página y tu logo en la web", "Your own page and logo online"), t("Presentación de tu empresa, foto de la dirección y logo entre los patrocinadores.", "Your company profile, your CEO’s photo and your logo among the sponsors."), t("desde US$1,000", "from US$1,000")],
-    [t("Redes sociales y Google Maps", "Social media and Google Maps"), t("Instagram, Facebook, TikTok y YouTube del festival, y 6 fotos de tu negocio en Maps.", "The festival’s Instagram, Facebook, TikTok and YouTube, plus 6 photos of your business on Maps."), t("desde US$1,000", "from US$1,000")],
-    [t("Pantalla y presentador", "On screen and on the microphone"), t("De 3 a 20 anuncios en pantalla y de 1 a 5 menciones al día.", "3 to 20 screen ads and 1 to 5 host mentions a day."), t("desde US$1,000", "from US$1,000")],
-    [t("Entrevista, fotos y prensa", "Interview, photos and press"), t("Entrevista en video, fotos profesionales y mención en la nota de prensa.", "A video interview, professional photos and a mention in the press release."), t("US$3,000 y US$6,000", "US$3,000 and US$6,000")],
-    [t("Presencia en la playa y el escenario", "Presence on the beach and on stage"), t("Vallas, velas de playa, presentaciones y conferencias.", "Billboards, beach flags, stage presentations and talks."), t("desde US$25,000", "from US$25,000")],
-    [t("Pases para tu equipo y clientes", "Passes for your team and clients"), t("Pases al festival o de palco, según el paquete.", "Festival or box passes, depending on the package."), t("según el paquete", "by package")],
+  // what the sponsor gains · why it matters · what is included · from which price
+  const items: [string, string, string, string][] = [
+    [t("Los compradores te encuentran", "Buyers can find you"), t("Quien busca el festival encuentra tu empresa.", "Anyone looking up the festival finds your company."), t("Presentación de tu empresa, foto de la dirección y logo entre los patrocinadores.", "Your company profile, your CEO’s photo and your logo among the sponsors."), t("desde US$1,000", "from US$1,000")],
+    [t("Llegas más allá de la playa", "You reach beyond the beach"), t("Tu marca viaja por los canales del festival y por Google Maps.", "Your brand travels through the festival’s channels and Google Maps."), t("Instagram, Facebook, TikTok y YouTube del festival, y 6 fotos de tu negocio en Maps.", "The festival’s Instagram, Facebook, TikTok and YouTube, plus 6 photos of your business on Maps."), t("desde US$1,000", "from US$1,000")],
+    [t("Tu nombre se queda", "Your name sticks"), t("Te ven y te escuchan una y otra vez durante cinco días.", "Seen and heard again and again over five days."), t("De 3 a 20 anuncios en pantalla y de 1 a 5 menciones al día.", "3 to 20 screen ads and 1 to 5 host mentions a day."), t("desde US$1,000", "from US$1,000")],
+    [t("Te llevas contenido", "You take content home"), t("Material para mostrar a tus clientes que estuviste.", "Material to show your clients you were there."), t("Entrevista en video, fotos profesionales y mención en la nota de prensa.", "A video interview, professional photos and a mention in the press release."), t("US$3,000 y US$6,000", "US$3,000 and US$6,000")],
+    [t("Presentas en persona", "You present in person"), t("Muestras tu oferta a quienes recorren el festival.", "Show your offer to the people walking the festival."), t("Vallas, velas de playa, presentaciones y conferencias.", "Billboards, beach flags, stage presentations and talks."), t("desde US$25,000", "from US$25,000")],
+    [t("Invitas a tus clientes", "You host your clients"), t("Un día frente al mar para hablar de negocios sin escritorio.", "A day by the sea to talk business without a desk."), t("Pases al festival o de palco, según el paquete.", "Festival or box passes, depending on the package."), t("según el paquete", "by package")],
   ];
 
   return (
     <section className={s.section} id="benefits">
-      <Head kicker={t("Patrocinio", "Sponsorship")} title={t("Qué recibes como patrocinador", "What you get as a sponsor")} />
+      <Head kicker={t("Patrocinio", "Sponsorship")} title={t("Qué gana tu empresa", "How your company benefits")} />
       <ol className={s.benefits}>
-        {items.map(([title, text, price]) => (
+        {items.map(([title, gain, text, price]) => (
           <li key={title}>
             <strong>{title}</strong>
-            <p>{text}</p>
+            <p>{gain}</p>
+            <p className={s.included}>{text}</p>
             <em>{price}</em>
           </li>
         ))}

@@ -633,3 +633,4 @@
 @media (min-width: 701px) { .packList details { display: none; } .packList { margin-top: 1.4rem; } }
 .table tfoot td { padding: 0.8rem 0.6rem; border-top: 1px solid var(--line); text-align: center; }
 .table tfoot a { font-size: 0.8rem; white-space: nowrap; }
+.site .benefits .included { padding-top: 0.55rem; border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--soft); }

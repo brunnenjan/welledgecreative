@@ -119,7 +119,7 @@ export default function Proposal({ lang }: { lang: Lang }) {
           <p>{t("Un enlace que presenta su festival por usted, en cualquier país.", "One link that presents your festival for you, in any country.")}</p>
         </div>
         <div className={s.heroLogo}>
-          <img src={`${ASSETS}/logo2.webp`} alt={t("Logo del festival", "Festival logo")} width={1400} height={896} />
+          <img src={`${ASSETS}/logo3.svg`} alt={t("Logo del festival", "Festival logo")} width={925} height={592} />
         </div>
       </section>
 

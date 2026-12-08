@@ -56,6 +56,20 @@ export default function Sponsor({ lang }: { lang: Lang }) {
         ] as const).map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
       </nav>
 
+      <section className={s.dark}>
+        <div className={s.inner}>
+          <Head kicker={t("Público y alcance", "Audience and reach")} title={t("A quién vas a encontrar", "Who you will meet")} />
+          <ul className={s.facts}>
+            <li><em>{t("Proyección", "Projection")}</em><strong>3,000</strong><span>{t("visitantes al día (conservador: 2,000)", "visitors a day (conservative: 2,000)")}</span></li>
+            <li><em>{t("Convocatoria", "Marketing reach")}</em><strong>61</strong><span>{t("países en la convocatoria internacional", "countries in the international outreach")}</span></li>
+            <li><em>{t("Programa cultural", "Cultural programme")}</em><strong>10</strong><span>{t("países invitados, 2 por día", "guest countries, 2 a day")}</span></li>
+            <li><em>{t("1.ª edición", "1st edition")}</em><strong>9</strong><span>{t("medios publicaron noticias del evento", "media outlets published stories")}</span></li>
+          </ul>
+          <p>{t("Esperados: inversionistas y compradores, desarrolladores y agencias, profesionales (legal, finanzas, arquitectura), prensa, residentes y turistas.", "Expected: investors and buyers, developers and agencies, professionals (legal, finance, architecture), press, residents and tourists.")}</p>
+          <a className={s.textLink} href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(t("Informe de la 1.ª edición", "1st edition report"))}`} data-event="email_click">{t("Pedir el informe de asistencia y difusión de la 1.ª edición →", "Request the 1st edition attendance and reach report →")}</a>
+        </div>
+      </section>
+
       <section className={s.place} id="destination">
         <img src={photo("dest-coast-town-s")} alt={t("Costa de Las Terrenas desde el aire", "The Las Terrenas coast from above")} loading="lazy" />
         <div>
@@ -81,20 +95,6 @@ export default function Sponsor({ lang }: { lang: Lang }) {
           ))}
         </p>
         <Gallery lang={lang} className={s.strip} pick={["img_3626", "img_4299", "img_4366", "img_4387"]} />
-      </section>
-
-      <section className={s.dark}>
-        <div className={s.inner}>
-          <Head kicker={t("Público y alcance", "Audience and reach")} title={t("A quién vas a encontrar", "Who you will meet")} />
-          <ul className={s.facts}>
-            <li><em>{t("Proyección", "Projection")}</em><strong>3,000</strong><span>{t("visitantes al día (conservador: 2,000)", "visitors a day (conservative: 2,000)")}</span></li>
-            <li><em>{t("Convocatoria", "Marketing reach")}</em><strong>61</strong><span>{t("países en la convocatoria internacional", "countries in the international outreach")}</span></li>
-            <li><em>{t("Programa cultural", "Cultural programme")}</em><strong>10</strong><span>{t("países invitados, 2 por día", "guest countries, 2 a day")}</span></li>
-            <li><em>{t("1.ª edición", "1st edition")}</em><strong>9</strong><span>{t("medios publicaron noticias del evento", "media outlets published stories")}</span></li>
-          </ul>
-          <p>{t("Esperados: inversionistas y compradores, desarrolladores y agencias, profesionales (legal, finanzas, arquitectura), prensa, residentes y turistas.", "Expected: investors and buyers, developers and agencies, professionals (legal, finance, architecture), press, residents and tourists.")}</p>
-          <a className={s.textLink} href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(t("Informe de la 1.ª edición", "1st edition report"))}`} data-event="email_click">{t("Pedir el informe de asistencia y difusión de la 1.ª edición →", "Request the 1st edition attendance and reach report →")}</a>
-        </div>
       </section>
 
       <section className={s.section}>

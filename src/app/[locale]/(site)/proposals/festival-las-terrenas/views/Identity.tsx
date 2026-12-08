@@ -13,7 +13,7 @@ const COLORS: [string, string, boolean][] = [
 
 export default function Identity({ lang }: { lang: Lang }) {
   const t = pick(lang);
-  const logo = <img className={s.mark} src={`${ASSETS}/logo2.webp`} alt="" />;
+  const logo = <img className={s.mark} src={`${ASSETS}/logo3.svg`} alt="" />;
   const when = t("21–25 enero 2027", "January 21–25, 2027");
 
   // Tuples, not a list of elements: the key sits on the figure that renders each one.
@@ -40,8 +40,8 @@ export default function Identity({ lang }: { lang: Lang }) {
 
       <h2>Logo</h2>
       <div className={s.logos}>
-        <div><img src={`${ASSETS}/logo2.webp`} alt={t("Logo sobre blanco", "Logo on white")} /></div>
-        <div className={s.sand}><img src={`${ASSETS}/logo2.webp`} alt={t("Logo sobre arena", "Logo on sand")} /></div>
+        <div><img src={`${ASSETS}/logo3.svg`} alt={t("Logo sobre blanco", "Logo on white")} /></div>
+        <div className={s.sand}><img src={`${ASSETS}/logo3.svg`} alt={t("Logo sobre arena", "Logo on sand")} /></div>
       </div>
       <p>{t("Siempre sobre fondos claros: sobre oscuro se pierde “Inmobiliario”. Sobre fotos, en una caja clara. Espacio libre alrededor: la altura de la palabra “Samaná”. Es el logo original de la organización, disponible en vector.", "Always on light backgrounds: “Inmobiliario” disappears on dark. On photos, inside a light box. Clear space: the height of the word “Samaná”. This is the organiser’s original logo, available as a vector file.")}</p>
 

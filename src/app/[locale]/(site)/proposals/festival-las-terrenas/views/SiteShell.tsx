@@ -53,8 +53,8 @@ export default function SiteShell({ lang, page, children }: { lang: Lang; page: 
         {lang !== "en" && lang !== "es" && <span>{t("Traducción pendiente de revisión.", "Translation awaiting proofreading.")}</span>}
       </div>
       <header className={s.header}>
-        <a href={site(lang)} className={page ? s.logo : s.wordmark}>
-          {page ? <img src={`${ASSETS}/logo2.webp`} alt={t("2.º Festival Internacional Inmobiliario de Las Terrenas, inicio", "2nd Las Terrenas International Real Estate Festival, home")} width={1400} height={896} /> : <span>Las Terrenas <em>2027</em></span>}
+        <a href={site(lang)} className={s.wordmark}>
+          <span>Las Terrenas <em>2027</em></span>
         </a>
         <nav className={s.nav} aria-label={t("Principal", "Main")}>{links}</nav>
         <div className={s.headerActions}>
@@ -78,7 +78,7 @@ export default function SiteShell({ lang, page, children }: { lang: Lang; page: 
 
       <footer className={s.footer}>
         <div className={s.footerLogo}>
-          <img src={`${ASSETS}/logo2.webp`} alt="" width={1400} height={896} loading="lazy" />
+          <img src={`${ASSETS}/logo3.svg`} alt="" width={925} height={592} loading="lazy" />
         </div>
         <div className={s.footerGrid}>
           <div>
