@@ -33,7 +33,7 @@ export default function Sponsor({ lang }: { lang: Lang }) {
       <Hero
         eyebrow={t("Patrocinios 2027", "Sponsorship 2027")}
         title={t("Pon tu marca en el encuentro inmobiliario de Las Terrenas.", "Put your brand at the Las Terrenas real estate gathering.")}
-        text={t("Cinco días en una playa de la península de Samaná, República Dominicana: propiedades, negocios y vida caribeña. 21 al 25 de enero de 2027.", "Five days on a beach on the Samaná peninsula, Dominican Republic: property, business and Caribbean life. January 21–25, 2027.")}
+        text={t("Cinco días en una playa de la península de Samaná, República Dominicana: propiedades, negocios y vida caribeña. 21 al 25 de enero de 2027. Organiza FEDE Real Estate, con entrada gratis.", "Five days on a beach on the Samaná peninsula, Dominican Republic: property, business and Caribbean life. January 21–25, 2027. Organised by FEDE Real Estate, free entry.")}
         img={shot("img_3780")}
         alt={t("Premiados en la primera edición", "Award winners at the first edition")}
       >
@@ -70,10 +70,6 @@ export default function Sponsor({ lang }: { lang: Lang }) {
             <a href="https://eldia.com.do/inversion-extranjera-directa-alcanzo-los-us5032-3-millones-al-cierre-de-2025-informa-el-banco-central/" target="_blank" rel="noopener noreferrer">El Día</a>
           </p>
         </div>
-      </section>
-
-      <section className={s.section}>
-        <Head kicker={t("El festival", "The festival")} title={t("Donde las oportunidades de la región se encuentran con relaciones internacionales", "Where regional opportunity meets international business relationships")} text={t("Un encuentro inmobiliario en la playa, organizado por FEDE Real Estate: stands, conferencias, escenario y experiencias para desarrolladores, agencias, inversionistas, empresas de servicios y público. Entrada gratis.", "A real estate gathering on the beach, organised by FEDE Real Estate: stands, talks, a stage and experiences for developers, agencies, investors, service companies and the public. Free entry.")} />
       </section>
 
       <section className={s.section} id="record">
@@ -166,7 +162,6 @@ export default function Sponsor({ lang }: { lang: Lang }) {
       <section className={s.section}>
         <Faq
           items={[
-            [t("¿Qué incluyen todos los paquetes?", "What does every package include?"), t("Logo y página propia en la web, presencia en las redes del festival y en Google Maps.", "Logo and your own page on the website, presence on the festival’s social media and on Google Maps.")],
             [t("¿Puedo adaptar un paquete?", "Can a package be adapted?"), t("Los beneficios y acciones se ajustan según la categoría de cada marca, sujeto a acuerdo.", "Benefits and brand actions are adjusted to each brand’s category, subject to agreement.")],
             [t("¿Cuándo se celebra?", "When is the festival?"), t("Del 21 al 25 de enero de 2027 en Playa Punta Popy.", "January 21–25, 2027 at Playa Punta Popy.")],
           ]}

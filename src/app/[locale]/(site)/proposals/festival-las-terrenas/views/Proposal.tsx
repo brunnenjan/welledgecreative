@@ -162,7 +162,7 @@ export default function Proposal({ lang }: { lang: Lang }) {
 
       {/* 3 · The website itself */}
       <section className={s.stage} id="web">
-        <h2>{t("Su festival, presentado de nuevo.", "Your festival, presented anew.")}</h2>
+        <h2>{t("Un festival. Tres formas de participar.", "One festival. Three ways to take part.")}</h2>
         <p>{t("Es interactiva: desplácese, haga clic, cambie de público.", "It is interactive: scroll, click, switch audience.")}</p>
         <Showcase lang={lang} />
         <p className={s.concept}>{t("Concepto creativo avanzado y no oficial de Well Edge Creative, desarrollado para su evaluación.", "Advanced, unofficial creative concept by Well Edge Creative, developed for your evaluation.")}</p>
@@ -222,7 +222,7 @@ export default function Proposal({ lang }: { lang: Lang }) {
             <h4>{t("Entregas iniciales", "Initial deliverables")}</h4>
             <ul>{items("Optimización digital y de la marca|Experiencias para patrocinadores y expositores|Estrategia de captación de patrocinadores|Plan de acción de seis semanas|Kit de ventas y materiales de presentación|Conceptos reutilizables para visualizar a cada patrocinador", "Digital and visual brand optimisation|Sponsorship and exhibitor experiences|Sponsorship acquisition strategy|Six week commercial action plan|Sales kit and presentation materials|Reusable concepts to visualise each sponsor")}</ul>
             <h4>{t("Acompañamiento durante seis semanas", "Six weeks of ongoing support")}</h4>
-            <ul>{items("Una sesión de revisión estratégica por semana, hasta 60 minutos (máximo seis)|Apoyo creativo y de comunicación comercial: hasta 2 horas por semana, sin acumular|No incluye venta directa intensiva, presentaciones individuales a patrocinadores ni gestión de publicidad pagada", "One strategic review session a week, up to 60 minutes (six at most)|Creative and commercial communication support: up to 2 hours a week, no carry-over|Not included: extensive direct sales, individual sponsor presentations or paid advertising management")}</ul>
+            <ul>{items("Una sesión de revisión estratégica por semana, hasta 60 minutos (máximo seis)|Apoyo creativo y de comunicación comercial: hasta 2 horas por semana, sin acumular", "One strategic review session a week, up to 60 minutes (six at most)|Creative and commercial communication support: up to 2 hours a week, no carry-over")}</ul>
             <p className={s.fit}>{t("Menor compromiso inicial, y una parte de nuestra remuneración depende de resultados cobrados.", "A lower initial commitment, with part of our fee tied to revenue received.")}</p>
           </article>
         </div>

@@ -251,3 +251,5 @@
 .functions strong { display: block; margin-bottom: 0.3rem; color: #073f43; }
 .functions span { font-size: 0.9rem; color: var(--soft); }
 @media (max-width: 800px) { .page .functions { grid-template-columns: 1fr; } }
+
+.page .tabNote { margin: -0.8rem 0 1.6rem; color: #bfe4e1; }

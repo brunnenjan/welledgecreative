@@ -9,14 +9,14 @@ import s from "./proposal.module.css";
 export default function Showcase({ lang }: { lang: Lang }) {
   const t = pick(lang);
   const [page, setPage] = useState("");
-  const pages: [string, string][] = [
-    ["", t("Inicio", "Homepage")],
-    ["sponsor", t("Patrocinadores", "Sponsors")],
-    ["exhibit", t("Expositores", "Exhibitors")],
-    ["visit", t("Visitantes", "Visitors")],
+  const pages: [string, string, string][] = [
+    ["", t("Inicio", "Homepage"), t("El festival completo y sus tres entradas.", "The whole festival and its three ways in.")],
+    ["visit", t("Visita", "Visit"), t("El visitante descubre el programa y se registra.", "Visitors discover the programme and register.")],
+    ["exhibit", t("Expón", "Exhibit"), t("El expositor ve tamaños y precios y pide su stand.", "Exhibitors see sizes and prices and request a stand.")],
+    ["sponsor", t("Patrocina", "Sponsor"), t("El patrocinador compara paquetes y pide una propuesta.", "Sponsors compare packages and request a proposal.")],
   ];
   const src = site(lang, page);
-  const name = pages.find(([id]) => id === page)![1];
+  const [, name, note] = pages.find(([id]) => id === page)!;
 
   return (
     <>
@@ -26,6 +26,7 @@ export default function Showcase({ lang }: { lang: Lang }) {
         ))}
         <a href={src} target="_blank" rel="noopener">{t("Pantalla completa ↗", "Full screen ↗")}</a>
       </div>
+      <p className={s.tabNote} aria-live="polite">{note}</p>
       <div className={s.devices}>
         <div className={s.window}>
           <div className={s.windowBar}><i /><i /><i /></div>

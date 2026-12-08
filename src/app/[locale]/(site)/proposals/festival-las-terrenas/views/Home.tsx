@@ -1,8 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
-import { CONTACT, PARTNERS, PRESS, STANDS, shot, wa } from "../data";
+import { CONTACT, PARTNERS, PRESS, shot, wa } from "../data";
 import { ASSETS, photo, pick, site, type Lang } from "../i18n";
-import Benefits from "./Benefits";
-import Levels from "./Levels";
 import President from "./President";
 import Worlds from "./Worlds";
 import { Wave } from "./ui";
@@ -26,9 +24,9 @@ export default function Home({ lang }: { lang: Lang }) {
   ];
 
   const ways = [
-    { img: "ed1-img_4357-1600", name: t("Patrocina", "Sponsor"), text: t("Visibilidad, relaciones y presencia de marca ante compradores, inversionistas y medios.", "Visibility, relationships and brand presence with buyers, investors and media."), to: site(lang, "sponsor"), cta: t("Ver el patrocinio", "Explore sponsorship"), event: "sponsor_cta" },
-    { img: "ed1-img_4116-1600", name: t("Expón", "Exhibit"), text: t("Conversaciones cara a cara en un stand montado frente al mar.", "Face to face conversations at a built stand by the sea."), to: site(lang, "exhibit"), cta: t("Ver los stands", "See the stands"), event: "exhibit_cta" },
     { img: "dest-coast-palms-s", name: t("Visita", "Visit"), text: t("Propiedades, música, sabor y deporte durante cinco días. Entrada gratis.", "Property, music, food and sport for five days. Free entry."), to: site(lang, "visit"), cta: t("Planear la visita", "Plan your visit"), event: "visit_cta" },
+    { img: "ed1-img_4116-1600", name: t("Expón", "Exhibit"), text: t("Conversaciones cara a cara en un stand montado frente al mar.", "Face to face conversations at a built stand by the sea."), to: site(lang, "exhibit"), cta: t("Ver los stands", "See the stands"), event: "exhibit_cta" },
+    { img: "ed1-img_4357-1600", name: t("Patrocina", "Sponsor"), text: t("Visibilidad, relaciones y presencia de marca ante compradores, inversionistas y medios.", "Visibility, relationships and brand presence with buyers, investors and media."), to: site(lang, "sponsor"), cta: t("Ver el patrocinio", "Explore sponsorship"), event: "sponsor_cta" },
   ];
 
   return (
@@ -52,6 +50,7 @@ export default function Home({ lang }: { lang: Lang }) {
           <img src={photo("beach-bay-s")} alt={t("Playa Bonita, Las Terrenas, desde el aire", "Playa Bonita, Las Terrenas, from above")} />
           <img src={shot("img_3780")} alt={t("Premiados en la primera edición", "Award winners at the first edition")} />
           <img src={shot("img_4387")} alt={t("Invitados en el festival", "Guests at the festival")} />
+          <span className={s.where}>Playa Bonita</span>
           <span className={s.badge}><strong>{t("Gratis", "Free")}</strong>{t("entrada general", "general entry")}</span>
         </div>
       </section>
@@ -68,22 +67,10 @@ export default function Home({ lang }: { lang: Lang }) {
         </div>
       </div>
 
-      <Benefits lang={lang} />
-
-      <div className={s.trust}>
-        <p>{t("Ya nos acompañan", "Already on board")}</p>
-        <ul>
-          {PARTNERS.map((p) => (
-            <li key={p.name}><img src={p.src} alt={p.name} loading="lazy" /></li>
-          ))}
-        </ul>
-        <a href={site(lang, "about", "press")}>{t("La 1.ª edición en la prensa →", "The 1st edition in the press →")}</a>
-      </div>
-
       <section className={s.section} id="participate">
         <header className={s.center}>
           <p className={s.kicker}>{t("Participa", "Take part")}</p>
-          <h2>{t("Tres formas de ser parte", "Three ways to take part")}</h2>
+          <h2>{t("Un festival. Tres formas de participar.", "One festival. Three ways to take part.")}</h2>
         </header>
         <div className={s.ways}>
           {ways.map((w) => (
@@ -94,18 +81,6 @@ export default function Home({ lang }: { lang: Lang }) {
               <a className={`${s.btn} ${s.dim}`} href={w.to} data-event={w.event}>{w.cta}</a>
             </article>
           ))}
-        </div>
-      </section>
-
-      <section className={s.section} id="sponsor">
-        <header className={s.center}>
-          <p className={s.kicker}>{t("Patrocinio y stands 2027", "Sponsorship and stands 2027")}</p>
-          <h2>{t("Pon tu marca en el centro del festival", "Put your brand at the heart of the festival")}</h2>
-        </header>
-        <Levels lang={lang} />
-        <div className={s.centerActions}>
-          <a className={`${s.btn} ${s.primary}`} href={site(lang, "sponsor")} data-event="sponsor_cta">{t("Ver la página de patrocinio", "See the sponsorship page")}</a>
-          <a className={s.textLink} href={site(lang, "exhibit")}>{t("Stands desde", "Stands from")} {STANDS[0].price} →</a>
         </div>
       </section>
 
@@ -132,6 +107,14 @@ export default function Home({ lang }: { lang: Lang }) {
             <a key={p.url} href={p.url} target="_blank" rel="noopener noreferrer">{p.outlet}</a>
           ))}
         </p>
+        <div className={s.trust}>
+          <p>{t("Ya nos acompañan", "Already on board")}</p>
+          <ul>
+            {PARTNERS.map((p) => (
+              <li key={p.name}><img src={p.src} alt={p.name} loading="lazy" /></li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section className={s.lagoon} id="experience">

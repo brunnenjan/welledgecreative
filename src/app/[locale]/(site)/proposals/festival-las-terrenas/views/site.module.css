@@ -624,3 +624,7 @@
 
 .queenLine { margin-top: 1.5rem !important; text-align: center; font-weight: 700; }
 .queenLine a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Names the beach in the hero: the festival itself is at Punta Popy. */
+.site .collage img:first-child { grid-row: 1; grid-column: 1 / -1; }
+.site .where { position: relative; z-index: 1; grid-row: 1; grid-column: 1 / -1; align-self: end; justify-self: start; margin: 0 0 0.7rem 0.9rem; padding: 0.2rem 0.65rem; border-radius: 99px; background: rgba(4, 42, 46, 0.72); color: #fff; font-size: 0.72rem; font-weight: 700; }

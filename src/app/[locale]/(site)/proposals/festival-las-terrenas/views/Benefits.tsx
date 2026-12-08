@@ -43,14 +43,8 @@ export default function Benefits({ lang, proof }: { lang: Lang; proof?: boolean 
         </div>
       )}
       {proof && <p className={s.small}>{t("Fotos de la 1.ª edición. Toca una foto para verla grande.", "Photos from the 1st edition. Tap a photo to see it large.")}</p>}
-      <p className={s.reach}>
-        <span><b>3,000</b> {t("visitantes al día (proyección)", "visitors a day (projected)")}</span>
-        <span><b>61</b> {t("países en la convocatoria internacional", "countries in the international outreach")}</span>
-        <span><b>5</b> {t("días frente al mar", "days by the sea")}</span>
-      </p>
       <div className={s.actions}>
         <a className={`${s.btn} ${s.primary}`} href={site(lang, "sponsor", "enquiry")} data-event="sponsor_cta">{t("Pedir una propuesta", "Request a Sponsorship Proposal")}</a>
-        <a className={`${s.btn} ${s.ghost}`} href={site(lang, "sponsor", "packages")}>{t("Ver los 7 paquetes", "See all 7 packages")}</a>
       </div>
       <p className={s.small}>{t("Precios sin ITBIS (18 %). El festival no garantiza ventas, contactos, alcance ni retorno de inversión.", "Prices exclude ITBIS (18%). The festival does not guarantee sales, leads, reach or a return on investment.")}</p>
     </section>

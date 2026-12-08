@@ -66,24 +66,25 @@ export function Visit({ lang }: { lang: Lang }) {
         <Worlds lang={lang} />
         <a className={s.textLink} href={site(lang, "programme")}>{t("Ver todo el programa", "See the full programme")} →</a>
       </section>
-      <section className={s.section} id="register">
-        <Head kicker={t("Registro", "Registration")} title={t("Consigue tu acreditación", "Get your accreditation")} text={t("La entrada es gratis. Elige una de las dos formas de registrarte.", "Entry is free. Choose one of two ways to register.")} />
-        <div className={s.actions}>
-          <a className={`${s.btn} ${s.primary}`} href={CONTACT.eventbrite} target="_blank" rel="noopener noreferrer" data-event="register_cta">{t("Registro rápido en Eventbrite", "Quick registration on Eventbrite")}</a>
-          <a className={`${s.btn} ${s.ghost}`} href={t(CONTACT.registerEs, CONTACT.registerEn)} target="_blank" rel="noopener noreferrer" data-event="register_cta">{t("Formulario del festival", "Festival form")}</a>
-        </div>
-      </section>
       <section className={s.section}>
         <Gallery lang={lang} className={s.strip} pick={["img_4053", "img_4163", "img_4392", "img_4217"]} />
+        <p className={s.small}>{t("Fotos de la 1.ª edición.", "Photos from the 1st edition.")}</p>
       </section>
       <section className={s.section}>
         <Head kicker={t("En familia y VIP", "Family and VIP")} title={t("Para disfrutarlo a tu manera", "Enjoy it your way")} />
         <div className={s.pair}>
           <div><h3>{t("Zona infantil", "Kids’ zone")}</h3><p>{t("Supervisada. Primera hora gratis, después RD$500 por niño al día. Comida y bebida aparte.", "Supervised. First hour free, then RD$500 per child per day. Food and drinks extra.")}</p></div>
-          <div><h3>{t("Pase VIP de un día · US$500", "One-day VIP pass · US$500")}</h3><p>{t("VIP Lounge, comida principal, snack, aperitivos y 4 bebidas alcohólicas seleccionadas. Acceso al área infantil.", "VIP Lounge, main meal, snack, appetisers and 4 selected alcoholic drinks. Kids’ area included.")}</p></div>
-          <div><h3>{t("Palco VIP · US$10,000", "VIP box · US$10,000")}</h3><p>{t("Para 10 personas, frente al escenario, con baños privados y servicio. 12 palcos en total.", "For 10 people, in front of the stage, with private restrooms and service. 12 boxes in total.")}</p></div>
           <div><h3>{t("Sabores", "Food")}</h3><p>{t("Food court, mercadillo hippie y la cultura de 10 países invitados.", "Food court, hippie market and the culture of 10 guest countries.")}</p></div>
           <div><h3>{t("¿La próxima Reina?", "The next Queen?")}</h3><p>{t("Casting virtual para jóvenes de 17 a 25 años nacidas en Samaná. Cierra el 10 de enero de 2027.", "Online casting for women aged 17 to 25 born in Samaná. Closes January 10, 2027.")} <a href={site(lang, "queen")}>{t("Inscribirse →", "Join →")}</a></p></div>
+          <div><h3>{t("Pase VIP de un día · US$500", "One-day VIP pass · US$500")}</h3><p>{t("VIP Lounge, comida principal, snack, aperitivos y 4 bebidas alcohólicas seleccionadas. Acceso al área infantil.", "VIP Lounge, main meal, snack, appetisers and 4 selected alcoholic drinks. Kids’ area included.")}</p></div>
+          <div><h3>{t("Palco VIP · US$10,000", "VIP box · US$10,000")}</h3><p>{t("Para 10 personas, frente al escenario, con baños privados y servicio. 12 palcos en total.", "For 10 people, in front of the stage, with private restrooms and service. 12 boxes in total.")}</p></div>
+        </div>
+      </section>
+      <section className={s.section} id="register">
+        <Head kicker={t("Registro", "Registration")} title={t("Consigue tu acreditación", "Get your accreditation")} text={t("La entrada es gratis. Elige una de las dos formas de registrarte.", "Entry is free. Choose one of two ways to register.")} />
+        <div className={s.actions}>
+          <a className={`${s.btn} ${s.primary}`} href={CONTACT.eventbrite} target="_blank" rel="noopener noreferrer" data-event="register_cta">{t("Registro rápido en Eventbrite", "Quick registration on Eventbrite")}</a>
+          <a className={`${s.btn} ${s.ghost}`} href={t(CONTACT.registerEs, CONTACT.registerEn)} target="_blank" rel="noopener noreferrer" data-event="register_cta">{t("Formulario del festival", "Festival form")}</a>
         </div>
       </section>
       <section className={s.section} id="travel">
@@ -100,6 +101,7 @@ export function Visit({ lang }: { lang: Lang }) {
             ["dest-sunset-coast", t("Atardecer en la costa", "Sunset on the coast")],
           ] as const).map(([name, alt]) => <img key={name} src={photo(name)} alt={alt} loading="lazy" />)}
         </div>
+        <p className={s.small}>{t("Fotos de la región, no del recinto del festival.", "Photos of the region, not of the festival grounds.")}</p>
         <a className={s.textLink} href={CONTACT.map} target="_blank" rel="noopener noreferrer">{t("Abrir el mapa →", "Open the map →")}</a>
       </section>
       <section className={s.section}>
