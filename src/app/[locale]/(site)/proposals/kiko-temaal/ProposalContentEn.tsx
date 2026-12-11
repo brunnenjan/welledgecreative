@@ -148,9 +148,10 @@ const LAUNCH = [
 
 const CARE = [
   "Three months of support after publishing: if something technical fails, I fix it at no cost",
-  "After that, you send me a voice note or a WhatsApp message with your new dates, texts or photos, and I put them on the site",
-  "You pay only when you need a change. No monthly fee and no commitment",
-  "If a volunteer helps you, I explain to them how to change the site",
+  "If you want, monthly support: whenever you want to change something, dates, texts or photos, I am there and take care of it",
+  "If you prefer no monthly fee: the website stays as it is, and only when you need a change you write to me and we do it. I charge for that at that moment",
+  "If you prefer to change things yourself or with someone you trust: I set up a simple access to your website. It is a separate piece of work, and we look at it together",
+  "You decide which suits you better",
 ];
 
 const EXTRAS = [
@@ -180,7 +181,7 @@ const STEPS = [
   },
   {
     when: "Afterwards",
-    what: "When you need a change, you send me the news and I take care of it. No monthly fee.",
+    what: "You choose how we continue: with monthly support, with no monthly fee and changes only when you need them, or with your own access to the website.",
   },
 ];
 
@@ -461,12 +462,11 @@ export default function ProposalContentEn() {
             </article>
             <article className={`${styles.package} ${styles.rise}`}>
               <p className={styles.pkgTag}>
-                02 · When you need it · no monthly fee
+                02 · After publishing · you decide
               </p>
-              <h3>Changes on request</h3>
+              <h3>Looking after your website, the way you prefer</h3>
               <p className={styles.pkgLead}>
-                You take care of your ceremonies. I take care of keeping the
-                website up to date.
+                You take care of your ceremonies. I am here when you need me.
               </p>
               <ul>
                 {CARE.map((c) => (

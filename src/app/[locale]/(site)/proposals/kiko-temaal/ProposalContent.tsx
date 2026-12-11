@@ -148,9 +148,10 @@ const LAUNCH = [
 
 const CARE = [
   "Tres meses de soporte después de publicar: si algo técnico falla, lo arreglo sin costo",
-  "Después, me mandas un audio o un mensaje por WhatsApp con tus nuevas fechas, textos o fotos, y yo los pongo en la web",
-  "Pagas solo cuando necesitas un cambio. Sin pago mensual y sin compromiso",
-  "Si una persona voluntaria te ayuda, le explico cómo cambiar la web",
+  "Si quieres, acompañamiento mensual: cuando quieras cambiar algo, fechas, textos o fotos, yo estoy ahí y me ocupo",
+  "Si prefieres no tener pago mensual: la web se queda como está, y solo cuando necesites un cambio me escribes y lo hacemos. Eso lo cobro en ese momento",
+  "Si prefieres cambiar las cosas tú misma o con alguien de confianza: preparo un acceso sencillo para tu web. Es un trabajo aparte, y lo vemos juntos",
+  "Tú decides cuál te queda mejor",
 ];
 
 const EXTRAS = [
@@ -180,7 +181,7 @@ const STEPS = [
   },
   {
     when: "Después",
-    what: "Cuando necesites un cambio, me mandas las novedades y yo me encargo. Sin pago mensual.",
+    what: "Tú eliges cómo seguimos: con acompañamiento mensual, sin pago mensual y con cambios solo cuando los necesites, o con un acceso propio para tu web.",
   },
 ];
 
@@ -457,12 +458,11 @@ export default function ProposalContent() {
             </article>
             <article className={`${styles.package} ${styles.rise}`}>
               <p className={styles.pkgTag}>
-                02 · Cuando lo necesites · sin pago mensual
+                02 · Después de publicar · tú decides
               </p>
-              <h3>Cambios por pedido</h3>
+              <h3>Cuidar tu web, como tú prefieras</h3>
               <p className={styles.pkgLead}>
-                Tú te ocupas de tus ceremonias. Yo me ocupo de que la web esté
-                al día.
+                Tú te ocupas de tus ceremonias. Yo estoy cuando me necesites.
               </p>
               <ul>
                 {CARE.map((c) => (
