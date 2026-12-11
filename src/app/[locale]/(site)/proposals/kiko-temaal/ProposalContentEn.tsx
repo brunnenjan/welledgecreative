@@ -141,6 +141,7 @@ const LAUNCH = [
   "Old links lead to the new pages, so nobody coming from Google gets lost",
   "Title, description and texts for Google with your name, your ceremonies and San Juan La Laguna",
   "Your Google Maps listing created or improved, with photos and the WhatsApp link",
+  "New photos in San Juan: when I come to visit you, Songyi comes with me with a professional camera and together we take some photos for the website",
   "Simple statistics: how many people visit your site and how many write to you",
   "One hour together to show you everything before we publish",
 ];
@@ -153,11 +154,6 @@ const CARE = [
 ];
 
 const EXTRAS = [
-  {
-    title: "Film and photos with Luca and Clemens",
-    text: "My colleagues from One Last Good Idea film with drone and camera: the lake, the fire, the cacao in your hands. A short video says in seconds what a text cannot.",
-    link: { href: "/en/film", label: "See their work" },
-  },
   {
     title: "Dedicated pages for your retreats",
     text: "For the next Wayeb and the facilitator training: program, what is included, frequently asked questions and booking with a deposit.",
@@ -335,11 +331,12 @@ export default function ProposalContentEn() {
         >
           <div className={`${styles.head} ${styles.rise}`}>
             <p className={styles.kicker}>Today and with the new website</p>
-            <h2 id="compare">What it lacks today, solved.</h2>
+            <h2 id="compare">What we can improve.</h2>
             <p>
-              I reviewed your current website on 10 December 2026, on a computer
-              and on a phone. Each point can make someone who is looking for you
-              never get to write to you. The new website solves all of them.
+              I looked at your current website calmly on 10 December 2026, on a
+              computer and on a phone. These are the points that sometimes keep
+              someone who is looking for you from writing to you. On the new
+              website they are already taken care of.
             </p>
           </div>
           <div
@@ -436,7 +433,7 @@ export default function ProposalContentEn() {
           aria-labelledby="packages"
         >
           <div className={`${styles.head} ${styles.rise}`}>
-            <p className={styles.kicker}>My proposal</p>
+            <p className={styles.kicker}>What I propose</p>
             <h2 id="packages">Two steps, and the rest whenever you want.</h2>
             <p>
               The new website is already made as a draft. What is missing is
@@ -492,11 +489,6 @@ export default function ProposalContentEn() {
               <li key={e.title} className={styles.rise}>
                 <h4>{e.title}</h4>
                 <p>{e.text}</p>
-                {e.link && (
-                  <Link href={e.link.href} className={styles.textLink}>
-                    {e.link.label}
-                  </Link>
-                )}
               </li>
             ))}
           </ul>
@@ -517,36 +509,6 @@ export default function ProposalContentEn() {
                 </li>
               ))}
             </ol>
-          </div>
-        </section>
-
-        {/* Why Jan */}
-        <section className={`${styles.wrap} ${styles.section}`}>
-          <div className={`${styles.why} ${styles.rise}`}>
-            <Img
-              name="ceremony"
-              widths={[800, 1200]}
-              w={1200}
-              h={1600}
-              sizes="(max-width: 900px) 100vw, 460px"
-              alt="Nana Mimi serves cacao to a group at an outdoor ceremony"
-            />
-            <div>
-              <p className={styles.kicker}>Why me</p>
-              <h2>
-                I already know your website from the inside, and your story.
-              </h2>
-              <p>
-                I built your website, I know every page and every photo. There
-                is no need to start from zero or explain everything to someone
-                new.
-              </p>
-              <p>
-                I am Jan, founder of Well Edge Creative. I make brands and
-                websites for retreats, yoga centers and small hotels, for
-                example for Vietnam Detox, a guided fasting retreat.
-              </p>
-            </div>
           </div>
         </section>
 
@@ -586,7 +548,7 @@ export default function ProposalContentEn() {
               className={styles.primary}
               href={`mailto:${MAIL}?subject=${encodeURIComponent("Ki'Kotemaal Kakaw × Well Edge Creative")}`}
             >
-              Write to Jan
+              Write to me
             </a>
             <p className={styles.mail}>{MAIL}</p>
           </div>

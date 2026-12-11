@@ -141,6 +141,7 @@ const LAUNCH = [
   "Los enlaces viejos llevan a las páginas nuevas, para no perder a nadie de Google",
   "Título, descripción y textos para Google con tu nombre, tus ceremonias y San Juan La Laguna",
   "Tu ficha en Google Maps creada o mejorada, con fotos y el enlace a WhatsApp",
+  "Fotos nuevas en San Juan: cuando vaya a visitarte, Songyi viene conmigo con una cámara profesional y hacemos juntos algunas fotos para la web",
   "Estadísticas simples: cuántas personas visitan tu web y cuántas te escriben",
   "Una hora juntos para enseñarte todo antes de publicar",
 ];
@@ -153,11 +154,6 @@ const CARE = [
 ];
 
 const EXTRAS = [
-  {
-    title: "Película y fotos con Luca y Clemens",
-    text: "Mis compañeros de One Last Good Idea filman con dron y cámara: el lago, el fuego, el cacao en tus manos. Un video corto dice en segundos lo que un texto no puede.",
-    link: { href: "/en/film", label: "Ver su trabajo" },
-  },
   {
     title: "Páginas propias para tus retiros",
     text: "Para el próximo Wayeb y la formación de facilitadoras: programa, qué incluye, preguntas frecuentes y la reserva con anticipo.",
@@ -331,11 +327,12 @@ export default function ProposalContent() {
         >
           <div className={`${styles.head} ${styles.rise}`}>
             <p className={styles.kicker}>Hoy y con la nueva web</p>
-            <h2 id="compare">Lo que hoy le falta, resuelto.</h2>
+            <h2 id="compare">Lo que podemos mejorar.</h2>
             <p>
-              Revisé tu web actual el 10 de diciembre de 2026, en la computadora
-              y en el celular. Cada punto puede hacer que alguien que te busca
-              no llegue a escribirte. La nueva web los resuelve todos.
+              Miré tu web actual con calma el 10 de diciembre de 2026, en la
+              computadora y en el celular. Estos son los puntos que a veces
+              hacen que alguien que te busca no llegue a escribirte. En la nueva
+              web ya están cuidados.
             </p>
           </div>
           <div
@@ -432,7 +429,7 @@ export default function ProposalContent() {
           aria-labelledby="packages"
         >
           <div className={`${styles.head} ${styles.rise}`}>
-            <p className={styles.kicker}>Mi propuesta</p>
+            <p className={styles.kicker}>Lo que te propongo</p>
             <h2 id="packages">Dos pasos, y lo demás cuando tú quieras.</h2>
             <p>
               La web nueva ya está hecha en borrador. Lo que falta es revisarla
@@ -487,11 +484,6 @@ export default function ProposalContent() {
               <li key={e.title} className={styles.rise}>
                 <h4>{e.title}</h4>
                 <p>{e.text}</p>
-                {e.link && (
-                  <Link href={e.link.href} className={styles.textLink}>
-                    {e.link.label}
-                  </Link>
-                )}
               </li>
             ))}
           </ul>
@@ -512,33 +504,6 @@ export default function ProposalContent() {
                 </li>
               ))}
             </ol>
-          </div>
-        </section>
-
-        {/* Why Jan */}
-        <section className={`${styles.wrap} ${styles.section}`}>
-          <div className={`${styles.why} ${styles.rise}`}>
-            <Img
-              name="ceremony"
-              widths={[800, 1200]}
-              w={1200}
-              h={1600}
-              sizes="(max-width: 900px) 100vw, 460px"
-              alt="Nana Mimi sirve cacao a un grupo en una ceremonia al aire libre"
-            />
-            <div>
-              <p className={styles.kicker}>Por qué conmigo</p>
-              <h2>Ya conozco tu web por dentro, y tu historia.</h2>
-              <p>
-                Construí tu web, conozco cada página y cada foto. No hay que
-                empezar de cero ni explicarle todo a alguien nuevo.
-              </p>
-              <p>
-                Soy Jan, fundador de Well Edge Creative. Hago marcas y webs para
-                retiros, centros de yoga y pequeños hoteles, por ejemplo para
-                Vietnam Detox, un retiro de ayuno guiado.
-              </p>
-            </div>
           </div>
         </section>
 
@@ -578,7 +543,7 @@ export default function ProposalContent() {
               className={styles.primary}
               href={`mailto:${MAIL}?subject=${encodeURIComponent("Ki'Kotemaal Kakaw × Well Edge Creative")}`}
             >
-              Escribirle a Jan
+              Escríbeme
             </a>
             <p className={styles.mail}>{MAIL}</p>
           </div>

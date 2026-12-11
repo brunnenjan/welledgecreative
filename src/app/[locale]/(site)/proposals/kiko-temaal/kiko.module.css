@@ -94,7 +94,7 @@
 .extrasHead { margin-top: 88px; margin-bottom: 32px; }
 .page .extrasHead h3 { font-size: clamp(1.9rem, 3vw, 2.5rem); color: var(--red); }
 .page .extrasHead p { margin-top: 10px; color: var(--soft); }
-.page .extras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.page .extras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
 .page .extras li { padding-top: 20px; border-top: 1px solid var(--brown); }
 .page .extras p { margin-top: 10px; font-size: 0.98rem; color: var(--soft); }
 .textLink { display: inline-block; margin-top: 14px; padding-block: 4px; border-bottom: 1px solid var(--brown); color: var(--brown); font-weight: 600; }
