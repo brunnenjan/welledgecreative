@@ -216,3 +216,12 @@
   .hero::before { inset: 0 0 auto 0; height: min(62svh, 540px); background: linear-gradient(to top, var(--cacao) 0%, rgb(58 36 25 / 0.5) 24%, rgb(58 36 25 / 0) 55%); }
   .heroText { padding-block: calc(min(62svh, 540px) - 110px) 36px; }
 }
+
+/* Short list of what gets better */
+.page .improve { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 48px; max-width: 880px; }
+.page .improve li { position: relative; padding-left: 28px; font-size: 1.125rem; color: var(--brown); }
+.page .improve li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
+@media (max-width: 760px) { .page .improve { grid-template-columns: minmax(0, 1fr); } }
+
+/* Hero headline: smaller on wide screens so it never runs over Mimi's face */
+@media (min-width: 761px) { .page .heroText h1 { font-size: clamp(3rem, 4.6vw, 4.3rem); } }

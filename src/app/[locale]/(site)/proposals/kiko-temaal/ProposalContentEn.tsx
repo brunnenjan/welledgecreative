@@ -109,31 +109,6 @@ const NEW = [
   },
 ];
 
-// Left: checked on kikotemaalcacao.com on 10 December 2026. Right: the draft of the new website.
-const COMPARE: [string, string][] = [
-  [
-    "The cacao ceremony button leads nowhere.",
-    "Every button opens your WhatsApp with a ready message.",
-  ],
-  [
-    "The announced dates have already passed.",
-    "No old dates: each person asks for the day that suits them.",
-  ],
-  [
-    "Test pages with sample text and an invented address.",
-    "Only your pages, with your address in San Juan La Laguna.",
-  ],
-  ["English only.", "In Spanish. We add English in the first step."],
-  [
-    "On Google it is called “Home - kikotemaalcacao.com”.",
-    "Title and description with Ki'Kotemaal Kakaw, Nana Mimi and the cacao ceremony.",
-  ],
-  [
-    "About 12 MB when the page opens.",
-    "About 2.5 MB when it opens: it loads fast even with a weak signal.",
-  ],
-];
-
 const LAUNCH = [
   "We review together all the texts, durations and the meanings of the Nahuales",
   "Your website in English too, for those who travel",
@@ -209,18 +184,12 @@ export default function ProposalContentEn() {
             <p className={styles.eyebrow}>
               For Nana Mimi · Ki&apos;Kotemaal Kakaw
             </p>
-            <h1>
-              Every seeker
-              <br />
-              finds their ceremony.
-            </h1>
+            <h1>A new website with everything we discussed back then.</h1>
             <p className={styles.lead}>
-              Mimi, in August 2025, when I was with you in San Juan, I renewed
-              your logo, designed your labels and built your first website in
-              two weeks. Now I have prepared something more: the draft of a new
+              Mimi, in August 2025 I renewed your logo, designed your labels and
+              built your first website. Now I have prepared the draft of a new
               website, with your photos, your texts and your stones of the 20
-              Nahuales. I propose we publish it, so that it works for you every
-              day, also while you are at the fire or in the temazcal.
+              Nahuales. I propose we publish it.
             </p>
             <p className={styles.signature}>Jan · Well Edge Creative</p>
           </div>
@@ -325,71 +294,24 @@ export default function ProposalContentEn() {
           </div>
         </section>
 
-        {/* Before and after */}
+        {/* What improves */}
         <section
           className={`${styles.wrap} ${styles.section}`}
           aria-labelledby="compare"
         >
           <div className={`${styles.head} ${styles.rise}`}>
-            <p className={styles.kicker}>Today and with the new website</p>
-            <h2 id="compare">What we can improve.</h2>
-            <p>
-              I looked at your current website calmly on 10 December 2026, on a
-              computer and on a phone. These are the points that sometimes keep
-              someone who is looking for you from writing to you. On the new
-              website they are already taken care of.
-            </p>
+            <p className={styles.kicker}>With the new website</p>
+            <h2 id="compare">What gets better for you</h2>
           </div>
-          <div
-            className={styles.compare}
-            role="table"
-            aria-label="Your website today and the new website"
-          >
-            <div className={styles.compareHead} role="row">
-              <span role="columnheader">Your website today</span>
-              <span role="columnheader">The new website</span>
-            </div>
-            {COMPARE.map(([before, after]) => (
-              <div
-                key={before}
-                className={`${styles.compareRow} ${styles.rise}`}
-                role="row"
-              >
-                <p role="cell">{before}</p>
-                <p role="cell">{after}</p>
-              </div>
-            ))}
-          </div>
-          <div className={styles.proofs}>
-            <figure className={`${styles.proof} ${styles.rise}`}>
-              <Img
-                name="shot-date"
-                widths={[1400, 2400]}
-                w={2400}
-                h={1267}
-                sizes="(max-width: 980px) 100vw, 580px"
-                alt="The cacao ceremony on your current website: next date 27 December 2025, and the Book now button"
-              />
-              <figcaption>
-                Your website today: a date from a year ago and a button that
-                leads nowhere.
-              </figcaption>
-            </figure>
-            <figure className={`${styles.proof} ${styles.rise}`}>
-              <Img
-                name="shot-about"
-                widths={[1400]}
-                w={1400}
-                h={875}
-                sizes="(max-width: 980px) 100vw, 580px"
-                alt="The About page of your current website with the template's sample text"
-              />
-              <figcaption>
-                kikotemaalcacao.com/about: still the template&apos;s sample
-                page.
-              </figcaption>
-            </figure>
-          </div>
+          <ul className={`${styles.improve} ${styles.rise}`}>
+            <li key="0">Whoever finds you can write to you with one tap</li>
+            <li key="1">No old dates: always up to date</li>
+            <li key="2">All your ceremonies in one place, with your photos</li>
+            <li key="3">It looks good on a phone</li>
+            <li key="4">It opens fast, even with a weak signal</li>
+            <li key="5">In Spanish and in English, for those who travel</li>
+            <li key="6">Easier to find on Google</li>
+          </ul>
         </section>
 
         {/* Photo band */}

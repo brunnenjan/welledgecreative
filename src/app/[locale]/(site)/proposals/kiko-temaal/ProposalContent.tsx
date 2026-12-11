@@ -109,31 +109,6 @@ const NEW = [
   },
 ];
 
-// Left: checked on kikotemaalcacao.com on 10 December 2026. Right: the draft of the new website.
-const COMPARE: [string, string][] = [
-  [
-    "El botón de la ceremonia de cacao no lleva a ningún lado.",
-    "Cada botón abre tu WhatsApp con un mensaje listo.",
-  ],
-  [
-    "Las fechas anunciadas ya pasaron.",
-    "Sin fechas viejas: cada persona pide el día que le queda bien.",
-  ],
-  [
-    "Páginas de prueba con texto de ejemplo y una dirección inventada.",
-    "Solo tus páginas, con tu dirección en San Juan La Laguna.",
-  ],
-  ["Solo en inglés.", "En español. El inglés lo agregamos en el primer paso."],
-  [
-    "En Google se llama “Home - kikotemaalcacao.com”.",
-    "Título y descripción con Ki'Kotemaal Kakaw, Nana Mimi y la ceremonia de cacao.",
-  ],
-  [
-    "Unos 12 MB al abrir la página.",
-    "Unos 2,5 MB al abrir: carga rápido también con poca señal.",
-  ],
-];
-
 const LAUNCH = [
   "Revisamos juntos todos los textos, las duraciones y los significados de los Nahuales",
   "Tu web también en inglés, para quien viaja",
@@ -209,14 +184,12 @@ export default function ProposalContent() {
             <p className={styles.eyebrow}>
               Para Nana Mimi · Ki&apos;Kotemaal Kakaw
             </p>
-            <h1>Que cada persona que te busca encuentre su ceremonia.</h1>
+            <h1>Una web nueva con todo lo que hablamos entonces.</h1>
             <p className={styles.lead}>
-              Mimi, en agosto de 2025, cuando estuve contigo en San Juan, renové
-              tu logo, diseñé tus etiquetas y construí tu primera web en dos
-              semanas. Ahora te preparé algo más: el borrador de una web nueva,
-              con tus fotos, tus textos y tus piedras de los 20 Nahuales. Te
-              propongo publicarla, para que trabaje para ti cada día, también
-              mientras tú estás en el fuego o en el temazcal.
+              Mimi, en agosto de 2025 renové tu logo, diseñé tus etiquetas y
+              construí tu primera web. Ahora te preparé el borrador de una web
+              nueva, con tus fotos, tus textos y tus piedras de los 20 Nahuales.
+              Te propongo publicarla.
             </p>
             <p className={styles.signature}>Jan · Well Edge Creative</p>
           </div>
@@ -321,71 +294,26 @@ export default function ProposalContent() {
           </div>
         </section>
 
-        {/* Before and after */}
+        {/* What improves */}
         <section
           className={`${styles.wrap} ${styles.section}`}
           aria-labelledby="compare"
         >
           <div className={`${styles.head} ${styles.rise}`}>
-            <p className={styles.kicker}>Hoy y con la nueva web</p>
-            <h2 id="compare">Lo que podemos mejorar.</h2>
-            <p>
-              Miré tu web actual con calma el 10 de diciembre de 2026, en la
-              computadora y en el celular. Estos son los puntos que a veces
-              hacen que alguien que te busca no llegue a escribirte. En la nueva
-              web ya están cuidados.
-            </p>
+            <p className={styles.kicker}>Con la nueva web</p>
+            <h2 id="compare">Lo que mejora para ti</h2>
           </div>
-          <div
-            className={styles.compare}
-            role="table"
-            aria-label="Tu web hoy y la nueva web"
-          >
-            <div className={styles.compareHead} role="row">
-              <span role="columnheader">Tu web hoy</span>
-              <span role="columnheader">La nueva web</span>
-            </div>
-            {COMPARE.map(([before, after]) => (
-              <div
-                key={before}
-                className={`${styles.compareRow} ${styles.rise}`}
-                role="row"
-              >
-                <p role="cell">{before}</p>
-                <p role="cell">{after}</p>
-              </div>
-            ))}
-          </div>
-          <div className={styles.proofs}>
-            <figure className={`${styles.proof} ${styles.rise}`}>
-              <Img
-                name="shot-date"
-                widths={[1400, 2400]}
-                w={2400}
-                h={1267}
-                sizes="(max-width: 980px) 100vw, 580px"
-                alt="La ceremonia de cacao en tu web actual: próxima fecha 27 de diciembre de 2025, y el botón Book now"
-              />
-              <figcaption>
-                Tu web hoy: una fecha de hace un año y un botón que no lleva a
-                ningún lado.
-              </figcaption>
-            </figure>
-            <figure className={`${styles.proof} ${styles.rise}`}>
-              <Img
-                name="shot-about"
-                widths={[1400]}
-                w={1400}
-                h={875}
-                sizes="(max-width: 980px) 100vw, 580px"
-                alt="La página About de tu web actual con el texto de ejemplo de la plantilla"
-              />
-              <figcaption>
-                kikotemaalcacao.com/about: todavía la página de ejemplo de la
-                plantilla.
-              </figcaption>
-            </figure>
-          </div>
+          <ul className={`${styles.improve} ${styles.rise}`}>
+            <li key="0">Quien te encuentra, te escribe con un solo toque</li>
+            <li key="1">Sin fechas viejas: siempre al día</li>
+            <li key="2">
+              Todas tus ceremonias en un solo lugar, con tus fotos
+            </li>
+            <li key="3">Se ve bien en el celular</li>
+            <li key="4">Se abre rápido, también con poca señal</li>
+            <li key="5">En español y en inglés, para quien viaja</li>
+            <li key="6">Más fácil de encontrar en Google</li>
+          </ul>
         </section>
 
         {/* Photo band */}
