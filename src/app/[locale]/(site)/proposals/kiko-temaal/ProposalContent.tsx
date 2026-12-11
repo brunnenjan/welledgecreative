@@ -65,20 +65,20 @@ function Img({
 
 const BUILT = [
   {
-    title: "Tu logo renovado",
-    text: "Ki'Kotemaal Kakaw: el árbol de cacao y el búho, listo para la web, Instagram e impresión.",
+    title: "Tu logo y tus etiquetas",
+    text: "Renové tu logo: el árbol de cacao y el búho, listo para la web, Instagram e impresión. Diseñé también las etiquetas de tus tres tamaños de cacao: 200 g, 400 g y 1 kg.",
   },
   {
-    title: "Tus 10 experiencias",
-    text: "De la ceremonia de cacao y el fuego sagrado al temazcal, los cursos y la formación de facilitadoras, cada una con su descripción, duración e idiomas.",
-  },
-  {
-    title: "Tu historia",
-    text: "Desde tu bisabuela Ana Navichoc y “el lugar de los árboles de cacao” hasta tu camino como Aj'qij.",
+    title: "Tu primera web",
+    text: "Construí kikotemaalcacao.com: tus experiencias, tu historia y cómo reservar. Trabajamos juntos los textos y las fotos.",
   },
   {
     title: "Reservas directas",
     text: "Cada experiencia lleva a tu WhatsApp, sin intermediarios y sin comisiones.",
+  },
+  {
+    title: "Tu página en Tripadvisor",
+    text: "Te la configuré para que quienes te buscan puedan verte y dejar su opinión.",
   },
 ];
 
@@ -214,9 +214,9 @@ export default function ProposalContent() {
             </p>
             <h1>Que cada persona que te busca encuentre su ceremonia.</h1>
             <p className={styles.lead}>
-              Mimi, cuando estuve contigo en San Juan construimos tu web y
-              renovamos tu logo en dos semanas, como voluntario y con mucho
-              cariño. Ahora te preparé algo más: el borrador de una web nueva,
+              Mimi, en agosto de 2025, cuando estuve contigo en San Juan, renové
+              tu logo, diseñé tus etiquetas y construí tu primera web en dos
+              semanas. Ahora te preparé algo más: el borrador de una web nueva,
               con tus fotos, tus textos y tus piedras de los 20 Nahuales. Te
               propongo publicarla, para que trabaje para ti cada día, también
               mientras tú estás en el fuego o en el temazcal.
@@ -228,12 +228,12 @@ export default function ProposalContent() {
         {/* What she already has */}
         <section className={`${styles.wrap} ${styles.section}`}>
           <div className={`${styles.head} ${styles.rise}`}>
-            <p className={styles.kicker}>Lo que ya tienes</p>
-            <h2>Tu medicina ya tiene su casa en internet.</h2>
+            <p className={styles.kicker}>Lo que hice en agosto de 2025</p>
+            <h2>Lo que ya tienes.</h2>
             <p>
-              La base está: tu logo, tus experiencias y tu historia en una sola
-              página, con reservas directas por WhatsApp. Esto es lo que
-              construimos juntos.
+              Tu logo, tus etiquetas, tu primera web con reservas directas por
+              WhatsApp y tu página en Tripadvisor. Es la base sobre la que
+              construí lo nuevo.
             </p>
           </div>
           <div className={`${styles.devices} ${styles.rise}`}>
@@ -436,7 +436,9 @@ export default function ProposalContent() {
             <h2 id="packages">Dos pasos, y lo demás cuando tú quieras.</h2>
             <p>
               La web nueva ya está hecha en borrador. Lo que falta es revisarla
-              contigo y ponerla en tu dominio.
+              contigo y ponerla en tu dominio. Es un proyecto de trabajo y
+              quiero que sea accesible para ti: te propongo un precio especial,
+              que vemos juntos con calma.
             </p>
           </div>
           <div className={styles.packages}>
@@ -555,8 +557,9 @@ export default function ProposalContent() {
             <p>
               Abre el borrador, míralo con calma y dime qué te gusta y qué
               cambiarías. Con tu sí, en tres semanas está en
-              kikotemaalcacao.com. El precio y la forma de pago los acordamos
-              juntos antes de empezar.
+              kikotemaalcacao.com. Es un proyecto de trabajo y quiero que sea
+              accesible para ti: te propongo un precio especial, y la forma de
+              pago la acordamos juntos antes de empezar.
             </p>
             <div className={styles.sign}>
               <img
