@@ -21,6 +21,8 @@ export default function CookieConsent() {
     } else if (stored === "denied") {
       setConsent("declined");
     }
+    // Inside a preview frame (a proposal showing a draft site), the page around it asks once.
+    if (window.self !== window.top) return;
     setIsReady(true);
   }, []);
 
@@ -71,9 +73,13 @@ export default function CookieConsent() {
           aria-label="Cookie settings"
         >
           <div>
-            <h2 className="text-lg font-semibold text-slate-100">Cookies &amp; Analytics</h2>
+            <h2 className="text-lg font-semibold text-slate-100">
+              Cookies &amp; Analytics
+            </h2>
             <p className="mt-2 text-sm text-slate-300 leading-relaxed">
-              I use optional cookies to measure traffic, understand how the site is used, and improve marketing efforts. You can change your decision at any time in the privacy policy.
+              I use optional cookies to measure traffic, understand how the site
+              is used, and improve marketing efforts. You can change your
+              decision at any time in the privacy policy.
             </p>
           </div>
           <div className="cookie-banner__buttons">

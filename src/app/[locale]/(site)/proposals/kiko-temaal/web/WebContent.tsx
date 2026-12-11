@@ -2,10 +2,18 @@
 /* eslint-disable @next/next/no-img-element -- pre-sized WebP files with their own srcSet. */
 
 import Link from "next/link";
-import { type RefObject, useEffect, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  type RefObject,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   ASSETS,
   BENEFITS,
+  DIMS,
+  FOCUS,
   BOOKABLE,
   FAQ,
   GALLERY,
@@ -48,17 +56,26 @@ function Img({
   sizes,
   className,
   eager,
+  style,
 }: {
   name: string;
   alt: string;
   sizes: string;
   className?: string;
   eager?: boolean;
+  style?: CSSProperties;
 }) {
   const widths = widthsOf(name);
   return (
     <img
       className={className}
+      width={DIMS[name]?.[0]}
+      height={DIMS[name]?.[1]}
+      style={
+        FOCUS[name] || style
+          ? { objectPosition: FOCUS[name], ...style }
+          : undefined
+      }
       src={`${ASSETS}/${name}-${widths[Math.min(1, widths.length - 1)]}.webp`}
       srcSet={widths.map((x) => `${ASSETS}/${name}-${x}.webp ${x}w`).join(", ")}
       sizes={sizes}
@@ -178,7 +195,9 @@ export default function WebContent({ fonts }: { fonts: string }) {
     <div ref={pageRef} className={`${s.page} ${fonts}`} lang="es">
       <p className={s.draft}>
         Borrador de la nueva web, por Well Edge Creative ·{" "}
-        <Link href="/en/proposals/kiko-temaal">Ver la propuesta</Link>
+        <Link href="/en/proposals/kiko-temaal" target="_top">
+          Ver la propuesta
+        </Link>
       </p>
 
       <header className={s.top}>
@@ -671,13 +690,21 @@ export default function WebContent({ fonts }: { fonts: string }) {
 
         {/* Moments */}
         <section className={s.gallery} aria-label="Momentos">
-          {GALLERY.map((g) => (
-            <Img
-              key={g}
-              name={g}
-              alt=""
-              sizes="(max-width: 640px) 50vw, 33vw"
-            />
+          {GALLERY.map((row) => (
+            <div key={row.join()} className={s.galleryRow}>
+              {row.map((g) => {
+                const ratio = DIMS[g][0] / DIMS[g][1];
+                return (
+                  <Img
+                    key={g}
+                    name={g}
+                    alt=""
+                    sizes="(max-width: 640px) 100vw, 40vw"
+                    style={{ flex: `${ratio} 1 ${Math.round(ratio * 230)}px` }}
+                  />
+                );
+              })}
+            </div>
           ))}
         </section>
 

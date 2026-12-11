@@ -180,3 +180,31 @@
   .compareHead span:first-child { display: none; }
   .compareHead span:last-child { display: none; }
 }
+
+/* Live website inside the proposal */
+.live { margin: clamp(28px, 4vw, 44px) 0 clamp(36px, 5vw, 56px); }
+.liveBar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.liveToggle { display: inline-flex; padding: 4px; border-radius: 999px; background: rgb(58 32 22 / 0.08); }
+.liveToggle button { border: 0; border-radius: 999px; padding: 9px 18px; font: inherit; font-size: 0.92rem; font-weight: 600; color: var(--soft); background: transparent; cursor: pointer; }
+.liveToggle button[aria-pressed="true"] { background: var(--cacao); color: #fff; }
+.liveOpen { font-size: 0.92rem; font-weight: 600; color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+.liveDesk, .livePhone { margin: 0 auto; border: 10px solid var(--cacao); background: var(--cacao); box-shadow: 0 30px 60px -30px rgb(58 32 22 / 0.55); overflow: hidden; }
+.liveDesk { border-radius: 14px; }
+.livePhone { width: 390px; max-width: 100%; border-radius: 34px; }
+.liveChrome { display: flex; align-items: center; gap: 6px; padding: 0 4px 8px; }
+.liveChrome span { width: 9px; height: 9px; border-radius: 50%; background: rgb(255 255 255 / 0.3); }
+.liveChrome em { margin-left: 10px; font-style: normal; font-size: 0.78rem; color: rgb(255 255 255 / 0.7); }
+.livePhone .liveChrome { justify-content: center; }
+.livePhone .liveChrome span { display: none; }
+.liveFrame { display: block; width: 100%; height: min(720px, 78vh); border: 0; border-radius: 4px; background: #fff; }
+.livePhone .liveFrame { height: min(760px, 80vh); border-radius: 22px; }
+.page .liveHint { margin-top: 14px; text-align: center; font-size: 0.92rem; color: var(--soft); }
+@media (max-width: 900px) {
+  .liveToggle { display: none; }
+  .liveDesk { border-width: 6px; border-radius: 24px; }
+  .liveFrame { height: 70vh; }
+}
+@media (max-width: 900px) {
+  .liveBar { display: none; }
+  .liveDesk { margin-inline: -12px; border-width: 5px; border-radius: 20px; }
+}

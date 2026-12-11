@@ -6,12 +6,20 @@
  */
 
 export const WHATSAPP = "50255767184";
-export const wa = (text: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+export const wa = (text: string) =>
+  `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
 export const ASSETS = "/proposals/kiko-temaal/web";
 
 /** Ceremonies and sessions: bookable any day, in a few hours. */
-export type Session = { id: string; name: string; line: string; text: string; duration: string; img: string };
+export type Session = {
+  id: string;
+  name: string;
+  line: string;
+  text: string;
+  duration: string;
+  img: string;
+};
 
 export const SESSIONS: Session[] = [
   {
@@ -106,7 +114,13 @@ export const PROGRAMS: Program[] = [
       ["Idiomas", "Español e inglés"],
       ["Al terminar", "Certificado"],
     ],
-    learn: ["La historia de la semilla del cacao", "El cacao en la cultura maya", "El mes maya", "Ofrendas al fuego en los altares de las montañas", "Guiar tus propios círculos de cacao"],
+    learn: [
+      "La historia de la semilla del cacao",
+      "El cacao en la cultura maya",
+      "El mes maya",
+      "Ofrendas al fuego en los altares de las montañas",
+      "Guiar tus propios círculos de cacao",
+    ],
     img: "drum-smoke",
     cta: "Quiero información sobre el Training de cacao.",
   },
@@ -122,7 +136,13 @@ export const PROGRAMS: Program[] = [
       ["Idiomas", "Español e inglés"],
       ["Incluye", "La lectura de tu cruz maya"],
     ],
-    learn: ["Los 20 nahuales", "Tu cruz maya", "Tus nahuales de fecundación y de destino", "Los nahuales que te equilibran", "Cuándo hacer ofrendas de fuego"],
+    learn: [
+      "Los 20 nahuales",
+      "Tu cruz maya",
+      "Tus nahuales de fecundación y de destino",
+      "Los nahuales que te equilibran",
+      "Cuándo hacer ofrendas de fuego",
+    ],
     img: "fire-circle",
     cta: "Quiero información sobre el curso de Calendario maya.",
   },
@@ -138,7 +158,12 @@ export const PROGRAMS: Program[] = [
       ["Formato", "Presencial en San Juan La Laguna"],
       ["Idiomas", "Español e inglés"],
     ],
-    learn: ["El masaje para dar a otras personas", "Limpieza energética del linaje", "En el avanzado: hierbas medicinales para el útero", "Apoyo a los procesos femeninos"],
+    learn: [
+      "El masaje para dar a otras personas",
+      "Limpieza energética del linaje",
+      "En el avanzado: hierbas medicinales para el útero",
+      "Apoyo a los procesos femeninos",
+    ],
     img: "massage",
     cta: "Quiero información sobre el curso de masaje abdominal.",
   },
@@ -154,50 +179,157 @@ export const PROGRAMS: Program[] = [
       ["Ceremonias", "Fuego, cacao y tabaco"],
       ["Próxima edición", "Fechas por anunciar"],
     ],
-    learn: ["Ofrendas en los altares sagrados", "La energía de cada nahual del día", "La cultura y la cocina tz'utujil", "Interpretación español e inglés"],
+    learn: [
+      "Ofrendas en los altares sagrados",
+      "La energía de cada nahual del día",
+      "La cultura y la cocina tz'utujil",
+      "Interpretación español e inglés",
+    ],
     img: "yurt-group",
     cta: "Quiero saber cuándo es la próxima Peregrinación del W'ayeb.",
   },
 ];
 
 /** Every bookable thing, for the booking form. */
-export const BOOKABLE = [...SESSIONS.map((x) => ({ id: x.id, name: x.name })), ...PROGRAMS.map((x) => ({ id: x.id, name: x.name }))];
+export const BOOKABLE = [
+  ...SESSIONS.map((x) => ({ id: x.id, name: x.name })),
+  ...PROGRAMS.map((x) => ({ id: x.id, name: x.name })),
+];
 
 /** How a Conexión Kakaw goes, in Nana Mimi's own description, split into four moments. */
 export const STEPS = [
-  { title: "Llegas al círculo", text: "Un espacio tranquilo y seguro en San Juan La Laguna. Solo necesitas un corazón abierto.", img: "lake-flowers" },
-  { title: "Conoces el cacao", text: "Nana Mimi te explica el cacao, su medicina y la energía del día en el calendario maya.", img: "grinding" },
-  { title: "Tejes tu energía", text: "En cada toma de cacao tejes tu energía con la de tu nahual de nacimiento.", img: "serving" },
-  { title: "Sueltas y abres el corazón", text: "Meditamos para conectar con lo que estás lista o listo para liberar.", img: "mandala" },
+  {
+    title: "Llegas al círculo",
+    text: "Un espacio tranquilo y seguro en San Juan La Laguna. Solo necesitas un corazón abierto.",
+    img: "lake-flowers",
+  },
+  {
+    title: "Conoces el cacao",
+    text: "Nana Mimi te explica el cacao, su medicina y la energía del día en el calendario maya.",
+    img: "grinding",
+  },
+  {
+    title: "Tejes tu energía",
+    text: "En cada toma de cacao tejes tu energía con la de tu nahual de nacimiento.",
+    img: "serving",
+  },
+  {
+    title: "Sueltas y abres el corazón",
+    text: "Meditamos para conectar con lo que estás lista o listo para liberar.",
+    img: "mandala",
+  },
 ];
 
-export const GALLERY = ["fire-group", "flowers-hands", "group-beach", "forest-ceremony", "offering", "garden-yoga"];
+export const GALLERY = [
+  ["group-beach", "flowers-hands", "fire-group"],
+  ["forest-ceremony", "garden-yoga", "yurt-group"],
+];
 
 /**
  * The twenty Nahuales in the order of Nana Mimi's stones, B'atz first, with her spellings.
  * Each stone photo is /nahual/<number>.webp.
  */
 export const NAHUALES: { name: string; sign: string; text: string }[] = [
-  { name: "B'atz", sign: "El hilo", text: "El tejido del tiempo, las artes y el principio de todo." },
-  { name: "E'", sign: "El camino", text: "El viaje, el destino, los pasos de la vida." },
-  { name: "Aj", sign: "La caña", text: "El hogar, la familia, la abundancia de la milpa." },
-  { name: "Ix", sign: "El jaguar", text: "La Madre Tierra, la mujer, los altares de las montañas y la magia." },
-  { name: "T'zikin", sign: "El pájaro", text: "La libertad, la visión desde lo alto, la abundancia." },
-  { name: "Ajmaq", sign: "El perdón", text: "Los ancestros, el perdón y aprender del error." },
-  { name: "Noj", sign: "La sabiduría", text: "La mente, las ideas y el buen consejo." },
-  { name: "Tijax", sign: "La obsidiana", text: "La sanación, cortar lo que hace daño." },
-  { name: "Kawoq", sign: "La tormenta", text: "La comunidad, la familia y las comadronas." },
-  { name: "Ajpu", sign: "El sol", text: "La luz, la victoria y el camino del espíritu." },
-  { name: "Imox", sign: "El agua", text: "Las aguas y las emociones, la intuición y lo que aún no se ve." },
-  { name: "I'q", sign: "El viento", text: "El aliento de la vida, la palabra y la comunicación." },
-  { name: "Aq'abal", sign: "El amanecer", text: "La luz que nace de la oscuridad, los nuevos comienzos." },
-  { name: "K'at", sign: "La red", text: "Lo que une y lo que enreda; la red que guarda las semillas." },
-  { name: "K'an", sign: "La serpiente", text: "La energía que se mueve, la sabiduría del cuerpo." },
-  { name: "K'eme", sign: "Los ancestros", text: "Morir y renacer. El búho de nuestro logo es K'eme: los abuelos que nos acompañan." },
-  { name: "Kej", sign: "El venado", text: "La fuerza, el equilibrio y los cuatro rumbos." },
-  { name: "Q'anil", sign: "La semilla", text: "La fertilidad, la abundancia, los colores del maíz." },
-  { name: "Toj", sign: "La ofrenda", text: "La gratitud, el pago a la vida, el fuego." },
-  { name: "T'zi", sign: "El perro", text: "La lealtad, la autoridad, la justicia." },
+  {
+    name: "B'atz",
+    sign: "El hilo",
+    text: "El tejido del tiempo, las artes y el principio de todo.",
+  },
+  {
+    name: "E'",
+    sign: "El camino",
+    text: "El viaje, el destino, los pasos de la vida.",
+  },
+  {
+    name: "Aj",
+    sign: "La caña",
+    text: "El hogar, la familia, la abundancia de la milpa.",
+  },
+  {
+    name: "Ix",
+    sign: "El jaguar",
+    text: "La Madre Tierra, la mujer, los altares de las montañas y la magia.",
+  },
+  {
+    name: "T'zikin",
+    sign: "El pájaro",
+    text: "La libertad, la visión desde lo alto, la abundancia.",
+  },
+  {
+    name: "Ajmaq",
+    sign: "El perdón",
+    text: "Los ancestros, el perdón y aprender del error.",
+  },
+  {
+    name: "Noj",
+    sign: "La sabiduría",
+    text: "La mente, las ideas y el buen consejo.",
+  },
+  {
+    name: "Tijax",
+    sign: "La obsidiana",
+    text: "La sanación, cortar lo que hace daño.",
+  },
+  {
+    name: "Kawoq",
+    sign: "La tormenta",
+    text: "La comunidad, la familia y las comadronas.",
+  },
+  {
+    name: "Ajpu",
+    sign: "El sol",
+    text: "La luz, la victoria y el camino del espíritu.",
+  },
+  {
+    name: "Imox",
+    sign: "El agua",
+    text: "Las aguas y las emociones, la intuición y lo que aún no se ve.",
+  },
+  {
+    name: "I'q",
+    sign: "El viento",
+    text: "El aliento de la vida, la palabra y la comunicación.",
+  },
+  {
+    name: "Aq'abal",
+    sign: "El amanecer",
+    text: "La luz que nace de la oscuridad, los nuevos comienzos.",
+  },
+  {
+    name: "K'at",
+    sign: "La red",
+    text: "Lo que une y lo que enreda; la red que guarda las semillas.",
+  },
+  {
+    name: "K'an",
+    sign: "La serpiente",
+    text: "La energía que se mueve, la sabiduría del cuerpo.",
+  },
+  {
+    name: "K'eme",
+    sign: "Los ancestros",
+    text: "Morir y renacer. El búho de nuestro logo es K'eme: los abuelos que nos acompañan.",
+  },
+  {
+    name: "Kej",
+    sign: "El venado",
+    text: "La fuerza, el equilibrio y los cuatro rumbos.",
+  },
+  {
+    name: "Q'anil",
+    sign: "La semilla",
+    text: "La fertilidad, la abundancia, los colores del maíz.",
+  },
+  {
+    name: "Toj",
+    sign: "La ofrenda",
+    text: "La gratitud, el pago a la vida, el fuego.",
+  },
+  {
+    name: "T'zi",
+    sign: "El perro",
+    text: "La lealtad, la autoridad, la justicia.",
+  },
 ];
 
 /**
@@ -220,11 +352,75 @@ export const BENEFITS = [
 ];
 
 export const FAQ = [
-  { q: "¿Cuánto cuesta?", a: "Depende de la experiencia y de cuántas personas son. Escríbenos por WhatsApp y Nana Mimi te dice el precio y los días libres." },
-  { q: "¿Necesito experiencia?", a: "No. Solo un corazón abierto. Todas las experiencias son para quien llega por primera vez y para quien ya camina este camino." },
+  {
+    q: "¿Cuánto cuesta?",
+    a: "Depende de la experiencia y de cuántas personas son. Escríbenos por WhatsApp y Nana Mimi te dice el precio y los días libres.",
+  },
+  {
+    q: "¿Necesito experiencia?",
+    a: "No. Solo un corazón abierto. Todas las experiencias son para quien llega por primera vez y para quien ya camina este camino.",
+  },
   { q: "¿En qué idioma?", a: "En español y en inglés." },
-  { q: "¿Dónde es?", a: "En San Juan La Laguna, a orillas del lago Atitlán: 7a calle." },
-  { q: "¿Puedo reservar el día que me quede bien?", a: "Sí. Las ceremonias y sesiones se pueden reservar en privado cualquier día: escríbenos y buscamos la fecha juntos." },
-  { q: "¿Qué hace diferente su cacao?", a: "Lo elaboramos nosotros a mano y lo damos en su estado natural, sin agregar otros ingredientes, para que el viaje de cada persona sea directamente con la medicina del cacao." },
-  { q: "¿Cómo reservo?", a: "Elige tu experiencia, la fecha y cuántas personas son. El mensaje llega listo al WhatsApp de Nana Mimi." },
+  {
+    q: "¿Dónde es?",
+    a: "En San Juan La Laguna, a orillas del lago Atitlán: 7a calle.",
+  },
+  {
+    q: "¿Puedo reservar el día que me quede bien?",
+    a: "Sí. Las ceremonias y sesiones se pueden reservar en privado cualquier día: escríbenos y buscamos la fecha juntos.",
+  },
+  {
+    q: "¿Qué hace diferente su cacao?",
+    a: "Lo elaboramos nosotros a mano y lo damos en su estado natural, sin agregar otros ingredientes, para que el viaje de cada persona sea directamente con la medicina del cacao.",
+  },
+  {
+    q: "¿Cómo reservo?",
+    a: "Elige tu experiencia, la fecha y cuántas personas son. El mensaje llega listo al WhatsApp de Nana Mimi.",
+  },
 ];
+
+/** Where the faces are in each photo (object-position), so a crop never cuts a head. */
+export const FOCUS: Record<string, string> = {
+  serving: "50% 0%",
+  "lake-flowers": "50% 25%",
+  grinding: "50% 30%",
+  mandala: "50% 0%",
+  "fire-flowers": "50% 40%",
+  temazcal: "50% 20%",
+  massage: "50% 38%",
+  beans: "50% 30%",
+  teaching: "50% 55%",
+  "drum-smoke": "50% 0%",
+  "fire-circle": "50% 8%",
+  "yurt-group": "50% 100%",
+  "lake-pods": "50% 40%",
+  "group-fire": "50% 14%",
+  "lake-raise": "55% 40%",
+};
+
+/** Natural size of each photo, so the browser reserves the space before it loads and nothing jumps. */
+export const DIMS: Record<string, [number, number]> = {
+  beans: [480, 856],
+  cooking: [640, 800],
+  "drum-smoke": [640, 853],
+  "fire-circle": [640, 853],
+  "fire-flowers": [640, 853],
+  "fire-group": [640, 480],
+  "flowers-hands": [640, 853],
+  "forest-ceremony": [640, 480],
+  "garden-yoga": [640, 480],
+  grinding: [480, 856],
+  "group-beach": [640, 480],
+  "group-fire": [640, 485],
+  "herbal-tub": [640, 853],
+  "lake-flowers": [640, 853],
+  "lake-pods": [640, 1138],
+  "lake-raise": [640, 457],
+  mandala: [640, 853],
+  massage: [640, 853],
+  offering: [640, 1385],
+  serving: [640, 853],
+  teaching: [640, 1385],
+  temazcal: [640, 853],
+  "yurt-group": [640, 480],
+};

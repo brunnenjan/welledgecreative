@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import Header from "@/components/Header";
 import ProposalMotion from "../ProposalMotion";
+import LivePreview from "./LivePreview";
 import styles from "./kiko.module.css";
 
 // A warm serif close to the one on kikotemaalcacao.com, with a plain sans for reading.
@@ -272,7 +273,7 @@ export default function ProposalContent() {
           <div className={`${styles.wrap} ${styles.section}`}>
             <div className={`${styles.head} ${styles.rise}`}>
               <p className={styles.kicker}>Tu nueva web</p>
-              <h2 id="preview">Ya existe. Puedes abrirla y probarla.</h2>
+              <h2 id="preview">Ya existe. Pruébala aquí mismo.</h2>
               <p>
                 Una web tranquila, en español, que invita a vivir una ceremonia
                 de cacao contigo. Todo lo que ves está hecho con tus propias
@@ -285,28 +286,7 @@ export default function ProposalContent() {
                 Abrir tu nueva web
               </Link>
             </div>
-            <div className={`${styles.devices} ${styles.rise}`}>
-              <figure className={styles.laptop}>
-                <Img
-                  name="new-desktop"
-                  widths={[1400, 2160]}
-                  w={2160}
-                  h={1350}
-                  sizes="(max-width: 900px) 100vw, 860px"
-                  alt="Tu nueva web en la computadora: Ceremonia de cacao con Nana Mimi"
-                />
-              </figure>
-              <figure className={styles.phone}>
-                <Img
-                  name="new-mobile"
-                  widths={[600, 1170]}
-                  w={1170}
-                  h={2532}
-                  sizes="240px"
-                  alt="Tu nueva web en el celular"
-                />
-              </figure>
-            </div>
+            <LivePreview />
             <ul className={styles.previewList}>
               {NEW.map((n) => (
                 <li key={n.title} className={styles.rise}>
