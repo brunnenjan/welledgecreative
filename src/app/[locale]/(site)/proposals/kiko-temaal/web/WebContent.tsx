@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- pre-sized WebP files with their own srcSet. */
 
+import Link from "next/link";
 import { type RefObject, useEffect, useRef, useState } from "react";
 import {
   ASSETS,
@@ -176,7 +177,8 @@ export default function WebContent({ fonts }: { fonts: string }) {
   return (
     <div ref={pageRef} className={`${s.page} ${fonts}`} lang="es">
       <p className={s.draft}>
-        Borrador de la nueva web, por Well Edge Creative
+        Borrador de la nueva web, por Well Edge Creative ·{" "}
+        <Link href="/en/proposals/kiko-temaal">Ver la propuesta</Link>
       </p>
 
       <header className={s.top}>
