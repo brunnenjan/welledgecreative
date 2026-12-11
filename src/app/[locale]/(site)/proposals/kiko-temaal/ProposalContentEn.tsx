@@ -456,13 +456,13 @@ export default function ProposalContentEn() {
             <div className={styles.sign}>
               <img
                 src="/assets/profile/profile-jan-2026-v3.webp"
-                alt="Jan Brunnenkant"
+                alt="Jan"
                 width={1254}
                 height={1254}
                 loading="lazy"
               />
               <p>
-                <span>Jan Brunnenkant</span>
+                <span>Jan</span>
                 Well Edge Creative
               </p>
             </div>
