@@ -17,6 +17,9 @@ import {
   BOOKABLE,
   FAQ,
   GALLERY,
+  REVIEWS,
+  SOURCES,
+  type Review,
   NAHUALES,
   PROGRAMS,
   SESSIONS,
@@ -119,6 +122,92 @@ const niceDate = (iso: string) =>
 const stone = (i: number) => `${ASSETS}/nahual/${i + 1}.webp`;
 
 const OTHERS = SESSIONS.filter((x) => x.id !== "conexion");
+
+const EXCERPT = 230;
+function excerptOf(text: string) {
+  const flat = text.replace(/\s+/g, " ").trim();
+  if (flat.length <= EXCERPT + 40) return null;
+  const cut = flat.slice(0, EXCERPT);
+  const sentence = Math.max(
+    cut.lastIndexOf(". "),
+    cut.lastIndexOf("! "),
+    cut.lastIndexOf("? "),
+  );
+  if (sentence > 110) return `${cut.slice(0, sentence + 1)} …`;
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,.;:!¡¿?\s]+$/, "")}…`;
+}
+
+function ReviewCard({ r }: { r: Review }) {
+  const [open, setOpen] = useState(false);
+  const short = excerptOf(r.text);
+  const paragraphs = r.text.split("\n").filter(Boolean);
+  return (
+    <li className={s.review}>
+      <p className={s.stars} aria-label="5 estrellas">
+        ★★★★★
+      </p>
+      {r.title && <h3 lang={r.lang}>{r.title}</h3>}
+      <blockquote lang={r.lang}>
+        {short && !open ? (
+          <p>{short}</p>
+        ) : (
+          paragraphs.map((p) => <p key={p.slice(0, 24)}>{p}</p>)
+        )}
+      </blockquote>
+      {short && (
+        <button
+          type="button"
+          className={s.more}
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? "Ver menos" : "Ver más"}
+        </button>
+      )}
+      <p className={s.reviewer}>
+        {r.name}
+        {r.when ? ` · ${r.when}` : ""}
+      </p>
+    </li>
+  );
+}
+
+function Reviews() {
+  const [src, setSrc] = useState<"google" | "tripadvisor">("google");
+  const meta = SOURCES[src];
+  return (
+    <>
+      <div
+        className={s.reviewTabs}
+        role="group"
+        aria-label="Fuente de las opiniones"
+      >
+        {(Object.keys(SOURCES) as (keyof typeof SOURCES)[]).map((k) => (
+          <button
+            key={k}
+            type="button"
+            aria-pressed={src === k}
+            onClick={() => setSrc(k)}
+          >
+            <span aria-hidden="true">★ </span>
+            {SOURCES[k].rating} en {SOURCES[k].label}
+            <small>{SOURCES[k].count} opiniones</small>
+          </button>
+        ))}
+      </div>
+      <ul className={s.reviewList}>
+        {REVIEWS[src].map((r) => (
+          <ReviewCard key={src + r.name} r={r} />
+        ))}
+      </ul>
+      <p className={s.reviewsMore}>
+        <a href={meta.url} target="_blank" rel="noopener noreferrer">
+          Ver las {meta.count} opiniones en {meta.label}
+        </a>
+      </p>
+    </>
+  );
+}
 
 export default function WebContent({ fonts }: { fonts: string }) {
   const pageRef = useRef<HTMLDivElement>(null);
@@ -685,6 +774,20 @@ export default function WebContent({ fonts }: { fonts: string }) {
                 </p>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* What guests say, from Google and Tripadvisor */}
+        <section
+          className={`${s.reviews} ${s.sand}`}
+          aria-labelledby="opiniones"
+        >
+          <div className={`${s.wrap} ${s.section}`}>
+            <div className={s.head} data-reveal>
+              <p className={s.eyebrow}>Opiniones</p>
+              <h2 id="opiniones">Lo que dicen quienes ya vinieron</h2>
+            </div>
+            <Reviews />
           </div>
         </section>
 

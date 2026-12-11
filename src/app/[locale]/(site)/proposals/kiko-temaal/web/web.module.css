@@ -328,3 +328,21 @@
   .brand { gap: 8px; font-size: 1rem; }
   .page .brand img { width: 34px; }
 }
+
+/* Reviews from Google and Tripadvisor */
+.reviewTabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+.reviewTabs button { display: inline-flex; align-items: baseline; gap: 6px; padding: 11px 20px; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper); font: inherit; font-weight: 700; color: var(--soft); cursor: pointer; }
+.reviewTabs button span { color: #d9a21b; }
+.reviewTabs button small { font-size: 0.82rem; font-weight: 500; }
+.reviewTabs button[aria-pressed="true"] { border-color: var(--cacao); background: var(--cacao); color: #fff; }
+.reviewList { columns: 2; column-gap: 22px; }
+.review { break-inside: avoid; margin-bottom: 22px; padding: 26px 28px; border-radius: var(--radius); background: var(--paper); box-shadow: 0 1px 2px rgb(42 24 16 / 0.06), 0 12px 30px -24px rgb(42 24 16 / 0.4); }
+.stars { color: #d9a21b; letter-spacing: 2px; }
+.page .review h3 { margin-top: 8px; font-size: 1.25rem; color: var(--cacao); }
+.page .review blockquote { margin: 10px 0 0; }
+.page .review blockquote p { margin-top: 10px; font-size: 1rem; color: var(--ink); }
+.page .more { margin-top: 10px; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--red); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.page .reviewer { margin-top: 14px; font-size: 0.86rem; font-weight: 700; color: var(--brown); }
+.page .reviewsMore { margin-top: 12px; text-align: center; font-weight: 700; }
+.reviewsMore a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) { .reviewList { columns: 1; } }

@@ -424,3 +424,80 @@ export const DIMS: Record<string, [number, number]> = {
   temazcal: [640, 853],
   "yurt-group": [640, 480],
 };
+
+/**
+ * Real reviews of Ki'Kotemaal, copied word for word from the public Google Maps listing and the public
+ * Tripadvisor page on 11 December 2026. Nothing is edited. Translated Tripadvisor reviews are marked.
+ */
+export type Review = {
+  name: string;
+  text: string;
+  when?: string;
+  title?: string;
+  note?: string;
+  lang?: "en";
+};
+export const SOURCES = {
+  google: {
+    label: "Google",
+    rating: "5,0",
+    count: 27,
+    url: "https://www.google.com/maps?cid=11058392058237904952",
+  },
+  tripadvisor: {
+    label: "Tripadvisor",
+    rating: "5,0",
+    count: 9,
+    url: "https://www.tripadvisor.com/Attraction_Review-g1065829-d33376309-Reviews-Ki_Kotemaal_Kakaw-San_Juan_la_Laguna_Lake_Atitlan_Solola_Department_Western_Hig.html",
+  },
+} as const;
+export const REVIEWS: Record<"google" | "tripadvisor", Review[]> = {
+  google: [
+    {
+      name: "Adrian Aguado",
+      text: "Ha sido una experiencia maravillosa y muy especial. La lectura de nuestros Nahuales y la ceremonia del fuego sagrado han sido momentos muy emotivos que recordaremos con muchísimo cariño.\n\nNana Mimi es una gran ajq'ij, que transmite confianza, sabiduría y cercanía. Desde el primer momento nos hemos sentido acogidos y hemos percibido una gran profesionalidad, tanto en sus explicaciones como en la manera de acompañarnos durante toda la experiencia.\n\nNos llevamos un recuerdo precioso y una experiencia que recomendamos de corazón a cualquier persona que visite San Juan La Laguna y quiera acercarse a la cultura y espiritualidad maya.\n\n¡Muchísimas gracias, Nana Mimi, por compartir este momento tan especial con nosotros!",
+    },
+    {
+      name: "Anna",
+      text: "Hicimos la ceremonia del cacao en pareja con Mimi y fue una experiencia muy enriquecedora. Cada uno as su modo, pero ambos conseguimos llegar a un nivel profundo de introspección que se centró en aspectos diferentes de nuestras vidas y se manifestó de también de formas distintas. Mimi realiza la ceremonia con mucho cariño y respeto hacia una tradición que se ha ido transmitiendo de mujer a mujer en su familia y te hace sentir cómoda y tranquila. Si buscas una experiencia auténtica y pausada, lejos de atracciones turísticas, esta ceremonia te gustará.",
+    },
+    {
+      name: "Anna Maria Malinowska",
+      text: "Creo que no puede haber una mejor experiencia que participar en una ceremonia de cacao en su lugar de su origen y donde se ha ido practicando durante siglos. Eso sí, olvídate de las imágenes de estar en círculo, agarrados de las manos y cantando canciones que puedes conocer de las redes sociales. Este es un proceso puro y real de reconexión, que te muestra tus luces y sombras, y Mimi te guía en ello. Nana Mimi tiene un conocimiento espiritual que estuvo siendo pasado de generación en generación y se nota la autenticidad y conexión que tiene con los espíritus y sus guias. Con su actitud humilde y corazón abierto acoge a cualquiera con calidez, siempre respetando los límites, tanto físicos como de apertura emocional. Para mí ha resultado ser una experiencia trascendental.\nRecibí también el masaje abdominal, o de útero, y me quedé asombrada con la precisión del diagnóstico energético.\nCualquier cosa que elijas, no saldrás defraudado. Mil gracias!",
+    },
+    {
+      name: "Claudia Burgos",
+      text: "Una experiencia increíble, muy recomendable! Gracias",
+    },
+  ],
+  tripadvisor: [
+    {
+      name: "Amy H",
+      when: "Feb 2026",
+      title: "Cacao ceremony",
+      lang: "en",
+      text: "We went to mimi to experience a Cacao ceremony, not knowing what to expect. It was truly transformative and eye opening. We received a full explanation of the Mayan calendar, followed by our own Mayan birth date reading. The cacao ceremony was emotionally intense and very spiritual, mimi has true Mayan heritage and wisdom.\nWe are very grateful for the experience.\n\nThank you Mimi!",
+    },
+    {
+      name: "Hari_Hertz",
+      when: "Feb 2026",
+      title: "Beautifully authentic Mayan cacao ceremony",
+      lang: "en",
+      text: "The cacao ceremony with Nana Mimi was very special and she creates a beautiful space to connect to the heart. Her wisdom and strong connection to ancestral traditions made this experience with her unforgettable, and I would recommend to anyone wanting the authentic experience of a Mayan cacao ceremony that works with and honours the relationship with cacao and to ancestral healing.",
+    },
+    {
+      name: "Mahalie K",
+      when: "Aug 2025",
+      title: "Amazing cacao ceremony with a blessed Ajq'ij",
+      lang: "en",
+      text: "My family, friends, and I had an amazing experience with cacao and Nana Mimi and her student Gabi. This is not a touristy activity, but an authentic, spiritual experience. Some of us had participated in cacao ceremonies before, but they did not compare to Nana Mimi. She is the real deal and we thoroughly appreciated her sharing cacao and a little about the Mayan cosmovision with us. We hope to return and continue learning from Nana Mimi for years to come. Maltiox Nana Mimi!",
+    },
+    {
+      name: "Hannah R",
+      when: "Dec 2025",
+      title: "Authentic. Powerful.",
+      lang: "en",
+      text: "I am so grateful to Mimi for sharing her ancestral knowledge and the traditions of her family with me. Each ceremony was carefully crafted and deeply healing. I feel lucky to have been able to crossed paths with Mimi 🩷",
+    },
+  ],
+};
