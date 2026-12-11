@@ -145,10 +145,10 @@ const LAUNCH = [
 ];
 
 const CARE = [
-  "Me mandas un audio o un mensaje por WhatsApp con tus nuevas fechas, y yo las pongo en la web",
-  "Actualizaciones técnicas y copias de seguridad, para que nada se rompa",
-  "Cambios pequeños de texto y fotos",
-  "Un resumen corto cada mes: visitas y mensajes de WhatsApp desde la web",
+  "Tres meses de soporte después de publicar: si algo técnico falla, lo arreglo sin costo",
+  "Después, me mandas un audio o un mensaje por WhatsApp con tus nuevas fechas, textos o fotos, y yo los pongo en la web",
+  "Pagas solo cuando necesitas un cambio. Sin pago mensual y sin compromiso",
+  "Si una persona voluntaria te ayuda, le explico cómo cambiar la web",
 ];
 
 const EXTRAS = [
@@ -183,7 +183,7 @@ const STEPS = [
   },
   {
     when: "Después",
-    what: "Si quieres, el cuidado mensual: tú me mandas las novedades, yo me encargo.",
+    what: "Cuando necesites un cambio, me mandas las novedades y yo me encargo. Sin pago mensual.",
   },
 ];
 
@@ -477,8 +477,10 @@ export default function ProposalContent() {
               {PRICES.launch && <p className={styles.price}>{PRICES.launch}</p>}
             </article>
             <article className={`${styles.package} ${styles.rise}`}>
-              <p className={styles.pkgTag}>02 · Cada mes · se puede cancelar</p>
-              <h3>Cuidado mensual</h3>
+              <p className={styles.pkgTag}>
+                02 · Cuando lo necesites · sin pago mensual
+              </p>
+              <h3>Cambios por pedido</h3>
               <p className={styles.pkgLead}>
                 Tú te ocupas de tus ceremonias. Yo me ocupo de que la web esté
                 al día.
