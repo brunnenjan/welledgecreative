@@ -468,9 +468,9 @@ export default function ProposalContentEn() {
             </div>
             <a
               className={styles.primary}
-              href={`mailto:${MAIL}?subject=${encodeURIComponent("Ki'Kotemaal Kakaw × Well Edge Creative")}`}
+              href={`https://wa.me/4915789150323?text=${encodeURIComponent("Hi Jan, I saw the proposal for the new Ki'Kotemaal website.")}`}
             >
-              Write to me
+              Write to me on WhatsApp
             </a>
             <p className={styles.mail}>{MAIL}</p>
           </div>
