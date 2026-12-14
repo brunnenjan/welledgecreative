@@ -56,7 +56,7 @@ function Backdrop({ wide, tall, alt, priority }: { wide: string; tall: string; a
 
 const GLANCE = [
   { number: "01", href: "#ideas", title: "Three ideas for the website", text: "What I promised in my email, with examples from your pages" },
-  { number: "02", href: "#german", title: "A test in German", text: "Guests from Germany, Austria and Switzerland, as a hypothesis" },
+  { number: "02", href: "#german", title: "A new market in Europe", text: "Guests from Germany, Austria and Switzerland" },
   { number: "03", href: "#packages", title: "Ways to start", text: "Clear scope, small first step" },
 ];
 
@@ -76,11 +76,30 @@ const LANDING_PAGES = [
   { title: "Ayurveda-Retreat bei Stress und Erschöpfung", text: "Your Stress Relief & Burnout Recovery programme, for people who need real rest." },
 ];
 
+// How visitors get to the German pages: without this, three pages are not yet a test.
+const REACH = [
+  { title: "Search in German", text: "Pages built for the terms people really type. This grows steadily and needs more than 90 days to show its full effect." },
+  { title: "A small ads test", text: "Optional. A modest Google Ads budget brings visitors within days, so the test gives a clear signal early." },
+  { title: "Tour operators", text: "The partner materials open a second way to the same guests." },
+  { title: "Tracking", text: "Every visit and enquiry is counted per page and per source." },
+];
+
+// Channels to look at together. Questions for the first call, not extra services.
+const PRESENCE = [
+  { area: "Google Business", ask: "How visible is YARA on Google Maps, and who looks after reviews and the profile?" },
+  { area: "TripAdvisor", ask: "What do travellers from abroad find there before they decide?" },
+  { area: "Booking & Expedia", ask: "How much of your occupancy depends on them, and at what commission?" },
+  { area: "Retreat platforms", ask: "Which ones bring the right guests, and which only cost?" },
+  { area: "Tour operators", ask: "Who already sells YARA in Europe, if anyone?" },
+  { area: "Direct bookings", ask: "What share books with you directly, and what would one more point be worth?" },
+  { area: "Enquiries & WhatsApp", ask: "Who answers, how fast, and what happens to those who go quiet?" },
+];
+
 const PACKAGES = [
   {
     key: "tuneup" as const,
     label: "Start small",
-    title: "Website tune-up",
+    title: "Booking & Website Optimization",
     text: "The three ideas from the top of this page, done properly.",
     points: [
       "Short first enquiry, health questions as a second step",
@@ -95,30 +114,31 @@ const PACKAGES = [
   {
     key: "test" as const,
     label: "The core idea",
-    title: "German market test",
-    text: "Find out with little risk whether German-speaking guests respond.",
+    title: "German Market Entry",
+    text: "Pages, visitors and numbers: a real test of the German-speaking market.",
     points: [
       "Three landing pages written in German, not machine-translated",
       "Enquiry form in German, prices in euro",
       "Getting there: flights, visa, transfer, best time, in plain words",
-      "Careful wording on health topics for German readers",
-      "Counting: visits and enquiries per page",
-      "A joint look at the numbers after 90 days",
+      "German search basics: the terms people use, titles, structure",
+      "Optional: a small Google Ads test for a quick signal",
+      "Tracking of visits and enquiries per page",
+      "A joint review of the numbers after 90 days",
     ],
     time: "About 3 to 4 weeks, then 90 days of measuring",
-    need: "Your approval of the texts and a decision on who answers German enquiries",
+    need: "Your approval of the texts. Any advertising budget is separate and paid by you directly.",
     main: true,
   },
   {
     key: "partner" as const,
     label: "For the trade",
-    title: "Partner pack",
+    title: "European Distribution",
     text: "Everything a German-speaking tour operator needs to assess YARA.",
     points: [
       "Programme overview in German and English as a PDF",
       "An unlisted partner page with rooms, programmes, your Vaidya and photos",
       "A list of suitable operators and how each one takes in new hotels",
-      "A first letter in German that you can send in your own name",
+      "A first letter in German, sent in your name once you approve it",
     ],
     time: "About 2 weeks",
     need: "Your rates for partners and your photos in full size",
@@ -139,11 +159,11 @@ export default function ProposalContent() {
         <section className={styles.hero}>
           <Backdrop priority wide="hero" tall="hero-tall" alt="YARA Wellness seen from the air: the building among the trees in Tabanan, Bali" />
           <div className={`${styles.wrap} ${styles.heroText}`}>
-            <p className={styles.eyebrow}>For the team at YARA Wellness · A proposal</p>
-            <h1>Easier to book. And open to guests who speak German.</h1>
+            <p className={styles.eyebrow}>A practical growth proposal for YARA Wellness</p>
+            <h1>More direct bookings. New guests from Europe.</h1>
             <p className={styles.lead}>
-              Thank you for your yes. I&apos;m Jan. Below are the three ideas I promised, with examples from your own pages, and one
-              bigger idea I would like to test with you.
+              Thank you for your yes. I&apos;m Jan. Here are the three ideas I promised, with examples from your own pages, and a
+              plan to reach guests in Germany, Austria and Switzerland.
             </p>
             <p className={styles.signature}>YARA Wellness × Well Edge Creative</p>
           </div>
@@ -205,7 +225,7 @@ export default function ProposalContent() {
               <ul className={styles.found}>
                 <li>A guest chooses between eight programmes, five durations and eight rooms.</li>
                 <li>Two menu entries, “Inflammation &amp; Autoimmune” and “Lightness Journey”, open the pages of two other programmes (Panchakarma and Agni Awakening).</li>
-                <li>The home page offers an introductory stay of 3 nights. The retreats page calls Introduction to Ayurveda “a 7-day programme”.</li>
+                <li>The same 7-night stay costs IDR 38,000,000 on the home page and IDR 37,600,000 on the Panchakarma page. A guest who compares will ask which one is right.</li>
                 <li>You already write: <q>Not sure which suits you? Tell us your health concerns.</q> That is the right instinct.</li>
               </ul>
               <h4>What I would do</h4>
@@ -229,18 +249,17 @@ export default function ProposalContent() {
               <ul className={styles.found}>
                 <li>Prices are shown in rupiah. The currency switch offers AUD, USD and GBP, but no euro, and the Rates page sends guests to an external converter.</li>
                 <li>The Rates page is titled “all-inclusive”, yet the list of inclusions does not appear on the page.</li>
-                <li>The FAQ has small slips: <q>expreincing</q>, <q>youconnect</q>, <q>first2-3 days</q>, <q>rejuvination</q>. Two questions (coffee and alcohol, and how to prepare) show the same answer, and the answer on dietary restrictions stops mid-sentence.</li>
-                <li>The reservation form lists <q>Harmone Balance</q> and <q>Lighness Journey</q>.</li>
+                <li>The FAQ and the reservation form have a handful of typing slips, and two FAQ questions show the same answer. I have a list for you.</li>
               </ul>
               <h4>What I would do</h4>
               <p className={styles.would}>
-                One careful pass over every page: correct the texts, show the inclusions next to each price, and add the euro.
-                These are small things and quick to fix. At your price level they decide whether a guest feels safe to enquire.
+One price for each stay, shown the same way everywhere, with the inclusions right beside it and the euro added. A
+                careful pass over the texts comes with it. At your price level, this is what makes a guest feel safe to enquire.
               </p>
             </div>
             <figure className={styles.shot}>
               <Img name="shot-faq" widths={[1100, 2200]} w={2200} h={940} alt="An opened answer in the YARA FAQ with two typing errors" sizes="(max-width: 980px) 100vw, 560px" />
-              <figcaption>From your FAQ: “expreincing” and “youconnect”.</figcaption>
+              <figcaption>One example from your FAQ.</figcaption>
             </figure>
           </article>
         </section>
@@ -253,7 +272,7 @@ export default function ProposalContent() {
               <h2>Guests from Germany, Austria and Switzerland.</h2>
               <p>
                 In German-speaking countries the “Ayurveda-Kur”, a doctor-led stay of one to three weeks, is an established way to
-                travel. I think YARA fits it well. I can&apos;t know that yet, so I suggest a test.
+                travel, and YARA fits it well. I suggest we test it properly before you invest more.
               </p>
             </div>
             <div className={styles.split}>
@@ -287,10 +306,9 @@ export default function ProposalContent() {
                   </li>
                 </ul>
                 <p className={styles.honest}>
-                  <strong>To be honest</strong>
-                  This is a hypothesis. I can&apos;t promise bookings, and I can&apos;t promise that a tour operator will list YARA. What I can do
-                  is build the pages and materials well, count what happens, and tell you plainly after 90 days whether it is
-                  worth going further.
+                  <strong>How I see it</strong>
+                  This is a test, and I treat it as one. Nobody can promise bookings from a new market. What I deliver is a
+                  clean test: good pages, real visitors, clear numbers, and an honest recommendation at the end.
                 </p>
                 <p className={styles.source}>Operator pages opened on 14 December 2026. Their offers can change.</p>
               </div>
@@ -327,8 +345,8 @@ export default function ProposalContent() {
           <div className={`${styles.wrap} ${styles.section}`}>
             <div className={`${styles.head} ${styles.rise}`}>
               <p className={styles.label}>The building blocks</p>
-              <h2>Five pieces. Each one useful by itself.</h2>
-              <p>You can take one, or combine them. Where an idea goes beyond what we have discussed, it is marked as my addition.</p>
+              <h2>Four pieces that work together.</h2>
+              <p>You can take one, or combine them.</p>
             </div>
             <div className={styles.blocks}>
               <article className={`${styles.block} ${styles.blockWide} ${styles.rise}`}>
@@ -345,11 +363,19 @@ export default function ProposalContent() {
                     </li>
                   ))}
                 </ul>
+                <h4 className={styles.subhead}>How German-speaking guests reach these pages</h4>
+                <ul className={styles.reach}>
+                  {REACH.map((r) => (
+                    <li key={r.title}>
+                      <b>{r.title}</b>
+                      <span>{r.text}</span>
+                    </li>
+                  ))}
+                </ul>
                 <p className={styles.mine}>
-                  <strong>My addition</strong>
-                  Germany has strict rules on health promises in advertising. I would write the German texts carefully: what
-                  the programme is and how it is supervised, with no promise of a cure. Your retreats page already takes this
-                  tone. I am not a lawyer, so for a wider launch a short legal check would be sensible.
+                  <strong>Good to know</strong>
+                  Germany has strict rules on health promises in advertising. I write the German texts accordingly: what the
+                  programme is and how it is supervised. Your retreats page already takes this tone.
                 </p>
               </article>
 
@@ -363,8 +389,8 @@ export default function ProposalContent() {
                   <li>A first letter in German for you to send</li>
                 </ul>
                 <p className={styles.limit}>
-                  <strong>What I can&apos;t do</strong>
-                  Whether an operator lists YARA is their decision and yours. I deliver the materials, not the contract.
+                  <strong>Your part</strong>
+                  The talks and the terms with each operator stay with you. I make sure you walk in well prepared.
                 </p>
               </article>
 
@@ -377,7 +403,7 @@ export default function ProposalContent() {
                   <li>No rewards and no filtering: every guest is asked, and every answer counts</li>
                 </ul>
                 <p className={styles.mine}>
-                  <strong>My addition</strong>
+                  <strong>An easy win</strong>
                   You already stay in touch for 30 days after a Panchakarma. That follow-up is the natural moment to ask.
                 </p>
               </article>
@@ -391,31 +417,43 @@ export default function ProposalContent() {
                   <li>Built on what you already use: your form, your inbox, WhatsApp</li>
                 </ul>
                 <p className={styles.mine}>
-                  <strong>My addition</strong>
+                  <strong>An easy win</strong>
                   Offer the video consultation with your Vaidya as the next step in these messages. You already offer it
                   before arrival, and a conversation is what makes a guest trust a long programme.
                 </p>
               </article>
 
-              <article className={`${styles.block} ${styles.rise}`}>
-                <h3>Website corrections</h3>
-                <p>The three ideas from the top: a short first enquiry, a guided choice, and prices and texts a guest can trust.</p>
-                <ul>
-                  <li>Corrections on every page, not only the examples above</li>
-                  <li>Inclusions visible beside each price, euro added</li>
-                  <li>Country and language of each enquiry counted, so you see where guests come from</li>
-                </ul>
-              </article>
             </div>
           </div>
         </section>
 
-        {/* 06 Packages */}
-        <section id="packages" className={`${styles.wrap} ${styles.section}`}>
+        {/* 06 Presence and distribution */}
+        <section className={`${styles.wrap} ${styles.section}`}>
+          <div className={`${styles.head} ${styles.rise}`}>
+            <p className={styles.label}>Digital presence &amp; distribution</p>
+            <h2>Where your guests find you, and what each channel costs.</h2>
+            <p>
+              A website is one channel among several. These are the questions I would like to go through with you on our first
+              call. They decide where the next euro is best spent.
+            </p>
+          </div>
+          <ul className={`${styles.presence} ${styles.rise}`}>
+            {PRESENCE.map((p) => (
+              <li key={p.area}>
+                <b>{p.area}</b>
+                <span>{p.ask}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* 07 Packages */}
+        <section id="packages" className={styles.sand}>
+          <div className={`${styles.wrap} ${styles.section}`}>
           <div className={`${styles.head} ${styles.rise}`}>
             <p className={styles.label}>Ways to start</p>
-            <h2>Three packages, two additions.</h2>
-            <p>Each has a clear scope and a price we agree on before I begin. We can start with the smallest.</p>
+            <h2>Three packages. Start with one, or take all three.</h2>
+            <p>Each has a clear scope and a price we agree on before I begin. Together they form one European growth project.</p>
           </div>
           <div className={styles.packages}>
             {PACKAGES.map((p) => (
@@ -447,10 +485,11 @@ export default function ProposalContent() {
               </li>
             ))}
           </ul>
+          </div>
         </section>
 
-        {/* 07 How it works */}
-        <section className={styles.sand}>
+        {/* 08 How it works */}
+        <section>
           <div className={`${styles.wrap} ${styles.section}`}>
             <div className={`${styles.head} ${styles.rise}`}>
               <p className={styles.label}>How we would work</p>
@@ -460,26 +499,8 @@ export default function ProposalContent() {
               <li className={styles.rise}><b>A 30-minute call</b>You tell me where your guests come from today and what you want for 2027.</li>
               <li className={styles.rise}><b>Scope and price</b>You get one page: what I deliver, by when, for how much.</li>
               <li className={styles.rise}><b>Build and review</b>I write and build. Nothing goes live before you have read and approved it.</li>
-              <li className={styles.rise}><b>Measure</b>We look at the numbers together and decide the next step, or stop.</li>
+              <li className={styles.rise}><b>Measure</b>We look at the numbers together and decide the next step.</li>
             </ol>
-            <div className={styles.promise}>
-              <div className={styles.rise}>
-                <h3>What you can count on</h3>
-                <ul>
-                  <li>German texts written by a native speaker</li>
-                  <li>Every fact on a page checked with you first</li>
-                  <li>Plain numbers after the test, good or bad</li>
-                </ul>
-              </div>
-              <div className={styles.rise}>
-                <h3>What I will not promise</h3>
-                <ul>
-                  <li>A number of bookings or enquiries</li>
-                  <li>A listing with any tour operator</li>
-                  <li>A place in Google results</li>
-                </ul>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -515,8 +536,8 @@ export default function ProposalContent() {
           <div className={`${styles.wrap} ${styles.closeText}`}>
             <h2>Would you like more guests from Europe in 2027?</h2>
             <p>
-              If yes, give me 30 minutes. Tell me what you are planning, and I&apos;ll tell you honestly where I would begin. If the
-              answer is no, the three website ideas above are yours to use either way.
+              Give me 30 minutes. Tell me where your guests come from today and what you are planning, and I&apos;ll tell you where
+              I would begin.
             </p>
             <div className={styles.sign}>
               <img src="/assets/profile/profile-jan-2026-v3.webp" alt="Jan Brunnenkant" width={1254} height={1254} loading="lazy" />

@@ -5,7 +5,7 @@ import ProposalContent from "./ProposalContent";
 
 const URL = `${SITE_URL}/en/proposals/yara-wellness`;
 const OG = `${SITE_URL}/proposals/yara-wellness/og.jpg`;
-const DESCRIPTION = "Three ideas to make YARA Wellness easier to book, and a careful test with guests from Germany, Austria and Switzerland.";
+const DESCRIPTION = "Three ideas to make YARA Wellness easier to book, and a plan to reach guests from Germany, Austria and Switzerland.";
 
 // A proposal for one client: reachable by link only, never listed or indexed.
 export const metadata: Metadata = {
