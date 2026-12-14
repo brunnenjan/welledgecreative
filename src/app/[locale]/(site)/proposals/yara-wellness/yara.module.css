@@ -184,6 +184,13 @@
 .page .mail { display: inline-block; margin-top: 24px; padding-block: 6px; border-bottom: 1px solid rgb(251 248 241 / 0.5); color: #fbf8f1; }
 .page .credit { padding: 18px 24px; background: var(--stone); text-align: center; font-size: 0.8125rem; color: var(--soft); }
 
+.page .idea .found { margin-top: 18px; }
+.page .idea .would { margin-top: 20px; }
+.head:has(> h2:last-child) { margin-bottom: 44px; }
+.page .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.page .tags li { padding: 8px 14px; border: 1px solid var(--green); font-size: 0.9rem; line-height: 1.3; color: var(--green); }
+.about { align-items: start; }
+.page .about figure { margin-bottom: 4px; }
 /* Reach and presence */
 .page .block .subhead { margin-top: 28px; color: var(--brass); }
 .page .block .reach { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 12px; }
