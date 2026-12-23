@@ -9,6 +9,19 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 31536000,
   },
+  // Holy Surf Camp proposal: a self-contained static page in public/proposals/holy-surf-camp.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/:locale(en|de)/proposals/holy-surf-camp",
+          destination: "/proposals/holy-surf-camp/index.html",
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async headers() {
     return [
       {
